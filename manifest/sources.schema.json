@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Miami Real Estate Advisor Source Manifest",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "url",
+      "url_verified",
+      "mvp",
+      "type",
+      "tier",
+      "category",
+      "geo",
+      "cadence",
+      "freshness_basis",
+      "chunking",
+      "license",
+      "tos_checked",
+      "canonical",
+      "numeric",
+      "expected_min_chars",
+      "notes"
+    ],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "url": { "type": "string" },
+      "url_verified": { "type": "boolean" },
+      "mvp": { "type": "boolean" },
+      "local_path": { "type": "string" },
+      "type": { "type": "string", "enum": ["pdf", "html", "rss", "js"] },
+      "tier": { "type": "integer", "enum": [1, 2, 3] },
+      "category": { "type": "string", "enum": ["law", "ethics", "contract", "market", "news", "textbook", "gov"] },
+      "geo": { "type": "string", "enum": ["florida", "miami-dade", "national"] },
+      "cadence": { "type": "string", "enum": ["daily", "weekly", "monthly", "quarterly", "static"] },
+      "freshness_basis": { "type": "string", "enum": ["verified", "content"] },
+      "chunking": { "type": "string", "enum": ["by_subsection", "by_heading", "by_page", "by_item"] },
+      "license": { "type": "string", "enum": ["public_domain", "open", "rss_summary_only", "licensed"] },
+      "tos_checked": { "type": "string" },
+      "canonical": { "type": "boolean" },
+      "numeric": { "type": "boolean" },
+      "expected_min_chars": { "type": "integer", "minimum": 0 },
+      "brave_query": { "type": "string" },
+      "notes": { "type": "string" }
+    }
+  }
+}

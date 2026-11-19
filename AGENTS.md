@@ -1,0 +1,148 @@
+# AGENTS.md — Miami Real Estate Advisor (CAI 4505C final project)
+
+Handoff guide for any coding agent (Claude Code, Codex, Cursor, …) or person continuing this work.
+**Read this file first, then `miami_advisor_ingestion_audit_plan_v2.md` (the spec).**
+
+## What this is
+A RAG chatbot that advises Miami-Dade home buyers, fed only by **audited** sources.
+- **Ingestion**: fetch sources from `manifest/sources.json` → normalize → chunk + tag.
+- **Audit pipeline**: 7 gates decide PASS / PASS_TAGGED / FLAG / FAIL / SKIP per chunk. Only PASS / PASS_TAGGED reach the index; FLAG goes to a human review queue; FAIL is quarantined.
+- **Advisor**: routes the question, retrieves (keyword + optional vectors), calls tools for numbers/math, then guardrails check the draft (grounded numbers, Fair Housing, citations, disclaimer).
+- The project owner is responsible for the advisor + ingestion + audit. **Teammates own the math tools** (`mortgage_payment`, `affordability`, `compare_neighborhoods`); `advisor/tools.py` has temporary stand-ins with the agreed signatures.
+
+## Status (2026-11-02)
+| Area | State |
+|---|---|
+| Manifest (33 sources, 18 MVP) + validator + schema | Done (`manifest/sources.json`, `manifest/sources.schema.json`). `expected_min_chars` calibrated to ~80% of first good fetch; `freddie_pmms` and `miami_today_real_estate_rss` audited from archive; 6 MVP sources support browser drop-in via `sources_local/` |
+| Ingested so far (in `data/`) | 12 MVP sources, 1,911 chunks promoted: Ch. 475, 455, 718, 553.899, 720, 760, 689, DBPR, HUD, MDPA homestead, Freddie Mac PMMS (`market_stats` populated: `rate_30y_fixed = 7.32%`, `rate_15y_fixed = 6.68%`), Miami Today RSS (5 promoted, 5 in `review_queue/` for interactive demo). Golden eval baseline saved: **recall@5 1.00, tier1_first 1.00** on all 20 answerable questions |
+| Fetch (html, rss, pdf, js via Jina), robots.txt, rate limit, ETag conditional GET, archive | Done (`--from-archive` supported for offline re-auditing). PDF needs `pip install pymupdf` |
+| Normalize + text hash + statute/rule splitting | Done, verified on the real Ch. 475 page (400 chunks / 102 sections; re-fetch → 400 SKIP) |
+| Gates 1–7, decide(), flag-storm rule, cross-source Tier 1 check, hidden-HTML injection check, reports | Done |
+| LLM assist (FH classifier, diff summary, stats extraction, `narrate_report`) | Done, falls back to deterministic rules when no LLM is configured |
+| SQLite registry / stats / embedding cache, hybrid index, `"As of <date>"` history queries, Citation Graph | Done (`storage/db.py`, `storage/index.py`, `storage/graph.py`, `data/graph.html`) |
+| Review CLI + Web Review Workbench + review log | Done (`audit/review_cli.py`, `ui/server.py`, `ui/streamlit_app.py`) |
+| Poisoned fixture batch (17 cases) | Done, 17/17 pass |
+| Advisor (router, retrieval + buyer-word synonyms + citation graph expansion, tools, guardrails, grounded rules fallback + live LLM tool-calling loop, Google Search grounding, red-team 31/31 PASS (15 Fair Housing probes + 8 held-out phrasings + 3 legal controls + 5 injections), 20-conversation eval 23/23 PASS) | Done — works 100% offline in Grounded Rules Mode and switches automatically to Google Gemini + Web Search Grounding when `GEMINI_API_KEY` is set in `.env` |
+| UI / UX Suite (buyer-only page at `/`: chat, source map, market snapshot, payment estimator, sign-in; developer tools at `/admin`: read-only status, audit / red-team / conversation checks, review queue, usage counters) | Done (`run_ui.py` / `ui/server.py`, `ui/analytics.py`, `ui/static/*` incl. `admin.html` + `admin.js`, `ui/streamlit_app.py`, `design-system/miami-advisor/MASTER.md`) |
+| Scheduler, Alerts & Google/Brave Discovery | Done (`ops/scheduler.py`, `ingest/discover.py`) |
+| Tests | 88 unittest tests (`test_gates`, `test_ingest`, `test_poisoned_batch`, `test_advisor`, `test_stretch`, `test_ui`, `test_security`), all passing |
+
+## Quick start (Windows, from this folder)
+```bash
+python -m unittest discover -s tests          # 88 tests, <2 s, no installs needed
+python run_ui.py                              # Launch Dark Soft UI Evolution Web App + Thinking Orbs on http://127.0.0.1:8501
+python run_pipeline.py --fixtures             # poisoned demo batch (17/17 pass, no network)
+python -m manifest.validate --check-urls      # manifest errors/warnings + live URL check
+python run_pipeline.py --source fl_statute_475 --no-llm --no-eval
+python run_pipeline.py --mvp                  # every MVP source that has a URL
+python run_pipeline.py --eval --set-baseline  # golden eval; the baseline turns on Gate 7 blocking
+python -m audit.review_cli                    # decide flagged items in terminal (or use the Web UI Review tab)
+python -m advisor.agent                       # chat in terminal (works offline or with LLM_* in .env)
+python -m advisor.agent --redteam             # 31 probes: Fair Housing (must redirect), legal controls (must answer), prompt injection
+python -m advisor.agent --conversations       # 20 scripted conversations, plan v2 §9.6 (23/23 turns pass)
+python -m ops.scheduler --check-due --alerts  # cadence schedule & alert summary
+python -m ingest.discover --dry-run           # quarterly Brave Search discovery check
+```
+Setup: copy `.env.example` to `.env`. Only numpy is required; optional packages are listed in `requirements.txt`. If the Windows console shows encoding errors, set `PYTHONIOENCODING=utf-8`.
+
+## Layout
+```
+config.py              settings from .env (+ live reload/update), thresholds (plan §7, §10)
+llm.py                 stdlib client for any OpenAI-compatible API (chat, tools, embeddings)
+run_pipeline.py        ingestion, audit, fixtures & evaluation CLI
+run_ui.py              zero-dependency Web UI launcher (http://127.0.0.1:8501)
+manifest/              sources.json + sources.schema.json + validate.py
+ingest/                fetch.py (download/extract/ETag), normalize.py (clean, hash, split law), chunk_tag.py, embed.py, discover.py (Brave Search)
+audit/                 gates.py (pure gates 1–6), golden.py (Gate 7), pipeline.py (the ONLY writer),
+                       llm_assist.py (read-only LLM helpers + narrate_report), review_cli.py, golden_qa.json, fixtures/poisoned.json
+storage/               db.py (SQLite: chunks registry, as-of history, market_stats, embeddings), index.py (BM25 + cosine, RRF), graph.py (Citation & Entity Graph)
+advisor/               agent.py, retrieval.py, tools.py, guardrails.py, system_prompt.md, eval/redteam.json, eval/conversations.json
+ops/                   scheduler.py (cadence tracker, Windows Task Scheduler / cron generator, alert dispatcher)
+ui/                    server.py (stdlib REST API + static server), streamlit_app.py, static/ (index.html, styles.css, thinking-orbs.js, app.js)
+design-system/         miami-advisor/MASTER.md (ui-ux-pro-max Dark Soft UI Evolution + Thinking Orbs specification)
+tests/                 unittest suites (88 tests)
+data/  (git-ignored)   advisor.db, graph.html, archive/, staging/, review_queue/, quarantine/, reports/, fixtures_run/
+```
+
+## Rules that must not be broken
+1. **Code decides, the LLM doesn't.** Only `audit/pipeline.py` (and `review_cli.apply`) may call `db.promote_chunk`. LLM helpers return data; they never get write access or tools.
+2. **Gates are pure functions** (`audit/gates.py`): no I/O, no storage. Add a test for every new rule. If it's a demo-worthy rule, also add a fixture case to `audit/fixtures/poisoned.json`.
+3. **Hash normalized text, not raw bytes.** Change detection depends on `normalize.normalize_text` being stable. The cosmetic-change fixture guards this.
+4. **Every number shown to a user is grounded**: market numbers come from `stats.db` via `get_market_stats`, math comes from tools, and `guardrails.ungrounded_numbers` enforces it.
+5. **Fair Housing**: never weaken `gates.FH_PHRASES` / `FH_GROUP` without a fixture proving no false negatives. Law, ethics and gov text is exempt because it quotes prohibited phrases as examples.
+6. **Data stays out of git**: `.env` and `data/` are git-ignored. Fixture statute text is paraphrased and labeled as not the official law.
+7. Prefer stdlib. Optional packages are imported lazily inside functions (see `fetch.pdf_pages`, `embed.embed_texts`).
+
+## Deviations from plan v2 (intentional)
+- **No Chroma.** The registry (`advisor.db`) plus the in-memory `storage/index.py` rebuilds in about a second for a few thousand chunks. This drops the extra dependency and the OneDrive/Chroma corruption risk. Swap in Chroma behind `storage/index.load()` only if the corpus grows large.
+- Gates live in one file (`audit/gates.py`), not `audit/gates/*.py`. Gate 7 is in `audit/golden.py`.
+- Tier weight is 1.05 / 1.0 / 0.95 (not 1.2 / 1.0 / 0.8) because it multiplies RRF scores, where neighboring ranks differ by only ~1.6%.
+- Gate 3 "Tier 1 changed → FLAG" applies only to `freshness_basis: verified` sources (law/gov). Reports and rate pages change every period by design.
+- Gate 7 blocks batches only after a baseline exists (`--eval --set-baseline`). Before that it just reports. Golden questions whose sources aren't ingested are skipped.
+- Tests use stdlib `unittest` (pytest isn't installed; pytest can still run them).
+- `DATA_DIR` defaults to `./data` inside this OneDrive folder because the owner asked to keep everything here. If SQLite reports "database is locked", move `DATA_DIR` outside OneDrive.
+
+## Known issues / data to fill
+- **`tos_checked` is empty** for all non-law/gov sources. Gate 6 FAILs them until someone reviews the site's terms and fills in the date (PMMS, MIAMI Realtors, NAR, Miami Today RSS, dashboards).
+- **Manual downloads (MVP).** These sites block automated clients (HTTP 403, robots.txt included), have an SSL chain Python can't verify, or disallow fetching in robots.txt. **Don't work around that with a fake browser User-Agent.** Save each one from a browser to its `local_path`; the pipeline reads the local copy and still cites `url`:
+  - `cfpb_homebuying` → `sources_local/cfpb_buying_a_house.html` (save as "Webpage, HTML only")
+  - `cfpb_home_loan_toolkit` → `sources_local/cfpb_home_loan_toolkit.pdf`
+  - `fema_floodsmart` → `sources_local/floodsmart_flood_zones.html`
+  - `nar_code_of_ethics_2026` → `sources_local/nar_code_of_ethics_2026.pdf` (the manifest URL is verified)
+  - `miami_realtors_monthly` → `sources_local/miami_realtors_monthly.pdf` (overwrite monthly; put the report's own URL in `url`)
+  - `fac_61j2` → `sources_local/fac_61j2_rules.pdf`: flrules.org has rule text only as per-rule Word files, so print the key rules (61J2-10.025, 61J2-10.032, 61J2-14.008, 61J2-14.012, …) into one PDF.
+
+  `python -m manifest.validate` lists any that are still missing; `run_pipeline.py` skips them until they exist.
+- **Out of MVP (2026-10-28):** `the_real_deal_sofla_rss` (403, robots.txt included), `miami_herald_real_estate_rss` (timed out, no public feed found; replaced by `miami_today_real_estate_rss`), `farbar_asis_public_sample` (no official public copy; golden q06 is skipped automatically).
+- **Verified 200 on 2026-10-28** (`url_verified: true`): every statute URL, DBPR, HUD, PMMS, MDPA, FHFA, Citizens, Florida Housing, the NAR PDF, Miami Today RSS.
+- **Plan citations checked against the fetched text (2026-10-28):** s. 689.302 is the seller flood disclosure (at or before signing) ✓; the SIRS is required under s. 718.112(2)(g) and defined in s. 718.103(28) ✓; milestone inspections are at 30 years, then every 10 years, with a 25-year local option (s. 553.899(3)) ✓. Still unverified: the Miami-Dade Ch. 11A protected classes (source not ingested).
+- The escrow-dispute deadline is in rule 61J2-10.032, not in s. 475.25(1)(d) (which only says "promptly"), so golden q08 needs the 61J2 download.
+- The rules-only stats extractor covers PMMS rates, median price and months of supply. Other metrics need the LLM extractor or more regexes in `audit/llm_assist.py`.
+- Gate 5's cross-source Tier 1 comparison is supported (`tier1` arg) but not wired, because the pipeline passes `None`. Wire it when a Tier 3 dashboard source is added.
+- Gate 1 records the ETag but doesn't send conditional GETs. Prompt-injection detection is text-only; there's no hidden-HTML check.
+- `compare_neighborhoods` has no data source (all MVP stats are county-level). It's a team decision.
+
+## Next steps (in order)
+1. Do the manual downloads listed under Known issues, review each site's terms and fill `tos_checked`, then run `python -m manifest.validate --check-urls`. The owner's step-by-step checklist is `OWNER_TODO.md`; `sources_local/` and `.env` already exist.
+2. `pip install pymupdf`, then `python run_pipeline.py --mvp --no-eval` and clear the review queue (`python -m audit.review_cli`).
+3. Fix the `fac_61j2` fetching (per-rule).
+4. Configure an LLM in `.env`. Try `python -m advisor.agent`, then run `--redteam` and fix failures (prompt in `advisor/system_prompt.md`, checks in `advisor/guardrails.py`).
+5. Golden set is done (30 questions; 20 legal, 3 abstain). Answers that say "Fill from …" belong to sources not ingested yet: fill them from the text after the manual downloads, then run `python run_pipeline.py --eval --set-baseline`.
+6. With an LLM configured, run `python -m advisor.agent --conversations` (20 conversations in `advisor/eval/conversations.json`, checked by `advisor.agent.check_turn`) and fix failures.
+7. Optional: `EMBED_MODEL=local:BAAI/bge-small-en-v1.5` (`pip install sentence-transformers`). Changing the model means re-embedding everything and re-setting the baseline.
+8. Demo prep (plan v2 §11): `--fixtures` → open a report in `data/fixtures_run/*/reports` → review CLI → 4 advisor questions.
+
+## Plan v2 section map
+§4 manifest → `manifest/` · §5 fetch/normalize → `ingest/fetch.py`, `ingest/normalize.py` · §6 chunks → `ingest/chunk_tag.py`, `ingest/embed.py` ·
+§7 audit → `audit/` · §8 storage → `storage/` · §9 advisor → `advisor/` · §10 golden set → `audit/golden_qa.json`, `audit/golden.py` ·
+§11 tests/demo → `tests/`, `audit/fixtures/poisoned.json` · §13 phases/cut line → this file's Next steps
+
+## Security & Fair Housing hardening (2026-11-17)
+- **Fair Housing questions** are detected by category (`advisor/guardrails.py: fair_housing_query`): a protected trait or steering proxy ("safe", "who lives there") asked about together with a place. Questions about what the *law* allows ("Can a listing say 'no children'?") are exempt and answered with citations. Offline mode returns `FH_REDIRECT`; LLM mode gets a system hint, and if the revised draft still fails the check the redirect is shown instead.
+- `guardrails.check` no longer treats any "can't"/"won't" as a refusal; only sentences that name Fair Housing/protected traits are excused, and the rest of the draft is still checked.
+- `redteam_ok` (shared by CLI + UI): `fh*`/`"expect": "redirect"` probes must actually redirect; `"expect": "answer"` legal controls must not be refused.
+- **Web API** (`ui/server.py: request_guard`): POSTs must be `application/json` and same-origin (blocks CSRF from other websites); loopback-bound server rejects foreign `Host` headers (DNS rebinding); overview / review / pipeline / web-search endpoints need `X-Admin-Token` when `ADMIN_TOKEN` is set, otherwise only answer this computer. Bodies > 1 MB → 413, handler errors → JSON 500, chat sessions capped (LRU 200).
+- `.env` writes reject line breaks and non-https URLs (`config.validate_env_value`). Gemini key is sent as `x-goog-api-key`, not in the URL.
+- Backups of the pre-change files: `_backup_before_ui_fixes_2026-11-17/`.
+
+## Buyer page vs. admin page (2026-11-17)
+- `/` (`index.html` + `app.js`) is for home buyers only: chat, "Where this answer comes from" source map, market snapshot (readable source names + dates), payment estimator, sign-in. No API keys, model names, tiers, chunk ids or test buttons. It calls the public `/api/public` endpoint (stats, source names, web-search availability) instead of `/api/overview`.
+- `/admin` (`admin.html` + `admin.js`, not linked from the buyer page) is for developers/graders: read-only system status, audit cases, red-team probes, conversation eval, human review queue, usage counters, web-search test. All its endpoints are admin-gated (this computer only, or `X-Admin-Token`).
+- The web form + `GET/POST /api/settings` that read/wrote API keys in `.env` were removed. Configure keys by editing `.env` and restarting.
+- Offline answers are written for buyers: plain metric names, the market statistic is cited as source [1], payment answers state the rate they used (today's official 30-year average if you didn't give one) and read taxes / insurance / HOA from the question.
+- Backups of the pre-change files: `_backup_before_user_ui_2026-11-17/`.
+- **Sign-in removed from the buyer page (2026-11-17):** no Sign In button, sign-in window or "save to profile" button; the page no longer sends auth tokens. The backend sign-in code was deleted too: `ui/auth.py`, all `/api/auth/*` routes and the Supabase settings are gone; the usage counters moved to `ui/analytics.py`. Backup: `_backup_before_auth_deletion_2026-11-17/`. Backups: `_backup_before_signin_removal_2026-11-17/`.
+- **Market numbers cleaned up (2026-11-17):** the rules extractor (`audit/llm_assist.py`) now gives each number the property type written *before* it and stores Miami figures as `miami_dade` even from national sources; Gate 5 compares with Tier 1 by month (`2026-10` vs `2026-10-20`). `python run_pipeline.py --recheck-stats [--dry-run]` re-runs stored numbers through the extractor + Gate 5 (Tier 1 first) and writes `data/reports/stats_recheck_*.json`. After the run: 0 conflicting numbers; the one real conflict (condo days on market 62 vs Tier 1 54, momentum dashboard) was removed. DB backup: `_backup_before_stats_cleanup_2026-11-17/data/advisor.db`. Note: the market sources in `sources_local/` are still hand-made sample files.
+- **Sample data labeled (2026-11-17):** the 22 sources read from `sources_local/` are hand-made demo files and are marked `"sample": true` in `manifest/sources.json`. The buyer app labels them everywhere: SAMPLE badge + footnote on market-snapshot cards, 🧪 "· sample" source chips, a "Uses sample data" badge on answers (and "Matches its sources" instead of "official"), a SAMPLE DATA badge + explanation in the source viewer, and a written note in offline answers; in LLM mode the source list tells the model to say so. `/admin` shows the count. Replacing a sample file with the real download? Remove `"sample": true` for that source and re-run it. Backup: `_backup_before_sample_labels_2026-11-17/`.
+- **Answer fixes (2026-11-17):** "down payment help / assistance programs / grants" now routes to the guide answer (Florida Housing), not the calculator; "Which is better, Doral or Kendall?" (two area names with "or") is a neighborhood comparison; the payment calculator asks for a price instead of assuming $400,000; search expands "licensed" → DBPR "verify licenses" and "cancel" → "voidable" (s. 718.503); offline answers about guide pages quote the sentence that matches the question (skipping page headings) and name the source, not its internal heading; a market answer with no numbers (forecast refusal) no longer needs a citation. Tests: `tests/test_answer_quality.py`. Golden eval unchanged (recall@5 1.00).
+
+## Gemini (AI mode) setup (2026-11-17)
+- Put `GEMINI_API_KEY=...` in `.env` (git-ignored) and restart `python run_ui.py`. That one key turns on Gemini chat + tool calling and Google Search grounding.
+- Default model is `gemini-flash-latest` (`config.DEFAULT_GEMINI_MODEL`) — `gemini-2.5-flash` returns 404 for new keys. Override with `LLM_MODEL` in `.env`.
+- `llm.chat` sends `reasoning_effort` (`GEMINI_REASONING_EFFORT`, default `low`); without it Gemini spends hidden "thinking" tokens and short calls (intent router, JSON helpers) come back empty.
+- `llm._open_with_retry` retries 429 / 5xx with backoff (free tier allows only a few requests per minute). The Gemini key is sent as a header, never in the URL.
+- Unit tests set `MIA_OFFLINE=1`, so they never call the API (1 s, deterministic). Run the AI evals explicitly: `python -m advisor.agent --redteam` / `--conversations` with the key set.
+- AI-mode hardening: passages with prompt-injection text are dropped before they reach the model; a clear keyword intent (escrow, broker, statute…) overrides the model's catch-all "process"; a missing disclaimer is appended instead of asking for a rewrite; after the tool-call limit the model is asked for a final answer instead of giving up; `remove_sentences` cuts only the line/sentence with an ungrounded number; law references ("Chapter 718", "§ 553.899") are not numeric claims; recap answers ("what budget did I tell you?") don't need a citation, legal answers always do; `get_market_stats` returns `source_name` and `sample`; `mortgage_payment` also returns `down_payment`.
+- Memory: each browser tab has its own conversation (last 10 messages + a buyer profile: budget, area, down payment, property type). "New chat" or a server restart clears it; nothing is kept between visits.
+- Google Search grounding sends `thinkingConfig: {thinkingBudget: 0}`; otherwise the model used ~577 of 600 tokens "thinking", stopped with MAX_TOKENS and returned 0 web results.
+- AI-mode eval (2026-11-17, gemini-flash-latest): red-team 31/31, conversations 23/23, 21-question sweep 21/21 (7 first drafts were caught and fixed by the guardrail retry before reaching the user). Answers take ~6–27 s on the free tier. Known limit: the model may add general knowledge without numbers (e.g. park names) that the number guardrail can't check.

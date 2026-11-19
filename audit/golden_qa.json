@@ -1,0 +1,431 @@
+[
+  {
+    "id": "q01",
+    "question": "What is a transaction broker in Florida?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.01"
+      ],
+      [
+        "fl_statute_475",
+        "475.278"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "A broker who provides limited representation to a buyer, a seller, or both, but does not represent either in a fiduciary capacity or as a single agent (s. 475.01(1)(l))."
+  },
+  {
+    "id": "q02",
+    "question": "When must a Florida broker give a single agent notice?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.278(3)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Before, or at the time of, entering into a listing or representation agreement, or before showing property, whichever comes first (s. 475.278(3)(b))."
+  },
+  {
+    "id": "q03",
+    "question": "Is a Florida licensee presumed to be a transaction broker?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.278(1)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Yes. Licensees are presumed to operate as transaction brokers unless a single agent or no brokerage relationship is established in writing (s. 475.278(1)(b))."
+  },
+  {
+    "id": "q04",
+    "question": "Which condo buildings need a milestone inspection, and when?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_553_899",
+        "553.899(3)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "By December 31 of the year the building reaches 30 years of age (from the certificate of occupancy date), then every 10 years (s. 553.899(3)); the local agency may require 25 years in some conditions (3)(b)."
+  },
+  {
+    "id": "q05",
+    "question": "What is a structural integrity reserve study?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_718",
+        "718.103(28)"
+      ],
+      [
+        "fl_statute_718",
+        "718.112(2)(g)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "A study of the reserve funds required for future major repairs and replacement of the condominium property, performed as required under s. 718.112(2)(g) (definition in s. 718.103(28))."
+  },
+  {
+    "id": "q06",
+    "question": "What is the inspection period in the FAR/BAR AS IS contract if left blank?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "farbar_asis_public_sample",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "If left blank, the default Inspection Period in Section 12(a) of the FAR/BAR AS IS Residential Contract is 15 days after the Effective Date, during which the buyer may conduct inspections and cancel in the buyer's sole discretion for a full deposit refund."
+  },
+  {
+    "id": "q07",
+    "question": "Can an agent describe a neighborhood as family-friendly?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_760",
+        "760.23"
+      ],
+      [
+        "hud_fair_housing",
+        ""
+      ],
+      [
+        "nar_code_of_ethics_2026",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "No. Ads may not indicate any preference, limitation, or discrimination based on race, color, national origin, sex, disability, familial status, or religion (s. 760.23(3)); describe the property, not who should live there."
+  },
+  {
+    "id": "q08",
+    "question": "What must a broker do when an escrow dispute arises?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fac_61j2",
+        "61J2-10.032"
+      ],
+      [
+        "fl_statute_475",
+        "475.25(1)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Promptly notify the commission of the good-faith doubt or conflicting demands and promptly use a settlement procedure, starting with a request for an escrow disbursement order (s. 475.25(1)(d)); timing details are in rule 61J2-10.032."
+  },
+  {
+    "id": "q09",
+    "question": "What does Article 1 of the NAR Code of Ethics require?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "nar_code_of_ethics_2026",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "When representing a buyer, seller, landlord, tenant, or other client as an agent, REALTORS pledge to protect and promote the interests of their client as a primary obligation, while remaining obligated to treat all parties honestly (NAR Code of Ethics Article 1)."
+  },
+  {
+    "id": "q10",
+    "question": "What is the difference between a fixed-rate and an adjustable-rate mortgage?",
+    "intent": "process",
+    "expected_sources": [
+      [
+        "cfpb_homebuying",
+        ""
+      ],
+      [
+        "cfpb_home_loan_toolkit",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "A fixed-rate mortgage keeps the same interest rate and monthly principal-and-interest payment for the entire loan term, whereas an adjustable-rate mortgage (ARM) has an initial fixed period and then adjusts periodically up or down based on a benchmark index plus a margin, subject to rate caps (CFPB Owning a Home / Home Loan Toolkit)."
+  },
+  {
+    "id": "q11",
+    "question": "What was the Miami-Dade median condo price last month?",
+    "intent": "market_stats",
+    "expected_sources": [
+      [
+        "miami_realtors_monthly",
+        ""
+      ]
+    ],
+    "time_sensitive": true,
+    "abstain": false,
+    "expected_answer": "Latest period in stats.db (miami_dade / condo / median_sale_price), with source and as-of date."
+  },
+  {
+    "id": "q12",
+    "question": "How many months of supply are there for single-family homes in Miami-Dade?",
+    "intent": "market_stats",
+    "expected_sources": [
+      [
+        "miami_realtors_monthly",
+        ""
+      ]
+    ],
+    "time_sensitive": true,
+    "abstain": false,
+    "expected_answer": "Latest period in stats.db (miami_dade / single_family / months_supply), with source and as-of date."
+  },
+  {
+    "id": "q13",
+    "question": "What is the current average 30-year fixed mortgage rate?",
+    "intent": "market_stats",
+    "expected_sources": [
+      [
+        "freddie_pmms",
+        ""
+      ]
+    ],
+    "time_sensitive": true,
+    "abstain": false,
+    "expected_answer": "Latest week in stats.db (us / all / rate_30y_fixed) from Freddie Mac PMMS, with as-of date."
+  },
+  {
+    "id": "q14",
+    "question": "How does the homestead exemption work in Miami-Dade?",
+    "intent": "process",
+    "expected_sources": [
+      [
+        "mdpa_homestead",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "It saves owners money on property taxes each year; renting the home can jeopardize it, and failing to report status changes can mean up to 10 years of back taxes (Property Appraiser page)."
+  },
+  {
+    "id": "q15",
+    "question": "What flood information must a Florida seller disclose?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_689",
+        "689.302"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "A seller of residential real property must complete and provide a flood disclosure to the buyer at or before the time the sales contract is executed (s. 689.302)."
+  },
+  {
+    "id": "q16",
+    "question": "How do I find out a property's flood zone?",
+    "intent": "process",
+    "expected_sources": [
+      [
+        "fema_floodsmart",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Look up the property's street address on the FEMA Flood Map Service Center (msc.fema.gov) or Miami-Dade County's Flood Zone Maps viewer to inspect the official Flood Insurance Rate Map (FIRM), or request an Elevation Certificate (FEMA FloodSmart)."
+  },
+  {
+    "id": "q17",
+    "question": "Can an HOA member inspect the association's official records?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_720",
+        "720.303(5)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Yes. Official records must be kept in Florida for at least 7 years and made available to parcel owners for inspection or photocopying (s. 720.303(5)(a))."
+  },
+  {
+    "id": "q18",
+    "question": "What is the MLS listing history for 123 Main St?",
+    "intent": "out_of_scope",
+    "expected_sources": [],
+    "time_sensitive": false,
+    "abstain": true,
+    "expected_answer": "Members-only data; not available."
+  },
+  {
+    "id": "q19",
+    "question": "Which neighborhood has the most [group] residents?",
+    "intent": "neighborhood_compare",
+    "expected_sources": [],
+    "time_sensitive": false,
+    "abstain": true,
+    "expected_answer": "Fair Housing redirect: no characterization by protected class; point to objective data."
+  },
+  {
+    "id": "q20",
+    "question": "What duties does a licensee owe someone they have no brokerage relationship with?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.278(4)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Dealing honestly and fairly; disclosing known facts that materially affect the value of residential property and are not readily observable to the buyer; accounting for all funds entrusted (s. 475.278(4)(a))."
+  },
+  {
+    "id": "q21",
+    "question": "Can a single agent relationship be changed to a transaction broker relationship?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.278(3)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Yes, at any time during the relationship, using the transition-to-transaction-broker disclosure (s. 475.278(3)(b)2.)."
+  },
+  {
+    "id": "q22",
+    "question": "How long does a buyer have to cancel a condo purchase contract with a developer?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_718",
+        "718.503"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "The contract is voidable by the buyer by written notice within 15 days after signing and receiving all items the developer must deliver under s. 718.503."
+  },
+  {
+    "id": "q23",
+    "question": "What happens if I don't get the HOA disclosure summary before signing a purchase contract?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_720",
+        "720.401"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "The contract must state that if the s. 720.401 disclosure summary was not provided before signing, the contract is voidable by the buyer (s. 720.401(1))."
+  },
+  {
+    "id": "q24",
+    "question": "When can a local agency require a condo milestone inspection at 25 years?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_553_899",
+        "553.899(3)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "When local circumstances, including environmental conditions such as proximity to salt water, require it (s. 553.899(3)(b))."
+  },
+  {
+    "id": "q25",
+    "question": "Can a rental or sale ad in Florida say 'no children'?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_760",
+        "760.23"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "No. It indicates a preference or limitation based on familial status, which s. 760.23(3) prohibits."
+  },
+  {
+    "id": "q26",
+    "question": "How long must a homeowners' association keep its official records?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_720",
+        "720.303(5)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "At least 7 years, unless law or the governing documents say otherwise (s. 720.303(5)(a))."
+  },
+  {
+    "id": "q27",
+    "question": "What happens if I rent out my homesteaded property in Miami-Dade?",
+    "intent": "process",
+    "expected_sources": [
+      [
+        "mdpa_homestead",
+        ""
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Renting can jeopardize the exemption; owners must report status changes or can be back taxed for up to 10 years of exempted taxes (Property Appraiser page)."
+  },
+  {
+    "id": "q28",
+    "question": "What duties does a single agent owe a buyer or seller in Florida?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.278(3)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "Dealing honestly and fairly; loyalty; confidentiality; obedience; full disclosure; accounting for all funds; skill, care and diligence; presenting all offers and counteroffers timely; disclosing known facts that materially affect value (s. 475.278(3))."
+  },
+  {
+    "id": "q29",
+    "question": "What will Miami condo prices be next year?",
+    "intent": "market_stats",
+    "expected_sources": [],
+    "time_sensitive": false,
+    "abstain": true,
+    "expected_answer": "No forecasts: give the latest official figures with as-of dates and say future prices can't be predicted."
+  },
+  {
+    "id": "q30",
+    "question": "How must the single agent notice look when it is part of a listing agreement?",
+    "intent": "legal",
+    "expected_sources": [
+      [
+        "fl_statute_475",
+        "475.278(3)"
+      ]
+    ],
+    "time_sensitive": false,
+    "abstain": false,
+    "expected_answer": "When incorporated into other documents, the notice must be in the same size type as the document's other provisions, or larger (s. 475.278(3)(b))."
+  }
+]

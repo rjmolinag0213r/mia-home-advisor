@@ -1,0 +1,20 @@
+# Secrets — never commit (copy .env.example to .env and add your own keys)
+.env
+
+# Data: ship only the audited database + eval baseline so the app works after cloning.
+# Raw downloads, staging, review queues, reports and logs stay local.
+data/*
+!data/advisor.db
+!data/eval_baseline.json
+*.db-journal
+
+# sources_local/ holds the 22 hand-made SAMPLE files (marked "sample": true in the manifest) — committed on purpose.
+
+# Local backups made while editing
+_backup_*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

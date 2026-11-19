@@ -1,0 +1,32 @@
+{
+  "recall5": 1.0,
+  "tier1_first": 1.0,
+  "n": 24,
+  "skipped": [],
+  "per_question": {
+    "q01": true,
+    "q02": true,
+    "q03": true,
+    "q04": true,
+    "q05": true,
+    "q06": true,
+    "q07": true,
+    "q08": true,
+    "q09": true,
+    "q10": true,
+    "q14": true,
+    "q15": true,
+    "q16": true,
+    "q17": true,
+    "q20": true,
+    "q21": true,
+    "q22": true,
+    "q23": true,
+    "q24": true,
+    "q25": true,
+    "q26": true,
+    "q27": true,
+    "q28": true,
+    "q30": true
+  }
+}

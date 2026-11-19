@@ -1,0 +1,95 @@
+"""Advisor tools (plan v2 §9.3).
+
+mortgage_payment / affordability / compare_neighborhoods are TEAM-OWNED. The versions here are temporary
+stand-ins with the agreed signatures so the advisor runs end to end — replace them with the team's module.
+"""
+from advisor import retrieval
+from storage import db
+
+PROFILE_FIELDS = ["budget", "down_payment", "down_pct", "income", "monthly_debts", "timeline", "property_type",
+                  "areas", "must_haves"]
+METRICS = ["median_sale_price", "closed_sales", "active_inventory", "months_supply", "median_dom",
+           "rate_30y_fixed", "rate_15y_fixed"]
+
+
+def search_knowledge(query: str, intent: str = "") -> list[dict]:
+    return [{"ref": i, "source_id": c["source_id"], "section": c["section"], "tier": c["tier"], "as_of": c["as_of"],
+             "url": c["url"], "text": c["text"][:1500]}
+            for i, c in enumerate(retrieval.search_knowledge(query, intent), 1)]
+
+
+def get_market_stats(metric: str, geo: str = "miami_dade", property_type: str = "all", period: str = "latest",
+                     root=None) -> dict:
+    row = db.query_stat(geo, property_type, metric, period, root)
+    if not row:
+        return {"found": False, "metric": metric, "geo": geo, "property_type": property_type, "period": period}
+    from manifest.validate import load_sources  # lazy: readable name + sample flag for the answer
+    info = next((s for s in load_sources() if s["id"] == row["source_id"]), {})
+    return {"found": True, **{k: row[k] for k in ("value", "unit", "period", "source_id", "as_of", "quote")},
+            "source_name": info.get("name", row["source_id"]), "sample": bool(info.get("sample"))}
+
+
+def pct_change(old: float, new: float) -> dict:
+    return {"pct_change": round((new - old) / old * 100, 2)}
+
+
+def mortgage_payment(price, down_pct, rate, term_yrs=30, taxes=0.0, insurance=0.0, hoa=0.0) -> dict:
+    """TEMPORARY stand-in. rate in percent; taxes and insurance annual; hoa monthly."""
+    loan = price * (1 - down_pct / 100)
+    r, n = rate / 100 / 12, term_yrs * 12
+    principal_interest = loan / n if r == 0 else loan * r / (1 - (1 + r) ** -n)
+    total = principal_interest + taxes / 12 + insurance / 12 + hoa
+    return {"loan_amount": round(loan, 2), "down_payment": round(price - loan, 2),
+            "principal_interest": round(principal_interest, 2), "monthly_total": round(total, 2)}
+
+
+def affordability(income, debts, down, rate, dti_max=36, term_yrs=30, taxes_ins_pct=2.0) -> dict:
+    """TEMPORARY stand-in. income annual gross, debts monthly, rate in percent, taxes+insurance as % of price/yr."""
+    budget = income / 12 * dti_max / 100 - debts
+    r, n = rate / 100 / 12, term_yrs * 12
+    factor = r / (1 - (1 + r) ** -n) if r else 1 / n
+    price = (budget + down * factor) / (factor + taxes_ins_pct / 100 / 12)  # (P - down)·factor + P·t/12 = budget
+    return {"max_monthly_housing": round(budget, 2), "max_price": round(max(price, 0.0), 2)}
+
+
+def compare_neighborhoods(a: str, b: str, metrics: list[str] | None = None) -> dict:
+    return {"found": False, "reason": "Neighborhood-level data source not decided yet (plan v2 §14)."}
+
+
+def _fn(name: str, description: str, props: dict, required: list[str]) -> dict:
+    return {"type": "function", "function": {"name": name, "description": description,
+                                             "parameters": {"type": "object", "properties": props, "required": required}}}
+
+
+NUM, STR = {"type": "number"}, {"type": "string"}
+TOOLS = [
+    _fn("search_knowledge", "Search the audited sources (laws, rules, official guides, news).", {"query": STR, "intent": STR}, ["query"]),
+    _fn("get_market_stats", "Official market statistic with its source and as-of date.",
+        {"metric": {"type": "string", "enum": METRICS}, "geo": {"type": "string", "enum": ["miami_dade", "us"]},
+         "property_type": {"type": "string", "enum": ["condo", "single_family", "all"]},
+         "period": {"type": "string", "description": "'latest', 'YYYY-MM' or 'YYYY-MM-DD'"}}, ["metric"]),
+    _fn("mortgage_payment", "Monthly payment. rate in percent; taxes and insurance annual; hoa monthly.",
+        {"price": NUM, "down_pct": NUM, "rate": NUM, "term_yrs": NUM, "taxes": NUM, "insurance": NUM, "hoa": NUM},
+        ["price", "down_pct", "rate"]),
+    _fn("affordability", "Maximum price. income annual gross, debts monthly, down in dollars, rate in percent.",
+        {"income": NUM, "debts": NUM, "down": NUM, "rate": NUM, "dti_max": NUM}, ["income", "debts", "down", "rate"]),
+    _fn("compare_neighborhoods", "Compare two neighborhoods on objective metrics.",
+        {"a": STR, "b": STR, "metrics": {"type": "array", "items": STR}}, ["a", "b"]),
+    _fn("pct_change", "Percent change from old to new.", {"old": NUM, "new": NUM}, ["old", "new"]),
+    _fn("update_profile", "Save buyer details the user shared.", {f: STR for f in PROFILE_FIELDS}, []),
+]
+FUNCTIONS = {"search_knowledge": search_knowledge, "get_market_stats": get_market_stats, "pct_change": pct_change,
+             "mortgage_payment": mortgage_payment, "affordability": affordability,
+             "compare_neighborhoods": compare_neighborhoods}
+
+
+def call_tool(name: str, args: dict, profile: dict):
+    if name == "update_profile":
+        profile.update({k: v for k, v in args.items() if k in PROFILE_FIELDS and v not in ("", None)})
+        return {"saved": sorted(profile)}
+    if name not in FUNCTIONS:
+        return {"error": f"unknown tool {name}"}
+    try:
+        return FUNCTIONS[name](**args)
+    except (TypeError, ValueError, ZeroDivisionError) as exc:
+        return {"error": str(exc)}

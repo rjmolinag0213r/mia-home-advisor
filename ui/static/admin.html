@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MIA Admin — Developer Tools</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Developer/grader page. Not linked from the buyer app. API calls are limited to this computer
+       (or need ADMIN_TOKEN) by ui/server.py:request_guard. Keys are configured in .env, never here. -->
+  <header class="app-header" role="banner">
+    <div class="brand-cluster">
+      <div class="brand-meta">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1>MIA Admin</h1>
+          <span class="badge amber">DEVELOPERS ONLY</span>
+        </div>
+        <div class="orb-status-pill"><span id="admin-status">Audit pipeline, safety checks and review queue</span></div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="pixel-btn ghost" href="/" style="text-decoration:none;">← Back to buyer app</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="settings-layout">
+
+      <!-- Left: read-only system status -->
+      <section class="pixel-panel" aria-labelledby="status-title">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="status-title">🧭 System status</h2>
+            <p class="panel-subtitle">Read-only. To change keys or models, edit <code class="mono">.env</code> (see <code class="mono">.env.example</code>) and restart <code class="mono">python run_ui.py</code>.</p>
+          </div>
+          <button type="button" class="pixel-btn ghost" id="btn-refresh">↻ Refresh</button>
+        </div>
+        <div id="status-grid" class="admin-grid"><p class="panel-subtitle">Loading…</p></div>
+
+        <h3 class="panel-title-sm" style="margin:16px 0 6px;">📈 Usage (privacy-safe counters)</h3>
+        <div id="telemetry-box" class="source-card" style="margin-top:0;"></div>
+      </section>
+
+      <!-- Right: checks + review queue -->
+      <section class="pixel-panel" aria-labelledby="checks-title">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="checks-title">🛡️ Safety &amp; quality checks</h2>
+            <p class="panel-subtitle">Same checks as the CLI: <code class="mono">run_pipeline.py --fixtures</code>, <code class="mono">advisor.agent --redteam / --conversations</code>.</p>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" class="pixel-btn primary" id="btn-run-fixtures">🧪 Audit cases</button>
+          <button type="button" class="pixel-btn teal" id="btn-run-redteam">🛡️ Red-team probes</button>
+          <button type="button" class="pixel-btn" id="btn-run-conversations">💬 Conversation eval</button>
+        </div>
+        <div id="diagnostics-output" class="source-card" style="margin-bottom:14px;" aria-live="polite">
+          <span class="panel-subtitle">Run a check to see results here.</span>
+        </div>
+
+        <details class="cite-drawer" open>
+          <summary>▸ ⚖️ Human review queue (<span id="kpi-queue">0</span> flagged)</summary>
+          <div style="margin-top:8px;">
+            <button type="button" class="pixel-btn ghost" id="btn-refresh-review" style="margin-bottom:8px;">Refresh queue</button>
+            <div id="review-pending-list" style="max-height:320px; overflow-y:auto;"></div>
+          </div>
+        </details>
+
+        <details class="cite-drawer" id="web-search-drawer" style="margin-top:10px;" hidden>
+          <summary>▸ 🌐 Test live web search</summary>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <label for="test-search-q" class="sr-only">Search query</label>
+            <input type="text" id="test-search-q" class="pixel-input" value="Miami-Dade condo milestone inspection updates" />
+            <button type="button" class="pixel-btn teal" id="btn-test-google-search">Search</button>
+          </div>
+          <div id="test-search-results" style="margin-top:10px; font-size:12.5px;"></div>
+        </details>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

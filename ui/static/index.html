@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIA — Miami Home Buyer Advisor</title>
+  <meta name="description" content="Ask MIA about buying a condo or home in Miami-Dade: Florida condo laws, flood disclosure, homestead, and monthly payments." />
+  <link rel="stylesheet" href="/styles.css" />
+  <!-- Umami is injected by app.js only when UMAMI_WEBSITE_ID is configured (no hard-coded third-party tracker). -->
+</head>
+<body>
+  <!-- Buyer-facing app only. Developer tools (API keys, audits, red-team, review queue) live at /admin. -->
+  <header class="app-header" role="banner">
+    <div class="brand-cluster">
+      <div class="orb-stage-well" id="hero-orb-mount" aria-hidden="true"></div>
+      <div class="brand-meta">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="brand-pixel-icon" style="display:inline-flex;" aria-hidden="true"></span>
+          <h1>MIA</h1>
+          <span class="brand-tagline">Miami-Dade Home &amp; Condo Advisor</span>
+        </div>
+        <div class="orb-status-pill" id="orb-status-pill" role="status" aria-live="polite">
+          <span class="orb-status-dot"></span>
+          <span id="orb-state-label">Ready to help</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="view-panel active" id="panel-chatbot" aria-label="Chat with MIA">
+      <div class="chatbot-layout">
+
+        <!-- Chat -->
+        <div class="pixel-panel chat-stage">
+          <div class="chat-topbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="chat-avatar-orb" style="display:inline-flex;" aria-hidden="true"></span>
+              <div>
+                <h2 class="chat-topbar-title">Ask about buying in Miami-Dade</h2>
+                <div class="chat-topbar-sub">Answers come from official Florida laws and guides. Tap a <span class="mono" style="color:var(--accent-teal-soft);">§</span> source chip to read the exact text.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+              <!-- Shown by app.js only when live web search is available -->
+              <label class="toggle-row" id="web-search-row" hidden title="Also look at recent web pages (not verified like official sources)">
+                <input type="checkbox" id="toggle-google-search" />
+                <span>🌐 Include web results</span>
+              </label>
+              <button type="button" class="pixel-btn ghost" id="btn-reset-chat">
+                New chat
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-prompts" aria-label="Suggested questions">
+            <button type="button" class="prompt-chip" data-prompt="What is a Structural Integrity Reserve Study (SIRS), and can a condo board waive reserves?">
+              🏢 Condo reserves (SIRS)
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="When does a condo building need a milestone inspection in Florida?">
+              🏗️ Building inspections
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="What is the current 30-year mortgage rate, and what is the monthly payment on a $550,000 Miami condo with 20% down, $6,200 taxes, $4,200 insurance, and $650 HOA?">
+              💵 Monthly payment
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="What must a seller tell me about flooding before I sign a contract?">
+              🌊 Flood disclosure
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="How does the Miami-Dade homestead exemption work and how much can it save on property taxes?">
+              🏠 Homestead savings
+            </button>
+          </div>
+
+          <div class="chat-stream" id="chat-stream" role="log" aria-live="polite" aria-label="Conversation with MIA"></div>
+
+          <form class="chat-composer" id="chat-form">
+            <label for="chat-input" class="sr-only">Your question for MIA</label>
+            <input
+              type="text"
+              id="chat-input"
+              class="pixel-input"
+              maxlength="1000"
+              placeholder="Ask about condos, inspections, flood zones, or monthly payments..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="pixel-btn primary" id="btn-send-chat">
+              Send ▶
+            </button>
+          </form>
+        </div>
+
+        <aside class="side-column" aria-label="Sources, market data and calculator">
+
+          <!-- Where the answer comes from -->
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <h2 class="panel-title-sm">📚 WHERE THIS ANSWER COMES FROM</h2>
+                <span class="badge teal" id="live-graph-status">READY</span>
+              </div>
+              <button type="button" class="pixel-btn ghost" id="btn-expand-graph" style="padding:3px 8px; min-height:24px; font-size:11px;">
+                ⛶ Expand
+              </button>
+            </div>
+
+            <div class="live-graph-box">
+              <canvas id="live-graph-canvas" width="340" height="215" style="width:100%; height:215px; cursor:pointer; display:block;" role="img" aria-label="Map of the laws and guides used in the answer"></canvas>
+            </div>
+
+            <div id="live-node-readout" class="live-node-readout">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:3px;">
+                <strong class="mono" style="font-size:11.5px; color:var(--accent-teal-soft);" id="live-node-title">Source map</strong>
+                <span class="badge purple" id="live-node-kind">WAITING</span>
+              </div>
+              <div id="live-node-text" style="font-size:11.5px; color:var(--text-secondary); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                Ask a question and MIA will show which laws and guides the answer is based on.
+              </div>
+            </div>
+          </div>
+
+          <!-- Market snapshot -->
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact">
+              <h2 class="panel-title-sm">📊 MIAMI-DADE MARKET</h2>
+            </div>
+            <div id="stats-registry-cards" class="snapshot-grid"></div>
+          </div>
+
+          <!-- Payment estimator -->
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact">
+              <h2 class="panel-title-sm">🧮 MONTHLY PAYMENT ESTIMATOR</h2>
+            </div>
+
+            <div class="calc-grid">
+              <div class="form-field">
+                <label for="calc-price">Price ($)</label>
+                <input type="number" id="calc-price" class="pixel-input num" value="525000" step="5000" min="1000" inputmode="decimal" />
+              </div>
+              <div class="form-field">
+                <label for="calc-down">Down (%)</label>
+                <input type="number" id="calc-down" class="pixel-input num" value="20" step="1" min="0" max="100" inputmode="decimal" />
+              </div>
+              <div class="form-field">
+                <label for="calc-rate">Rate (%)</label>
+                <input type="number" id="calc-rate" class="pixel-input num" value="7.32" step="0.01" min="0" inputmode="decimal" />
+              </div>
+              <div class="form-field">
+                <label for="calc-hoa">HOA ($/mo)</label>
+                <input type="number" id="calc-hoa" class="pixel-input num" value="550" step="25" min="0" inputmode="decimal" />
+              </div>
+              <div class="form-field">
+                <label for="calc-taxes">Tax ($/yr)</label>
+                <input type="number" id="calc-taxes" class="pixel-input num" value="6400" step="100" min="0" inputmode="decimal" />
+              </div>
+              <div class="form-field">
+                <label for="calc-ins">Insurance ($/yr)</label>
+                <input type="number" id="calc-ins" class="pixel-input num" value="4200" step="100" min="0" inputmode="decimal" />
+              </div>
+            </div>
+
+            <div id="res-mortgage" class="calc-result-box" aria-live="polite"></div>
+
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" class="pixel-btn primary" id="btn-calc-mortgage" style="flex:1;">
+                Calculate
+              </button>
+              <button type="button" class="pixel-btn teal" id="btn-ask-budget" style="flex:1;">
+                Ask MIA
+              </button>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Source viewer -->
+  <div id="graph-node-modal" class="modal-backdrop" style="display:none;">
+    <div class="pixel-panel" role="dialog" aria-modal="true" aria-labelledby="graph-modal-title" style="width:100%; max-width:920px; max-height:90vh; overflow-y:auto;">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="graph-modal-title">📚 Sources behind this answer</h2>
+          <p class="panel-subtitle" id="graph-modal-subtitle">
+            Tap any source to read the exact official text and open the original page.
+          </p>
+        </div>
+        <button type="button" class="pixel-btn ghost" id="btn-close-graph-modal">✕ Close</button>
+      </div>
+
+      <div id="graph-node-pills" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;"></div>
+
+      <div class="graph-modal-grid">
+        <div class="graph-canvas-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--px-border); font-size:11px; flex-wrap:wrap; gap:6px;">
+            <span class="mono" style="color:var(--text-secondary);">Source map</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge teal">■ Cited</span>
+              <span class="badge purple">■ Official source</span>
+              <span class="badge amber">■ Related law</span>
+            </div>
+          </div>
+          <canvas id="cite-graph-canvas" width="520" height="340" style="width:100%; height:340px; cursor:pointer; image-rendering:pixelated;" role="img" aria-label="Map of the sources behind this answer"></canvas>
+        </div>
+
+        <div id="graph-node-detail" class="source-card" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/thinking-orbs.js"></script>
+  <script src="/graph-modal.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
