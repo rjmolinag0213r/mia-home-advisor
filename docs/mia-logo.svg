@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="MIA logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#bg)"/>
+  <!-- condo tower -->
+  <rect x="58" y="44" width="40" height="92" rx="4" fill="#F5F3FF"/>
+  <g fill="#6D28D9">
+    <rect x="65" y="54" width="9" height="9"/><rect x="82" y="54" width="9" height="9"/>
+    <rect x="65" y="70" width="9" height="9"/><rect x="82" y="70" width="9" height="9"/>
+    <rect x="65" y="86" width="9" height="9"/><rect x="82" y="86" width="9" height="9"/>
+    <rect x="65" y="102" width="9" height="9"/><rect x="82" y="102" width="9" height="9"/>
+  </g>
+  <!-- house -->
+  <path d="M104 92 L132 68 L160 92 Z" fill="#2DD4BF"/>
+  <rect x="110" y="92" width="44" height="44" rx="3" fill="#F5F3FF"/>
+  <rect x="126" y="112" width="12" height="24" fill="#0F766E"/>
+  <!-- palm -->
+  <path d="M40 136 Q44 108 50 96" stroke="#F5F3FF" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M50 96 Q38 90 30 96 M50 96 Q46 84 36 82 M50 96 Q58 86 66 88" stroke="#2DD4BF" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="26" y="136" width="148" height="4" rx="2" fill="#2DD4BF"/>
+  <text x="100" y="174" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="26" font-weight="700" fill="#F5F3FF" letter-spacing="6">MIA</text>
+</svg>
