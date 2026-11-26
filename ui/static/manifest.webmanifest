@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "MIA — Miami-Dade Home & Condo Advisor",
+  "short_name": "MIA",
+  "description": "Cited answers about buying a home or condo in Miami-Dade, plus property lookup from a photo.",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08070D",
+  "theme_color": "#110E1B",
+  "categories": ["finance", "lifestyle", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Look up a property",
+      "short_name": "Property lookup",
+      "url": "/?mode=property",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

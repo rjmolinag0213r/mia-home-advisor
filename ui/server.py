@@ -22,7 +22,7 @@ from pathlib import Path
 import config
 import llm
 from advisor import agent as advisor_agent
-from advisor import guardrails, retrieval, tools
+from advisor import guardrails, parcels, photo, property_lookup, retrieval, tools
 from audit import gates, golden, llm_assist, pipeline, review_cli
 from ingest import discover
 from manifest.validate import load_sources, validate
@@ -35,6 +35,12 @@ _SESSIONS: "OrderedDict[str, advisor_agent.Advisor]" = OrderedDict()
 MAX_SESSIONS = 200          # oldest chat memories are dropped first (was unbounded)
 MAX_BODY_BYTES = 1_000_000  # reject huge POST bodies instead of reading them into memory
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+# A tunnel or hosting proxy on this machine connects from 127.0.0.1 but adds one of these headers.
+# Such a request came from the internet, so it never counts as "this computer" for admin endpoints.
+FORWARDED_HEADERS = ("X-Forwarded-For", "Forwarded", "X-Real-IP", "CF-Connecting-IP", "True-Client-IP")
+# Installable web app files: right content types, and phones must re-check them so updates arrive.
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+NO_CACHE_FILES = {"sw.js", "manifest.webmanifest"}
 # Endpoints that change configuration, the knowledge base or run long jobs. Buyers never need them.
 ADMIN_GET = {"/api/settings", "/api/overview", "/api/review", "/api/analytics", "/api/sources", "/api/reports"}
 ADMIN_POST = {"/api/settings", "/api/review/decide", "/api/pipeline/run", "/api/web-search"}
@@ -57,6 +63,21 @@ def _host_only(value: str) -> str:
     return value.rsplit(":", 1)[0] if value.count(":") == 1 else value
 
 
+def allowed_hosts() -> set[str]:
+    """Public host names from ALLOWED_HOSTS (tunnel or hosting address), lower-case, no port."""
+    return {_host_only(h) for h in (config.ALLOWED_HOSTS or "").split(",") if h.strip()}
+
+
+def host_allowed(host: str, allowed: set[str]) -> bool:
+    """Exact name, or a leading-dot suffix: ".trycloudflare.com" allows any quick-tunnel address."""
+    return any(host == a or (a.startswith(".") and host.endswith(a)) for a in allowed)
+
+
+def is_local_request(headers, client_ip: str) -> bool:
+    """True only for a browser on this computer: loopback address AND not relayed by a proxy/tunnel."""
+    return client_ip in LOOPBACK and not any(headers.get(h) for h in FORWARDED_HEADERS)
+
+
 def request_guard(method: str, path: str, headers, client_ip: str, bind_host: str = "127.0.0.1"):
     """Return (status, body) to reject a request, or None to let it through.
 
@@ -64,12 +85,16 @@ def request_guard(method: str, path: str, headers, client_ip: str, bind_host: st
     - CSRF: a POST must be JSON (forces a CORS preflight, which this server never approves) and, when the
       browser sends an Origin, it must be this same server. A random website can no longer change Settings
       (e.g. point LLM_BASE_URL at itself to steal the API key) or approve review items.
-    - Admin endpoints: need X-Admin-Token when ADMIN_TOKEN is set; otherwise only this computer may call them.
+    - Admin endpoints: need X-Admin-Token when ADMIN_TOKEN is set; otherwise only this computer may call them
+      (a request relayed by a tunnel/proxy is never "this computer", even though it arrives from 127.0.0.1).
+    - ALLOWED_HOSTS: the public names (tunnel / hosting) this server may also answer to; others are refused.
     """
     host_header = headers.get("Host") or ""
     host = _host_only(host_header)
-    if bind_host in LOOPBACK and host and host not in LOOPBACK:
-        return 403, {"error": "Unexpected Host header", "code": "bad_host"}
+    if host and host not in LOOPBACK:
+        allowed = allowed_hosts()
+        if (allowed and not host_allowed(host, allowed)) or (not allowed and bind_host in LOOPBACK):
+            return 403, {"error": "Unexpected Host header", "code": "bad_host"}
     if method == "POST":
         ctype = (headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if ctype != "application/json":
@@ -82,7 +107,7 @@ def request_guard(method: str, path: str, headers, client_ip: str, bind_host: st
         if config.ADMIN_TOKEN:
             if not hmac.compare_digest(headers.get("X-Admin-Token") or "", config.ADMIN_TOKEN):
                 return 401, {"error": "Admin token required for this action", "code": "admin_token_required"}
-        elif client_ip not in LOOPBACK:
+        elif not is_local_request(headers, client_ip):
             return 403, {"error": "Admin actions are only allowed from this computer (or set ADMIN_TOKEN).",
                          "code": "admin_local_only"}
     return None
@@ -90,12 +115,14 @@ def request_guard(method: str, path: str, headers, client_ip: str, bind_host: st
 
 def source_names() -> dict[str, str]:
     """Readable names for source ids (e.g. freddie_pmms → "Freddie Mac PMMS …"), shown to buyers."""
-    return {s["id"]: s.get("name") or s["id"] for s in load_sources()}
+    names = {s["id"]: s.get("name") or s["id"] for s in load_sources()}
+    names.update(parcels.SOURCE_NAMES)  # property lookup: county record / sample lot / buyer's photo
+    return names
 
 
 def sample_source_ids() -> list[str]:
     """Sources marked "sample": true in the manifest (hand-made demo files in sources_local/, not real documents)."""
-    return sorted(s["id"] for s in load_sources() if s.get("sample"))
+    return sorted([s["id"] for s in load_sources() if s.get("sample")] + [parcels.RECORD_SOURCE_SAMPLE])
 
 
 def build_public_info(root: Path | None = None) -> dict:
@@ -223,8 +250,44 @@ def list_reports(root: Path | None = None) -> list[dict]:
     return out
 
 
+def property_lookup_api(body: dict, root: Path | None = None) -> tuple[int, dict]:
+    """POST /api/property/lookup — {session_id, lat, lon, heading?, location_source?, image?} → nearby lots.
+
+    The photo (optional, a data URL the phone already shrank) is analyzed and then dropped; only the
+    observations are kept with the session so the chosen lot can be cited in the next chat turn.
+    """
+    config.reload_env()
+    try:
+        lat, lon = float(body.get("lat")), float(body.get("lon"))
+        heading = body.get("heading")
+        heading = None if heading in (None, "") else float(heading)
+    except (TypeError, ValueError):
+        return 400, {"error": "We need your location to find the property. Turn on location or drop a pin."}
+    session_id = str(body.get("session_id") or "default")
+    image = body.get("image") or None
+    try:
+        result = property_lookup.lookup(session_id, lat, lon, heading=heading, image=image,
+                                        location_source=str(body.get("location_source") or "device"))
+    except ValueError as exc:
+        return 400, {"error": str(exc)}
+    except parcels.ParcelLookupError as exc:
+        print(f"[property lookup] {exc}")
+        return 502, {"error": "The county property map isn't answering right now. Please try again shortly."}
+    analytics.track_event("property_lookup", result["photo_analysis"], root)
+    return 200, {**result, "provider": "sample" if result["sample"] else "live"}
+
+
 def handle_api_get(path: str, query: dict[str, list[str]], root: Path | None = None) -> tuple[int, dict]:
     root = Path(root or config.DATA_DIR)
+    if path == "/api/property/config":
+        config.reload_env()
+        return 200, {
+            "provider": "live" if config.PARCEL_PROVIDER == "live" else "sample",
+            "photo_analysis": photo.available(),
+            "demo_locations": parcels.demo_locations(),
+            "max_image_bytes": photo.MAX_IMAGE_BYTES,
+        }
+
     if path == "/api/public":
         return 200, build_public_info(root)
 
@@ -297,9 +360,25 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
         analytics.track_event(str(body.get("event") or "ui_event"), str(body.get("category") or "ui"), root)
         return 200, {"ok": True}
 
+    if path == "/api/property/lookup":
+        return property_lookup_api(body, root)
+
+    if path == "/api/property/search":
+        config.reload_env()
+        try:
+            result = property_lookup.search(str(body.get("session_id") or "default"),
+                                            str(body.get("query") or "")[:120], image=body.get("image") or None)
+        except ValueError as exc:
+            return 400, {"error": str(exc)}
+        except parcels.ParcelLookupError as exc:
+            print(f"[property search] {exc}")
+            return 502, {"error": "The county property map isn't answering right now. Please try again shortly."}
+        return 200, {**result, "provider": "sample" if result["sample"] else "live"}
+
     if path == "/api/chat":
         session_id = str(body.get("session_id") or "default")
         if body.get("reset"):
+            property_lookup.forget(session_id)
             adv = get_advisor(session_id, reset=True)
             return 200, {"status": "reset", "profile": adv.profile}
         message = str(body.get("message") or "").strip()
@@ -335,7 +414,32 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
             except Exception as exc:
                 web_results = [{"title": "Google Search Notice", "url": "", "description": str(exc)}]
 
-        answer = adv.ask(message, extra_sources=extra_sources, as_of=as_of)
+        # Property photo lookup: the lot the buyer picked becomes source [1] (and their photo notes [2]).
+        prop = body.get("property") if isinstance(body.get("property"), dict) else None
+        answer = None
+        if prop:
+            lookup_id = str(prop.get("lookup_id") or "")
+            selected = property_lookup.get_selected(session_id, lookup_id, str(prop.get("folio") or ""))
+            if not selected:
+                return 409, {"error": "That property lookup has expired. Please look it up again."}
+            cand, observed = selected
+            prop_sources = [c for c in property_lookup.sources_for(cand, observed, lookup_id)
+                            if not gates.INJECTION.search(c["text"])]
+            if len(prop_sources) < 2:
+                observed = None  # photo notes dropped (e.g. text in the photo tried to give instructions)
+            extra_sources = prop_sources + (extra_sources or [])
+            if not llm.available():
+                answer = property_lookup.offline_answer(cand, observed, advisor_agent.DISCLAIMER_TEXT,
+                                                        advisor_agent.SAMPLE_NOTE)
+                adv.trace = {"intent": "property_lookup", "sources": prop_sources, "tools": [],
+                             "evidence": [message] + [c["text"] for c in prop_sources],
+                             "steps": [{"state": "searching", "label": "Reading the county record"},
+                                       {"state": "composing", "label": "Checking the answer"}],
+                             "mode": "rules_fallback", "guardrail_issues": []}
+                adv.history += [{"role": "user", "content": message}, {"role": "assistant", "content": answer}]
+                analytics.track_event("property_lookup_answer", "rules", root)
+        if answer is None:  # normal path (and property answers when an LLM is configured)
+            answer = adv.ask(message, extra_sources=extra_sources, as_of=as_of)
         trace = adv.trace
         analytics.track_event("chat_query", trace.get("intent", "process"), root)
         check_issues = guardrails.check(answer, trace.get("evidence", []), trace.get("intent", ""))
@@ -544,10 +648,14 @@ class AdvisorRequestHandler(BaseHTTPRequestHandler):
         if not file_path.is_relative_to(STATIC_DIR.resolve()) or not file_path.is_file():
             file_path = STATIC_DIR / "index.html"
         ctype, _ = mimetypes.guess_type(str(file_path))
+        ctype = ctype or "text/html"
+        text_like = ctype.startswith("text/") or ctype.endswith(("javascript", "json", "+xml", "svg+xml"))
         raw = file_path.read_bytes()
         self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", f"{ctype or 'text/html'}; charset=utf-8")
+        self.send_header("Content-Type", f"{ctype}; charset=utf-8" if text_like else ctype)
         self.send_header("Content-Length", str(len(raw)))
+        if file_path.name in NO_CACHE_FILES:
+            self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(raw)
 
@@ -576,8 +684,8 @@ class AdvisorRequestHandler(BaseHTTPRequestHandler):
 
 
 def serve(host: str = "127.0.0.1", port: int = 8501) -> None:
-    if host not in LOOPBACK and not config.ADMIN_TOKEN:
-        # Reachable from other machines: never leave Settings / review / pipeline open to them.
+    if (host not in LOOPBACK or config.ALLOWED_HOSTS) and not config.ADMIN_TOKEN:
+        # Reachable from other machines (or through a tunnel): never leave review / pipeline open to them.
         config.ADMIN_TOKEN = secrets.token_urlsafe(18)
         os.environ["ADMIN_TOKEN"] = config.ADMIN_TOKEN  # survives config.reload_env()
         print(f"ADMIN_TOKEN was not set; generated one for this run: {config.ADMIN_TOKEN}")

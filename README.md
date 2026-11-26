@@ -114,6 +114,12 @@ flowchart LR
 - Run the checks: `python -m unittest discover -s tests`, `python -m advisor.agent --redteam`, `python -m advisor.agent --conversations`, `python run_pipeline.py --eval`.
 - Example AI answers: [`presentation/ai_mode_sample_answers.md`](presentation/ai_mode_sample_answers.md).
 
+## 📱 On your phone + 📷 Property photo lookup
+- MIA installs from the browser as a web app: **no App Store / Google Play**. iPhone: Share → Add to Home Screen; Android: tap *Install MIA*.
+- In the chat box, the **mode button** → *Look up a property*: take a photo, MIA finds the lot you're facing, pulls its county record (source [1]), checks the photo against it (source [2]) and answers in the chat.
+- Demo mode (default) uses 20 labeled **SAMPLE** lots near MDC Wolfson and North Campus; `PARCEL_PROVIDER=live` uses Miami-Dade's Property Boundary View open data. Photos are never stored.
+- Setup, phone tunnel and details: [`docs/PHONE_APP.md`](docs/PHONE_APP.md).
+
 > ⚠️ **Sample data:** 22 sources in `sources_local/` (including the MIAMI REALTORS® market report, CFPB guides and two market dashboards) are hand-made demo files, marked `"sample": true` in `manifest/sources.json` and labeled 🧪 in the app. The Florida Statutes, Freddie Mac rates, HUD/DBPR/Property Appraiser pages and Miami Today news are real. MIA is a class project, **not** legal, lending or real estate advice.
 
 ## Video Demo

@@ -58,6 +58,21 @@ UMAMI_WEBSITE_ID = os.environ.get("UMAMI_WEBSITE_ID") or ""
 # Empty = those endpoints only answer requests from this computer.
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
 
+# Public web address(es) this server answers to, comma-separated (e.g. "mia.example.com,.trycloudflare.com";
+# a leading dot allows every sub-address).
+# Needed when MIA runs behind a tunnel or hosting proxy so phones can reach it over HTTPS.
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS") or ""
+
+# Property photo lookup (advisor/parcels.py).
+#   sample = hand-made demo lots in sources_local/sample_parcels.geojson (works offline; labeled SAMPLE)
+#   live   = Miami-Dade "Property Boundary View" open-data layer (needs internet)
+PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "sample").lower()
+# Optional: the layer's query URL (.../FeatureServer/0). Empty = looked up from the county's Open Data item.
+PARCEL_LAYER_URL = os.environ.get("PARCEL_LAYER_URL") or ""
+PARCEL_HUB_ITEM = os.environ.get("PARCEL_HUB_ITEM") or "ed0468f5e579464b84727a4ab614fd40"
+# Photo analysis by the vision model (Gemini). Off = location + county record only.
+PHOTO_ANALYSIS_ENABLED = (os.environ.get("PHOTO_ANALYSIS_ENABLED") or "true").lower() in ("1", "true", "yes")
+
 # Thresholds from plan v2 §7 and §10
 NEAR_DUP_COSINE = 0.97
 FLAG_STORM_RATIO = 0.20
@@ -72,6 +87,7 @@ def reload_env() -> None:
     global LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, USER_AGENT, BRAVE_API_KEY
     global ALERT_EMAIL_TO, SMTP_HOST, SMTP_PORT
     global UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID, ADMIN_TOKEN
+    global ALLOWED_HOSTS, PARCEL_PROVIDER, PARCEL_LAYER_URL, PARCEL_HUB_ITEM, PHOTO_ANALYSIS_ENABLED
     _load_dotenv(ROOT / ".env", override=True)
     ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
     d = Path(os.environ.get("DATA_DIR") or "data").expanduser()
@@ -89,6 +105,11 @@ def reload_env() -> None:
     SMTP_PORT = int(os.environ.get("SMTP_PORT") or "587")
     UMAMI_SCRIPT_URL = os.environ.get("UMAMI_SCRIPT_URL") or "https://cloud.umami.is/script.js"
     UMAMI_WEBSITE_ID = os.environ.get("UMAMI_WEBSITE_ID") or ""
+    ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS") or ""
+    PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "sample").lower()
+    PARCEL_LAYER_URL = os.environ.get("PARCEL_LAYER_URL") or ""
+    PARCEL_HUB_ITEM = os.environ.get("PARCEL_HUB_ITEM") or "ed0468f5e579464b84727a4ab614fd40"
+    PHOTO_ANALYSIS_ENABLED = (os.environ.get("PHOTO_ANALYSIS_ENABLED") or "true").lower() in ("1", "true", "yes")
 
 
 URL_KEYS = {"LLM_BASE_URL", "UMAMI_SCRIPT_URL"}

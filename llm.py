@@ -132,6 +132,22 @@ def chat_json(system: str, user: str, max_tokens: int = 800):
     return parse_json(reply.get("content") or "")
 
 
+def vision_json(system: str, prompt: str, image_data_url: str, max_tokens: int = 500):
+    """Ask the chat model about one image (OpenAI-compatible image_url content; Gemini supports it).
+
+    Used only by advisor/photo.py. The reply is parsed as JSON and cleaned up by the caller.
+    """
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": [
+            {"type": "text", "text": prompt},
+            {"type": "image_url", "image_url": {"url": image_data_url}},
+        ]},
+    ]
+    reply = chat(messages, max_tokens=max_tokens)
+    return parse_json(reply.get("content") or "")
+
+
 def parse_json(text: str):
     """Parse the first JSON object or array in a model reply."""
     match = re.search(r"\{.*\}|\[.*\]", text, re.S)

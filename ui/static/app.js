@@ -311,7 +311,14 @@
     const bubble = document.createElement("div");
     bubble.className = "msg-bubble";
     if (role === "user") {
-      bubble.textContent = text;
+      if (meta && meta.photoUrl) {  // property lookup: show the buyer's photo above their message
+        const img = document.createElement("img");
+        img.className = "msg-photo-thumb";
+        img.src = meta.photoUrl;
+        img.alt = "Your property photo";
+        bubble.appendChild(img);
+      }
+      bubble.appendChild(document.createTextNode(text));
     } else {
       bubble.innerHTML = formatChatBody(text, (meta && meta.sources) || []);
     }
@@ -389,9 +396,11 @@
     if (row) row.remove();
   }
 
-  async function sendChatMessage(message) {
+  /** opts.property = {lookup_id, folio} from property-lookup.js; opts.photoUrl shows the photo in the bubble. */
+  async function sendChatMessage(message, opts) {
+    opts = opts || {};
     if (chatBusy || !message || !message.trim()) return;
-    appendChatMessage("user", message);
+    appendChatMessage("user", message, opts.photoUrl ? { photoUrl: opts.photoUrl } : null);
     el("chat-input").value = "";
     setChatBusy(true);
     showTypingIndicator();
@@ -404,6 +413,7 @@
         message: message.trim(),
         session_id: chatSessionId,
         use_google_search: useWeb,
+        ...(opts.property ? { property: opts.property } : {}),
       });
       hideTypingIndicator();
       if (window.updateLiveGraph && resp.subgraph) window.updateLiveGraph(resp.subgraph, "cite:1");
@@ -496,6 +506,7 @@
         console.error("Reset error:", err);
       }
       el("chat-stream").innerHTML = "";
+      document.dispatchEvent(new CustomEvent("mia:chat-reset"));
       appendChatMessage("assistant", "New chat started. What would you like to know about buying in Miami-Dade?");
     });
 
@@ -525,4 +536,14 @@
     runMortgageCalc();
     loadPublicInfo();
   });
+
+  // Used by property-lookup.js (kept separate so this file barely changes).
+  window.MIA_CHAT = {
+    send: sendChatMessage,
+    sessionId: chatSessionId,
+    isBusy: () => chatBusy,
+    post: apiPost,
+    get: apiGet,
+    setOrbState,
+  };
 })();
