@@ -33,7 +33,7 @@ cd project5_final_system
 python -m venv .venv && .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu   # or /whl/cu130 for an NVIDIA GPU
 pip install -r requirements.txt
-python src/integration/orchestrate.py --stages all       # ~4 min on an RTX 5070 Ti, ~10 min on CPU
+python src/integration/orchestrate.py --stages all       # about 1.5 min on a CPU (measured in a fresh clone); faster on a GPU
 pytest -q                                                 # 13 tests (incl. the end-to-end smoke test)
 ```
 
