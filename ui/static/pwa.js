@@ -80,6 +80,12 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if ("serviceWorker" in navigator && window.isSecureContext) {
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        // A new version of MIA took over: reload once so the page and its scripts match.
+        if (hadController && !reloaded) { reloaded = true; location.reload(); }
+      });
       navigator.serviceWorker.register("/sw.js").catch((err) => console.warn("Service worker not registered:", err));
     }
 

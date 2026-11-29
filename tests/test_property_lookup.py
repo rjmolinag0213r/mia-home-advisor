@@ -282,6 +282,21 @@ class TestInstallableApp(unittest.TestCase):
                        'id="install-sheet"'):
             self.assertIn(needle, html)
 
+    def test_updates_never_mix_old_scripts_with_a_new_page(self):
+        """Fix 2026-11-29: after the Market Speed update, the cached old app.js ignored the new tab button."""
+        import re
+        for page in ("index.html", "admin.html"):
+            html = (STATIC / page).read_text(encoding="utf-8")
+            local = re.findall(r'(?:<script src|<link rel="stylesheet" href)="(/[\w.-]+\.(?:js|css)[^"]*)"', html)
+            self.assertTrue(local, page)
+            versions = {re.search(r"\?v=(\w+)$", u).group(1) if "?v=" in u else None for u in local}
+            self.assertEqual(len(versions), 1, (page, local))  # every file carries the same ?v= tag
+            self.assertNotIn(None, versions, page)
+        sw = (STATIC / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("ignoreSearch: true", sw)                 # offline fallback still finds tagged files
+        self.assertNotIn("return cached || fresh", sw)         # no cache-first for app files
+        self.assertIn("controllerchange", (STATIC / "pwa.js").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

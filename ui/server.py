@@ -678,8 +678,8 @@ class AdvisorRequestHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", f"{ctype}; charset=utf-8" if text_like else ctype)
         self.send_header("Content-Length", str(len(raw)))
-        if file_path.name in NO_CACHE_FILES:
-            self.send_header("Cache-Control", "no-cache")
+        if file_path.name in NO_CACHE_FILES or file_path.suffix in (".html", ".js", ".css"):
+            self.send_header("Cache-Control", "no-cache")  # re-check so an update never mixes old and new files
         self.end_headers()
         self.wfile.write(raw)
 

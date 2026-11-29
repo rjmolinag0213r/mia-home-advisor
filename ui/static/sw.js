@@ -5,7 +5,7 @@
  * and checked) and never sees photos (they go straight to /api/property/lookup and are not stored).
  * Bump CACHE_VERSION whenever a shell file changes so phones pick up the new version.
  */
-const CACHE_VERSION = "mia-shell-v3";  // v3: Market Speed tab
+const CACHE_VERSION = "mia-shell-v4";  // v4: network-first shell (v3 could pair a new page with old scripts)
 const SHELL = [
   "/",
   "/styles.css",
@@ -50,16 +50,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Shell files: answer from cache at once, refresh the cache in the background.
+  // Shell files: network first, so the page and its scripts always come from the same version
+  // (cache-first used to pair a new page with an old app.js after an update: the new tab button did
+  // nothing). The cache is only the offline fallback; ?v= tags are ignored when matching it.
   event.respondWith(
-    caches.open(CACHE_VERSION).then((cache) =>
-      cache.match(req).then((cached) => {
-        const fresh = fetch(req).then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        }).catch(() => cached);
-        return cached || fresh;
-      })
-    )
+    fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy));
+      }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || Response.error()))
   );
 });
