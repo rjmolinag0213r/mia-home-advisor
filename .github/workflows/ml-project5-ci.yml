@@ -1,0 +1,25 @@
+name: ml-project5-ci
+on:
+  push:
+    paths: ["project5_final_system/**", ".github/workflows/ml-project5-ci.yml"]
+  pull_request:
+    paths: ["project5_final_system/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project5_final_system
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install (CPU PyTorch)
+        run: |
+          pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Lint
+        run: ruff check src tests tools
+      - name: Tests
+        run: pytest -q
