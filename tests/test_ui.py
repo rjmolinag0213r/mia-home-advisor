@@ -153,5 +153,30 @@ class TestWebUIApi(unittest.TestCase):
         code, _ = server.handle_api_get("/api/auth/me", {"token": ["loc_x"]}, self.root)
         self.assertEqual(code, 404)
 
+
+class TestPortClash(unittest.TestCase):
+    """Another program on the port (e.g. Streamlit on 8501) must not silently share it with MIA."""
+
+    def test_busy_port_moves_to_the_next_free_one(self):
+        import socket
+        other = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        other.bind(("127.0.0.1", 0))
+        other.listen()
+        busy = other.getsockname()[1]
+        try:
+            self.assertTrue(server.port_in_use(busy))
+            srv, port = server.open_server("127.0.0.1", busy, tries=10)
+            try:
+                self.assertNotEqual(port, busy)
+                self.assertGreater(port, busy)
+            finally:
+                srv.server_close()
+        finally:
+            other.close()
+
+    def test_windows_binds_exclusively(self):
+        self.assertEqual(server.MIAServer.allow_reuse_address, os.name != "nt")
+
+
 if __name__ == "__main__":
     unittest.main()

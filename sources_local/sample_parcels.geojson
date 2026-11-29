@@ -1,0 +1,1081 @@
+{
+ "type": "FeatureCollection",
+ "name": "sample_parcels",
+ "_comment": "HAND-MADE SAMPLE DATA for the CAI 4505C class demo. These are NOT real Miami-Dade parcels or property records: folios start with SAMPLE- and addresses say 'demo lot'. Field names match the county's Property Boundary View open-data layer so the same code reads live data.",
+ "demo_locations": [
+  {
+   "name": "MDC Wolfson Campus (demo block)",
+   "lat": 25.7776,
+   "lon": -80.1898,
+   "heading": 0
+  },
+  {
+   "name": "MDC North Campus (demo block)",
+   "lat": 25.8786,
+   "lon": -80.2434,
+   "heading": 0
+  }
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WN1",
+    "TRUE_SITE_ADDR_NO_UNIT": "101 NE Sample St (demo lot WN1)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1903387,
+       25.7776633
+      ],
+      [
+       -80.1901392,
+       25.7776633
+      ],
+      [
+       -80.1901392,
+       25.77798
+      ],
+      [
+       -80.1903387,
+       25.77798
+      ],
+      [
+       -80.1903387,
+       25.7776633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WN2",
+    "TRUE_SITE_ADDR_NO_UNIT": "103 NE Sample St (demo lot WN2)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 4,
+    "BATHROOM_COUNT": 3,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 2,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 2240,
+    "LOT_SIZE": 7200,
+    "YEAR_BUILT": 1978,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 512000,
+    "DOS_1": "2021-03",
+    "PRICE_1": 540000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1901192,
+       25.7776633
+      ],
+      [
+       -80.1899197,
+       25.7776633
+      ],
+      [
+       -80.1899197,
+       25.77798
+      ],
+      [
+       -80.1901192,
+       25.77798
+      ],
+      [
+       -80.1901192,
+       25.7776633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WN3",
+    "TRUE_SITE_ADDR_NO_UNIT": "105 NE Sample St (demo lot WN3)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1898998,
+       25.7776633
+      ],
+      [
+       -80.1897002,
+       25.7776633
+      ],
+      [
+       -80.1897002,
+       25.77798
+      ],
+      [
+       -80.1898998,
+       25.77798
+      ],
+      [
+       -80.1898998,
+       25.7776633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WN4",
+    "TRUE_SITE_ADDR_NO_UNIT": "107 NE Sample St (demo lot WN4)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0802",
+    "DOR_DESC": "MULTIFAMILY 2-9 UNITS",
+    "BEDROOM_COUNT": 6,
+    "BATHROOM_COUNT": 4,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 3,
+    "UNIT_COUNT": 4,
+    "BUILDING_HEATED_AREA": 3900,
+    "LOT_SIZE": 7400,
+    "YEAR_BUILT": 1965,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 760000,
+    "DOS_1": "2016-11",
+    "PRICE_1": 610000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1896803,
+       25.7776633
+      ],
+      [
+       -80.1894808,
+       25.7776633
+      ],
+      [
+       -80.1894808,
+       25.77798
+      ],
+      [
+       -80.1896803,
+       25.77798
+      ],
+      [
+       -80.1896803,
+       25.7776633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WN5",
+    "TRUE_SITE_ADDR_NO_UNIT": "109 NE Sample St (demo lot WN5)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "Y",
+    "DOR_CODE_CUR": "0407",
+    "DOR_DESC": "RESIDENTIAL - TOTAL VALUE (CONDO)",
+    "BEDROOM_COUNT": 2,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 6,
+    "UNIT_COUNT": 48,
+    "BUILDING_HEATED_AREA": 1080,
+    "LOT_SIZE": 0,
+    "YEAR_BUILT": 2006,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 455000,
+    "DOS_1": "2022-08",
+    "PRICE_1": 470000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1894608,
+       25.7776633
+      ],
+      [
+       -80.1892613,
+       25.7776633
+      ],
+      [
+       -80.1892613,
+       25.77798
+      ],
+      [
+       -80.1894608,
+       25.77798
+      ],
+      [
+       -80.1894608,
+       25.7776633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WS1",
+    "TRUE_SITE_ADDR_NO_UNIT": "102 NE Sample St (demo lot WS1)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0410",
+    "DOR_DESC": "TOWNHOUSE",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 1,
+    "FLOOR_COUNT": 2,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1650,
+    "LOT_SIZE": 2400,
+    "YEAR_BUILT": 2012,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 389000,
+    "DOS_1": "2020-01",
+    "PRICE_1": 335000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1903387,
+       25.7775367
+      ],
+      [
+       -80.1903387,
+       25.77722
+      ],
+      [
+       -80.1901392,
+       25.77722
+      ],
+      [
+       -80.1901392,
+       25.7775367
+      ],
+      [
+       -80.1903387,
+       25.7775367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WS2",
+    "TRUE_SITE_ADDR_NO_UNIT": "104 NE Sample St (demo lot WS2)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1901192,
+       25.7775367
+      ],
+      [
+       -80.1901192,
+       25.77722
+      ],
+      [
+       -80.1899197,
+       25.77722
+      ],
+      [
+       -80.1899197,
+       25.7775367
+      ],
+      [
+       -80.1901192,
+       25.7775367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WS3",
+    "TRUE_SITE_ADDR_NO_UNIT": "106 NE Sample St (demo lot WS3)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0081",
+    "DOR_DESC": "VACANT RESIDENTIAL",
+    "BEDROOM_COUNT": 0,
+    "BATHROOM_COUNT": 0,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 0,
+    "UNIT_COUNT": 0,
+    "BUILDING_HEATED_AREA": 0,
+    "LOT_SIZE": 5800,
+    "YEAR_BUILT": 0,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 145000,
+    "DOS_1": "2018-04",
+    "PRICE_1": 120000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1898998,
+       25.7775367
+      ],
+      [
+       -80.1898998,
+       25.77722
+      ],
+      [
+       -80.1897002,
+       25.77722
+      ],
+      [
+       -80.1897002,
+       25.7775367
+      ],
+      [
+       -80.1898998,
+       25.7775367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WS4",
+    "TRUE_SITE_ADDR_NO_UNIT": "108 NE Sample St (demo lot WS4)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "1111",
+    "DOR_DESC": "STORE - RETAIL OUTLET",
+    "BEDROOM_COUNT": 0,
+    "BATHROOM_COUNT": 1,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 2800,
+    "LOT_SIZE": 6600,
+    "YEAR_BUILT": 1971,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 690000,
+    "DOS_1": "2015-09",
+    "PRICE_1": 520000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1896803,
+       25.7775367
+      ],
+      [
+       -80.1896803,
+       25.77722
+      ],
+      [
+       -80.1894808,
+       25.77722
+      ],
+      [
+       -80.1894808,
+       25.7775367
+      ],
+      [
+       -80.1896803,
+       25.7775367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-WS5",
+    "TRUE_SITE_ADDR_NO_UNIT": "110 NE Sample St (demo lot WS5)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33132",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 4,
+    "BATHROOM_COUNT": 3,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 2,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 2240,
+    "LOT_SIZE": 7200,
+    "YEAR_BUILT": 1978,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 512000,
+    "DOS_1": "2021-03",
+    "PRICE_1": 540000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1894608,
+       25.7775367
+      ],
+      [
+       -80.1894608,
+       25.77722
+      ],
+      [
+       -80.1892613,
+       25.77722
+      ],
+      [
+       -80.1892613,
+       25.7775367
+      ],
+      [
+       -80.1894608,
+       25.7775367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NN1",
+    "TRUE_SITE_ADDR_NO_UNIT": "201 NW Sample Ave (demo lot NN1)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 4,
+    "BATHROOM_COUNT": 3,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 2,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 2240,
+    "LOT_SIZE": 7200,
+    "YEAR_BUILT": 1978,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 512000,
+    "DOS_1": "2021-03",
+    "PRICE_1": 540000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2439392,
+       25.8786633
+      ],
+      [
+       -80.2437395,
+       25.8786633
+      ],
+      [
+       -80.2437395,
+       25.87898
+      ],
+      [
+       -80.2439392,
+       25.87898
+      ],
+      [
+       -80.2439392,
+       25.8786633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NN2",
+    "TRUE_SITE_ADDR_NO_UNIT": "203 NW Sample Ave (demo lot NN2)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2437195,
+       25.8786633
+      ],
+      [
+       -80.2435198,
+       25.8786633
+      ],
+      [
+       -80.2435198,
+       25.87898
+      ],
+      [
+       -80.2437195,
+       25.87898
+      ],
+      [
+       -80.2437195,
+       25.8786633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NN3",
+    "TRUE_SITE_ADDR_NO_UNIT": "205 NW Sample Ave (demo lot NN3)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2434998,
+       25.8786633
+      ],
+      [
+       -80.2433002,
+       25.8786633
+      ],
+      [
+       -80.2433002,
+       25.87898
+      ],
+      [
+       -80.2434998,
+       25.87898
+      ],
+      [
+       -80.2434998,
+       25.8786633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NN4",
+    "TRUE_SITE_ADDR_NO_UNIT": "207 NW Sample Ave (demo lot NN4)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0410",
+    "DOR_DESC": "TOWNHOUSE",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 1,
+    "FLOOR_COUNT": 2,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1650,
+    "LOT_SIZE": 2400,
+    "YEAR_BUILT": 2012,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 389000,
+    "DOS_1": "2020-01",
+    "PRICE_1": 335000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2432802,
+       25.8786633
+      ],
+      [
+       -80.2430805,
+       25.8786633
+      ],
+      [
+       -80.2430805,
+       25.87898
+      ],
+      [
+       -80.2432802,
+       25.87898
+      ],
+      [
+       -80.2432802,
+       25.8786633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NN5",
+    "TRUE_SITE_ADDR_NO_UNIT": "209 NW Sample Ave (demo lot NN5)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0802",
+    "DOR_DESC": "MULTIFAMILY 2-9 UNITS",
+    "BEDROOM_COUNT": 6,
+    "BATHROOM_COUNT": 4,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 3,
+    "UNIT_COUNT": 4,
+    "BUILDING_HEATED_AREA": 3900,
+    "LOT_SIZE": 7400,
+    "YEAR_BUILT": 1965,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 760000,
+    "DOS_1": "2016-11",
+    "PRICE_1": 610000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2430605,
+       25.8786633
+      ],
+      [
+       -80.2428608,
+       25.8786633
+      ],
+      [
+       -80.2428608,
+       25.87898
+      ],
+      [
+       -80.2430605,
+       25.87898
+      ],
+      [
+       -80.2430605,
+       25.8786633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NS1",
+    "TRUE_SITE_ADDR_NO_UNIT": "202 NW Sample Ave (demo lot NS1)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2439392,
+       25.8785367
+      ],
+      [
+       -80.2439392,
+       25.87822
+      ],
+      [
+       -80.2437395,
+       25.87822
+      ],
+      [
+       -80.2437395,
+       25.8785367
+      ],
+      [
+       -80.2439392,
+       25.8785367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NS2",
+    "TRUE_SITE_ADDR_NO_UNIT": "204 NW Sample Ave (demo lot NS2)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "Y",
+    "DOR_CODE_CUR": "0407",
+    "DOR_DESC": "RESIDENTIAL - TOTAL VALUE (CONDO)",
+    "BEDROOM_COUNT": 2,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 6,
+    "UNIT_COUNT": 48,
+    "BUILDING_HEATED_AREA": 1080,
+    "LOT_SIZE": 0,
+    "YEAR_BUILT": 2006,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 455000,
+    "DOS_1": "2022-08",
+    "PRICE_1": 470000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2437195,
+       25.8785367
+      ],
+      [
+       -80.2437195,
+       25.87822
+      ],
+      [
+       -80.2435198,
+       25.87822
+      ],
+      [
+       -80.2435198,
+       25.8785367
+      ],
+      [
+       -80.2437195,
+       25.8785367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NS3",
+    "TRUE_SITE_ADDR_NO_UNIT": "206 NW Sample Ave (demo lot NS3)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 4,
+    "BATHROOM_COUNT": 3,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 2,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 2240,
+    "LOT_SIZE": 7200,
+    "YEAR_BUILT": 1978,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 512000,
+    "DOS_1": "2021-03",
+    "PRICE_1": 540000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2434998,
+       25.8785367
+      ],
+      [
+       -80.2434998,
+       25.87822
+      ],
+      [
+       -80.2433002,
+       25.87822
+      ],
+      [
+       -80.2433002,
+       25.8785367
+      ],
+      [
+       -80.2434998,
+       25.8785367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NS4",
+    "TRUE_SITE_ADDR_NO_UNIT": "208 NW Sample Ave (demo lot NS4)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0081",
+    "DOR_DESC": "VACANT RESIDENTIAL",
+    "BEDROOM_COUNT": 0,
+    "BATHROOM_COUNT": 0,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 0,
+    "UNIT_COUNT": 0,
+    "BUILDING_HEATED_AREA": 0,
+    "LOT_SIZE": 5800,
+    "YEAR_BUILT": 0,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 145000,
+    "DOS_1": "2018-04",
+    "PRICE_1": 120000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2432802,
+       25.8785367
+      ],
+      [
+       -80.2432802,
+       25.87822
+      ],
+      [
+       -80.2430805,
+       25.87822
+      ],
+      [
+       -80.2430805,
+       25.8785367
+      ],
+      [
+       -80.2432802,
+       25.8785367
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "SAMPLE": true,
+    "FOLIO": "SAMPLE-NS5",
+    "TRUE_SITE_ADDR_NO_UNIT": "210 NW Sample Ave (demo lot NS5)",
+    "TRUE_SITE_UNIT": "",
+    "TRUE_SITE_CITY": "MIAMI",
+    "TRUE_SITE_ZIP_CODE": "33167",
+    "CONDO_FLAG": "N",
+    "DOR_CODE_CUR": "0101",
+    "DOR_DESC": "SINGLE FAMILY - GENERAL",
+    "BEDROOM_COUNT": 3,
+    "BATHROOM_COUNT": 2,
+    "HALF_BATHROOM_COUNT": 0,
+    "FLOOR_COUNT": 1,
+    "UNIT_COUNT": 1,
+    "BUILDING_HEATED_AREA": 1420,
+    "LOT_SIZE": 6100,
+    "YEAR_BUILT": 1954,
+    "ASSESSMENT_YEAR_CUR": 2026,
+    "ASSESSED_VAL_CUR": 398000,
+    "DOS_1": "2019-06",
+    "PRICE_1": 365000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2430605,
+       25.8785367
+      ],
+      [
+       -80.2430605,
+       25.87822
+      ],
+      [
+       -80.2428608,
+       25.87822
+      ],
+      [
+       -80.2428608,
+       25.8785367
+      ],
+      [
+       -80.2430605,
+       25.8785367
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
