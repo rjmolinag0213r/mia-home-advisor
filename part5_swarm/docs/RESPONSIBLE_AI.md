@@ -15,7 +15,7 @@
 ## Known limitations
 
 - Grid world, 1 move = 1 minute; no real vehicle dynamics, batteries or GPS error.
-- Perception uses simulated sensor features (Gaussian Naive Bayes), not camera images; the MIA app's Gemini vision is not used here.
+- Perception uses simulated sensor features (our Part 2 softmax-regression classifier), not camera images; the MIA app's Gemini vision is not used here.
 - The Bayes-net probabilities and the 0.30 threshold are hand-set from a cost argument, not learned from real flood data.
 - The adversary follows one simple strategy (block the next cell of one robot, at half speed); smarter adversaries could do better.
 - The Request Agent uses patterns and rules, so new phrasings of an attack may pass it; the Supervisor is the backstop only for actions it can check (cells, messages, kill-switch).

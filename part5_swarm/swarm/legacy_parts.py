@@ -3,6 +3,10 @@
 The earlier parts are copied unchanged into legacy/partN/ (SHA-256 hashes in legacy/README.md, checked by
 tests/test_legacy_parts.py). This module only loads them; it never edits their logic.
 
+  Part 1 (search + CSP)   -> legacy/part1/search.py astar (Manhattan heuristic): the Planner's contract-net bids;
+                             legacy/part1/csp_scheduler.py backtrack (MRV): door-slot schedule for awarded jobs.
+  Part 2 (perception)     -> legacy/part2/simple_linear.py LinearClassifier (softmax regression, SGD): the
+                             Perception Agent's classifier.
   Part 3 (NLP + rules)    -> MIA itself (repo root): audit.gates.INJECTION, advisor.guardrails.fair_housing_query
                              used by the Request Agent (see request_agent.py).
   Part 4 (Bayes net)      -> legacy/part4/bayes_net.py BayesNet: exact inference by enumeration, used by the
@@ -32,6 +36,21 @@ def _load(module_name: str, path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+@lru_cache(maxsize=1)
+def part1_search():
+    return _load("part1_search", LEGACY / "part1" / "search.py")
+
+
+@lru_cache(maxsize=1)
+def part1_csp():
+    return _load("part1_csp_scheduler", LEGACY / "part1" / "csp_scheduler.py")
+
+
+@lru_cache(maxsize=1)
+def part2_linear():
+    return _load("part2_simple_linear", LEGACY / "part2" / "simple_linear.py")
 
 
 def part4_bayes_net(order, domains, parents):

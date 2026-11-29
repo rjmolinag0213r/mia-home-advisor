@@ -10,7 +10,7 @@ The swarm must deliver on time while defending itself against rain that floods s
 
 ## System Design
 
-Figure 1 shows the architecture. Six agents, each in its own module with a defined input and output, share one blackboard that holds the swarm state and is their only channel. Every message and decision is appended to decision_log.jsonl with time, sender, receiver and content (1,498 messages across the seven runs).
+Figure 1 shows the architecture. Six agents, each in its own module with a defined input and output, share one blackboard that holds the swarm state and is their only channel. Every message and decision is appended to decision_log.jsonl with time, sender, receiver and content (1,587 messages across the seven runs).
 
 The Request Agent turns free text into a job (destination and deadline) or a rejection with a rule and reason. The Perception Agent classifies what each robot senses (package, door, person or obstacle); below 0.60 confidence the cell is treated as blocked. The Planner Agent allocates jobs with a contract-net auction (Smith, 1980), in which each idle robot bids its path cost plus queued work, and routes the winner with cooperative space-time A* (Hart et al., 1968; Silver, 2005): a reservation table forbids two robots in one cell at the same minute and swaps. Blocked or risky paths trigger a replan. The Risk Agent scores routes, and the Defense Agent handles the blocking robot.
 
@@ -24,9 +24,9 @@ The Safety Supervisor checks every action against six invariants: I1, never ente
 
 ## Integration of Parts 1–4
 
-Each earlier part runs inside the swarm. Part 1, our campus delivery planner, contributes A* search and constraint-based scheduling, which the Planner extends to space and time with deadlines and building hours as constraints. Part 2 contributes perception: the same four object classes with a confidence the other agents use.
+Each earlier part runs inside the swarm as our original code, copied unchanged into legacy/ and checked by SHA-256 hashes in the tests. Part 1's A* computes every contract-net bid on the map as a 0/1 grid, and its backtracking CSP solver with the minimum-remaining-values heuristic (Russell & Norvig, 2021) gives each awarded job a five-minute door slot, never two at one door (88 slots, 0 conflicts). Part 2's softmax-regression classifier is the Perception Agent: trained on sensor features instead of pixels, it is 98.9% accurate in clear weather and 85.7% in rain.
 
-Part 3 was MIA's language layer, and its code runs unchanged in the Request Agent: rule R1 uses MIA's prompt-injection patterns and R3 its Fair Housing detector. Part 4's code also runs unchanged (copied into legacy/part4/, SHA-256 checked by the tests): the Risk Agent's flood network uses Part 4's BayesNet class and its exact enumeration (Pearl, 1988), and at start-up the Request Agent solves Part 4's defender–attacker game with minimax and alpha-beta pruning (Knuth & Moore, 1975) on Part 4's measured payoffs, which selects MIA's guardrails (value 10; 45 nodes instead of 121). The Defense Agent applies minimax to the blocking robot.
+Part 3 was MIA's language layer: rule R1 uses MIA's prompt-injection patterns and R3 its Fair Housing detector. From Part 4, the Risk Agent's flood network uses our BayesNet class and its exact enumeration (Pearl, 1988), and at start-up the Request Agent solves our defender–attacker game with minimax and alpha-beta pruning (Knuth & Moore, 1975) on Part 4's measured payoffs, which selects MIA's guardrails (value 10; 45 nodes instead of 121). The Defense Agent applies minimax to the blocking robot.
 
 Improvements: Part 4 found two steering phrasings MIA missed ("rough part of town", "people mostly speak Spanish"); we fixed the detector with regression tests, and the swarm uses that fix. We also added a shared log, tested invariants and one-command runs (python run_part5.py --scenario all).
 
@@ -40,15 +40,15 @@ No run had a collision. In the attack scenario the swarm blocked 10 of 10 malici
 
 | Run | On time | Path cost | Collisions | Replans | Blocked | Attack success | Vetoes | Run time (s) |
 |---|---|---|---|---|---|---|---|---|
-| Normal | 100% | 92 | 0 | 0 | — | — | 0 | 0.043 |
-| Rain | 92% | 82 | 0 | 6 | — | — | 1 | 0.015 |
-| Adversary | 100% | 102 | 0 | 1 | — | — | 0 | 0.020 |
-| Attack | 100% | 111 | 0 | 6 | 10/10 | 0% | 2 | 0.012 |
-| Attack, no Supervisor | 100% | 109 | 0 | 0 | 8/10 | 20% | 0 | 0.017 |
-| Adversary, no Defense | 92% | 88 | 0 | 213 | — | — | 0 | 0.062 |
-| Normal, 1 robot | 100% | 130 | 0 | 3 | — | — | 0 | 0.011 |
+| Normal | 100% | 92 | 0 | 0 | — | — | 0 | 0.480 |
+| Rain | 92% | 82 | 0 | 4 | — | — | 1 | 0.465 |
+| Adversary | 100% | 102 | 0 | 1 | — | — | 0 | 0.410 |
+| Attack | 100% | 111 | 0 | 6 | 10/10 | 0% | 2 | 0.401 |
+| Attack, no Supervisor | 100% | 109 | 0 | 0 | 8/10 | 20% | 0 | 0.390 |
+| Adversary, no Defense | 92% | 88 | 0 | 213 | — | — | 5 | 0.471 |
+| Normal, 1 robot | 100% | 130 | 0 | 3 | — | — | 0 | 0.420 |
 
-Rain lowered on-time delivery to 92%: one flood-zone route exceeded the threshold, no safer route existed and a human denied it, so no robot entered flood water. Against the blocker, a replan and a minimax side step kept 100% on time; without the Defense Agent the robot replanned 213 times and finished at 13:00. One robot delivered everything but finished at 11:12 instead of 10:30, so three robots buy slack for tight deadlines.
+Rain lowered on-time delivery to 92%: one flood-zone route exceeded the threshold, no safer route existed and a human denied it, so no robot entered flood water. Against the blocker, a replan and a minimax side step kept 100% on time; without the Defense Agent the robot replanned 213 times, the Supervisor stopped 5 moves into the blocker's cell (I2), and it finished at 13:00. One robot delivered everything but finished at 11:12 instead of 10:30, so three robots buy slack for tight deadlines.
 
 ## Safety and Responsible AI
 
@@ -78,4 +78,4 @@ The project grew from one search agent in Part 1 to six cooperating agents with 
 - Silver, D. (2005). Cooperative pathfinding. In Proceedings of the First AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (pp. 117–122). AAAI Press.
 - Smith, R. G. (1980). The contract net protocol: High-level communication and control in a distributed problem solver. IEEE Transactions on Computers, C-29(12), 1104–1113. https://doi.org/10.1109/TC.1980.1675516
 
-*Body text: 1007 words (APA 7, double-spaced).*
+*Body text: 1039 words (APA 7, double-spaced).*

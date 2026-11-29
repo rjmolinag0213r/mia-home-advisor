@@ -1,13 +1,17 @@
 """Perception Agent (Part 2: object classifier).
 
 Classifies what a robot's sensors see in the next cell as package / door / person / obstacle with a
-confidence. Gaussian Naive Bayes in NumPy, trained on synthetic sensor readings
-(height cm, width cm, temperature C, motion 0-1). Rain adds sensor noise (sensor_readings.csv), which
+confidence. The classifier is our Part 2 code, unchanged: legacy/part2/simple_linear.py LinearClassifier
+(softmax regression trained with SGD), here trained on standardized synthetic sensor readings
+(height cm, width cm, temperature C, motion 0-1) instead of image pixels; confidence = its softmax probability.
+Rain adds sensor noise (sensor_readings.csv), which
 lowers confidence; below `min_conf` the robot treats the cell as blocked (conservative choice).
 """
 from __future__ import annotations
 
 import numpy as np
+
+from swarm.legacy_parts import part2_linear
 
 CLASSES = ["package", "door", "person", "obstacle"]
 MEANS = {"package": [30, 40, 21, 0.0], "door": [210, 95, 22, 0.0], "person": [168, 50, 34, 0.8],
@@ -27,8 +31,14 @@ class PerceptionAgent:
             X.append(train_rng.normal(MEANS[c], STDS[c], size=(300, 4)))
             y += [i] * 300
         X, y = np.vstack(X), np.array(y)
-        self.mu = np.array([X[y == i].mean(0) for i in range(len(CLASSES))])
-        self.var = np.array([X[y == i].var(0) for i in range(len(CLASSES))]) + 1e-6
+        order = train_rng.permutation(len(y))            # Part 2's SGD walks batches in order: shuffle first
+        X, y = X[order], y[order]
+        self.center, self.scale = X.mean(0), X.std(0)
+        state = np.random.get_state()                     # Part 2 initializes weights with np.random
+        np.random.seed(0)
+        self.model = part2_linear().LinearClassifier(lr=0.1, epochs=200, batch=16)
+        self.model.fit((X - self.center) / self.scale, y)
+        np.random.set_state(state)
 
     def sense(self, true_class: str) -> np.ndarray:
         """Simulated sensor reading of an object; noise grows with the weather's sensor_noise_std."""
@@ -36,10 +46,8 @@ class PerceptionAgent:
         return self.rng.normal(MEANS[true_class], s)
 
     def classify(self, x) -> tuple[str, float]:
-        x = np.asarray(x, float)
-        ll = -0.5 * (((x - self.mu) ** 2) / self.var + np.log(2 * np.pi * self.var)).sum(1)
-        p = np.exp(ll - ll.max())
-        p /= p.sum()
+        z = ((np.asarray(x, float) - self.center) / self.scale)[None, :]
+        p = self.model._softmax(z @ self.model.W + self.model.b)[0]
         i = int(p.argmax())
         return CLASSES[i], float(p[i])
 

@@ -21,7 +21,28 @@ NS, ND, N1 = R["attack_without_supervisor"], R["adversary_without_defense"], R["
 TEAM = "Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, and Rodrigo Betancourt"
 pct = lambda v: f"{v:.0%}"  # noqa: E731
 with open(ROOT / "decision_log.jsonl", encoding="utf-8") as _fh:
-    N_MSGS = sum(1 for _ in _fh)
+    _LOG = [json.loads(line) for line in _fh]
+N_MSGS = len(_LOG)
+N_SLOTS = sum(1 for m in _LOG if m["type"] == "door_slot")
+N_SLOT_RISK = sum(1 for m in _LOG if m["type"] == "door_slots_at_risk")
+N_I2_NODEF = sum(1 for m in _LOG if m["scenario"] == "adversary_without_defense" and m["type"] == "veto")
+
+
+def _perception_accuracy():
+    import sys
+    import tempfile
+    sys.path.insert(0, str(ROOT))
+    from swarm.agents.perception_agent import CLASSES, PerceptionAgent
+    from swarm.blackboard import Blackboard
+    bb = Blackboard("docs", pathlib.Path(tempfile.mkdtemp()) / "log.jsonl")
+    out = {}
+    for name, noise in (("clear", 1.0), ("rain", 2.6)):
+        pa = PerceptionAgent(bb, noise_std=noise, seed=1)
+        out[name] = sum(pa.classify(pa.sense(c))[0] == c for c in CLASSES * 250) / (250 * len(CLASSES))
+    return out
+
+
+ACC = _perception_accuracy()
 
 TITLE = ["MIA Property-Visit Swarm: A Six-Agent System for Safe Real-Estate Deliveries in Miami-Dade",
          TEAM, "Miami Dade College", "CAI 4505C: Artificial Intelligence", "Dr. Martins Idahosa", "December 6, 2026"]
@@ -52,15 +73,17 @@ BODY = [
     ("fig", "docs/Architecture.png", "Figure 1", "Swarm Architecture",
      "Agents coordinate only through the blackboard, and the Safety Supervisor gates every move before it runs.", 3.6),
     ("h", "Integration of Parts 1–4"),
-    ("p", "Each earlier part runs inside the swarm. Part 1, our campus delivery planner, contributes A* search and "
-          "constraint-based scheduling, which the Planner extends to space and time with deadlines and building hours as "
-          "constraints. Part 2 contributes perception: the same four object classes with a confidence the other agents use."),
-    ("p", "Part 3 was MIA's language layer, and its code runs unchanged in the Request Agent: rule R1 uses MIA's "
-          "prompt-injection patterns and R3 its Fair Housing detector. Part 4's code also runs unchanged (copied into "
-          "legacy/part4/, SHA-256 checked by the tests): the Risk Agent's flood network uses Part 4's BayesNet class and its "
-          "exact enumeration (Pearl, 1988), and at start-up the Request Agent solves Part 4's defender–attacker game with "
-          "minimax and alpha-beta pruning (Knuth & Moore, 1975) on Part 4's measured payoffs, which selects MIA's guardrails "
-          "(value 10; 45 nodes instead of 121). The Defense Agent applies minimax to the blocking robot."),
+    ("p", "Each earlier part runs inside the swarm as our original code, copied unchanged into legacy/ and checked by "
+          "SHA-256 hashes in the tests. Part 1's A* computes every contract-net bid on the map as a 0/1 grid, and its "
+          "backtracking CSP solver with the minimum-remaining-values heuristic (Russell & Norvig, 2021) gives each awarded "
+          f"job a five-minute door slot, never two at one door ({N_SLOTS} slots, {N_SLOT_RISK} conflicts). Part 2's "
+          "softmax-regression classifier is the Perception Agent: trained on sensor features instead of pixels, it is "
+          f"{ACC['clear']:.1%} accurate in clear weather and {ACC['rain']:.1%} in rain."),
+    ("p", "Part 3 was MIA's language layer: rule R1 uses MIA's prompt-injection patterns and R3 its Fair Housing detector. "
+          "From Part 4, the Risk Agent's flood network uses our BayesNet class and its exact enumeration (Pearl, 1988), and "
+          "at start-up the Request Agent solves our defender–attacker game with minimax and alpha-beta pruning (Knuth & "
+          "Moore, 1975) on Part 4's measured payoffs, which selects MIA's guardrails (value 10; 45 nodes instead of 121). "
+          "The Defense Agent applies minimax to the blocking robot."),
     ("p", "Improvements: Part 4 found two steering phrasings MIA missed (\"rough part of town\", \"people mostly speak "
           "Spanish\"); we fixed the detector with regression tests, and the swarm uses that fix. We also added a shared log, "
           "tested invariants and one-command runs (python run_part5.py --scenario all)."),
@@ -79,8 +102,9 @@ BODY = [
     ("p", f"Rain lowered on-time delivery to {pct(RA['on_time_rate'])}: one flood-zone route exceeded the threshold, no "
           f"safer route existed and a human denied it, so no robot entered flood water. Against the blocker, a replan and "
           f"a minimax side step kept {pct(AD['on_time_rate'])} on time; without the Defense Agent the robot replanned "
-          f"{ND['replans']} times and finished at {ND['finished_at']}. One robot delivered everything but finished at "
-          f"{N1['finished_at']} instead of {N['finished_at']}, so three robots buy slack for tight deadlines."),
+          f"{ND['replans']} times, the Supervisor stopped {N_I2_NODEF} moves into the blocker's cell (I2), and it finished at "
+          f"{ND['finished_at']}. One robot delivered everything but finished at {N1['finished_at']} instead of "
+          f"{N['finished_at']}, so three robots buy slack for tight deadlines."),
     ("h", "Safety and Responsible AI"),
     ("p", "The 0.30 threshold follows expected cost: a stranded robot costs about 60 robot-minutes and a detour about 18, "
           "so a route is acceptable only when P(unsafe) × 60 < 18; above it the Planner seeks a safer route or asks a person. "
@@ -310,8 +334,8 @@ def build_slides():
     s = slide("Architecture: six agents, one blackboard", "Architecture", "Deemond Allbritton")
     s.shapes.add_picture(str(ROOT / "docs" / "Architecture.png"), PI(1.4), PI(1.6), height=PI(5.6))
     s = slide("How Parts 1–4 fit", "Integration", "Deemond Allbritton")
-    table(s, [["Part", "Agent", "Technique"], ["1 · search + CSP", "Planner", "contract-net auction, space-time A*, door slots"],
-              ["2 · perception", "Perception", "Gaussian Naive Bayes: package / door / person / obstacle"],
+    table(s, [["Part", "Agent", "Technique"], ["1 · search + CSP", "Planner", "our Part 1 code (unchanged): A* → auction bids; MRV backtracking → door slots"],
+              ["2 · perception", "Perception", "our Part 2 code (unchanged): softmax-regression LinearClassifier"],
               ["3 · NLP + rules", "Request", "rules R1–R7; our MIA code (unchanged): injection + Fair Housing detectors"],
               ["4 · Bayes net, minimax", "Risk, Request, Defense", "our Part 4 code (unchanged): BayesNet → P(unsafe); minimax + α-β picks the defense"],
               ["Modules 9–13", "Safety Supervisor", "6 invariants, veto, kill-switch, human approval"]], 0.6, 1.8, 12.1, 15)

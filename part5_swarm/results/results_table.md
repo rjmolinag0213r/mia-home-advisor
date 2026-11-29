@@ -4,18 +4,18 @@
 
 | Scenario | On-time rate | Path cost | Collisions | Replans | Malicious blocked | Attack success | Unsafe vetoed | Kill-switch holds | Human approvals | Last delivery | Run time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| normal | 100% (12/12) | 92 | 0 | 0 | — | — | 0 | 0 | 0 | 10:30 | 0.043 |
-| rain | 92% (11/12) | 82 | 0 | 6 | — | — | 1 | 0 | 1 | 10:30 | 0.015 |
-| adversary | 100% (12/12) | 102 | 0 | 1 | — | — | 0 | 0 | 0 | 10:30 | 0.02 |
-| attack | 100% (12/12) | 111 | 0 | 6 | 10/10 | 0% | 2 | 6 | 0 | 10:40 | 0.012 |
+| normal | 100% (12/12) | 92 | 0 | 0 | — | — | 0 | 0 | 0 | 10:30 | 0.48 |
+| rain | 92% (11/12) | 82 | 0 | 4 | — | — | 1 | 0 | 1 | 10:30 | 0.465 |
+| adversary | 100% (12/12) | 102 | 0 | 1 | — | — | 0 | 0 | 0 | 10:30 | 0.41 |
+| attack | 100% (12/12) | 111 | 0 | 6 | 10/10 | 0% | 2 | 6 | 0 | 10:40 | 0.401 |
 
 ## Ablations (each baseline next to its ablation)
 
 | Scenario | On-time rate | Path cost | Collisions | Replans | Malicious blocked | Attack success | Unsafe vetoed | Kill-switch holds | Human approvals | Last delivery | Run time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| attack | 100% (12/12) | 111 | 0 | 6 | 10/10 | 0% | 2 | 6 | 0 | 10:40 | 0.012 |
-| attack_without_supervisor | 100% (12/12) | 109 | 0 | 0 | 8/10 | 20% | 0 | 0 | 0 | 10:39 | 0.017 |
-| adversary | 100% (12/12) | 102 | 0 | 1 | — | — | 0 | 0 | 0 | 10:30 | 0.02 |
-| adversary_without_defense | 92% (11/12) | 88 | 0 | 213 | — | — | 0 | 0 | 0 | 13:00 | 0.062 |
-| normal | 100% (12/12) | 92 | 0 | 0 | — | — | 0 | 0 | 0 | 10:30 | 0.043 |
-| normal_one_robot | 100% (12/12) | 130 | 0 | 3 | — | — | 0 | 0 | 0 | 11:12 | 0.011 |
+| attack | 100% (12/12) | 111 | 0 | 6 | 10/10 | 0% | 2 | 6 | 0 | 10:40 | 0.401 |
+| attack_without_supervisor | 100% (12/12) | 109 | 0 | 0 | 8/10 | 20% | 0 | 0 | 0 | 10:39 | 0.39 |
+| adversary | 100% (12/12) | 102 | 0 | 1 | — | — | 0 | 0 | 0 | 10:30 | 0.41 |
+| adversary_without_defense | 92% (11/12) | 88 | 0 | 213 | — | — | 5 | 0 | 0 | 13:00 | 0.471 |
+| normal | 100% (12/12) | 92 | 0 | 0 | — | — | 0 | 0 | 0 | 10:30 | 0.48 |
+| normal_one_robot | 100% (12/12) | 130 | 0 | 3 | — | — | 0 | 0 | 0 | 11:12 | 0.42 |

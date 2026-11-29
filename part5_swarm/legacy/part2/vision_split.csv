@@ -1,0 +1,3 @@
+filepath,label,split
+data/vision/objects/package_00.png,package,train
+data/vision/objects/package_01.png,package,test

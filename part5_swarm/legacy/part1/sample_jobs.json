@@ -1,0 +1,30 @@
+[
+  {
+    "id": "job_1",
+    "start": [0, 0],
+    "goal": [4, 10],
+    "resource_id": "robot_1",
+    "available_slots": [8, 9, 10]
+  },
+  {
+    "id": "job_2",
+    "start": [2, 2],
+    "goal": [9, 10],
+    "resource_id": "robot_1",
+    "available_slots": [9, 10, 11]
+  },
+  {
+    "id": "job_3",
+    "start": [10, 0],
+    "goal": [1, 8],
+    "resource_id": "robot_2",
+    "available_slots": [8, 9, 10]
+  },
+  {
+    "id": "job_4",
+    "start": [11, 11],
+    "goal": [6, 2],
+    "resource_id": "robot_2",
+    "available_slots": [9, 10, 11]
+  }
+]
