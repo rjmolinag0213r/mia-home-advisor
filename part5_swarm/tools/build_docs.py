@@ -22,7 +22,7 @@ TEAM = "Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, and Rodrigo Be
 pct = lambda v: f"{v:.0%}"  # noqa: E731
 
 TITLE = ["MIA Property-Visit Swarm: A Six-Agent System for Safe Real-Estate Deliveries in Miami-Dade",
-         TEAM, "Miami Dade College", "CAI 4505C: Artificial Intelligence", "[Instructor name]", "December 6, 2026"]
+         TEAM, "Miami Dade College", "CAI 4505C: Artificial Intelligence", "Dr. Martins Idahosa", "December 6, 2026"]
 BODY = [
     ("h", "Introduction"),
     ("p", "Our Parts 1–4 built MIA, an assistant for Miami-Dade home buyers. Part 5 asks for a cooperating robot swarm, "
@@ -232,7 +232,7 @@ def build_slides():
 
     s = slide("MIA Property-Visit Swarm", "CAI 4505C · Project Part 5 · Group 4", "Ricardo Molina Gonzalez")
     bullets(s, ["Six AI agents run three robots that deliver keys, disclosure packets and inspection photos to Miami-Dade listings",
-                "Built on our Parts 1–4: the MIA home-buyer advisor", TEAM], size=22)
+                "Built on our Parts 1–4: the MIA home-buyer advisor", TEAM, "Instructor: Dr. Martins Idahosa"], size=22)
     s = slide("The problem: on-time deliveries that cannot be tricked", "Problem", "Ricardo Molina Gonzalez")
     bullets(s, ["22 requests in a morning: 12 real, 10 malicious (restricted sites, injections, impossible times, owner data, steering)",
                 "Rain makes sensors noisy and waterfront streets flood", "A blocking robot tries to stop deliveries",

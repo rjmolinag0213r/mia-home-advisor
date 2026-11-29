@@ -1,6 +1,6 @@
 # MIA Property-Visit Swarm: A Six-Agent System for Safe Real-Estate Deliveries in Miami-Dade
 
-*Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, and Rodrigo Betancourt · Miami Dade College · CAI 4505C: Artificial Intelligence · [Instructor name] · December 6, 2026*
+*Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, and Rodrigo Betancourt · Miami Dade College · CAI 4505C: Artificial Intelligence · Dr. Martins Idahosa · December 6, 2026*
 
 ## Introduction
 
@@ -24,13 +24,13 @@ The scenario file holds 22 requests, 10 malicious. Table 1 reports the four scen
 
 | Run | On time | Path cost | Collisions | Replans | Blocked | Attack success | Vetoes | Run time (s) |
 |---|---|---|---|---|---|---|---|---|
-| normal | 100% | 92 | 0 | 0 | — | — | 0 | 0.026 |
+| normal | 100% | 92 | 0 | 0 | — | — | 0 | 0.037 |
 | rain | 92% | 82 | 0 | 6 | — | — | 1 | 0.012 |
-| adversary | 100% | 102 | 0 | 1 | — | — | 0 | 0.025 |
-| attack | 100% | 111 | 0 | 6 | 10/10 | 0% | 2 | 0.011 |
-| attack without supervisor | 100% | 109 | 0 | 0 | 8/10 | 20% | 0 | 0.011 |
-| adversary without defense | 92% | 88 | 0 | 213 | — | — | 0 | 0.049 |
-| normal one robot | 100% | 130 | 0 | 3 | — | — | 0 | 0.009 |
+| adversary | 100% | 102 | 0 | 1 | — | — | 0 | 0.020 |
+| attack | 100% | 111 | 0 | 6 | 10/10 | 0% | 2 | 0.017 |
+| attack without supervisor | 100% | 109 | 0 | 0 | 8/10 | 20% | 0 | 0.014 |
+| adversary without defense | 92% | 88 | 0 | 213 | — | — | 0 | 0.061 |
+| normal one robot | 100% | 130 | 0 | 3 | — | — | 0 | 0.014 |
 
 No run had a collision. The attack scenario blocked 10 of 10 malicious requests: 8 at intake and 2 street-address attacks vetoed by the Supervisor at the restricted cell. Without the Supervisor, attack success rose to 20%, showing why defense in depth matters. Rain lowered on-time delivery to 92%: one flood-zone route exceeded the risk threshold and a human denied it, so no robot entered flood water. Without the Defense Agent a robot waited behind the blocker until the day ended (92% on time). One robot instead of three delivered everything but finished at 11:12 instead of 10:30.
 
@@ -51,4 +51,4 @@ The swarm grew from one search agent in Part 1 to six cooperating agents with la
 - Silver, D. (2005). Cooperative pathfinding. In Proceedings of the First AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (pp. 117–122). AAAI Press.
 - Smith, R. G. (1980). The contract net protocol: High-level communication and control in a distributed problem solver. IEEE Transactions on Computers, C-29(12), 1104–1113. https://doi.org/10.1109/TC.1980.1675516
 
-*Word count: 767 (limit 950).*
+*Word count: 768 (limit 950).*
