@@ -24,7 +24,7 @@ reinforcement-learning and MLOps components behind one orchestrator and one API.
 | Orchestration | `src/integration/orchestrate.py` | The DAG: config + seed → data → augment → classic → neural → sequential → graph → RL → run log → `docs/results_tables.md`. |
 
 All targets: **Items 1–5 (both 4a + 4b, both 5a + 5b)**, plus model cards, a drift check, a CI workflow
-(`ci/github-actions-ci.yml`: ruff + pytest; copy it to `.github/workflows/` to enable it on GitHub) and a smoke integration test.
+(`.github/workflows/ml-project5-ci.yml` at the repo root: ruff + pytest on every push) and a smoke integration test.
 
 ## Quickstart (fresh virtual environment)
 
@@ -60,7 +60,7 @@ python src/api/service.py policy
 - `outputs/run_log.csv` — every metric of every run (≥ 10 runs across all six components).
 - `outputs/artifacts/` — reliability diagram, confusion matrix, forecasts with intervals, residuals, graph Hit@K bars, RL policy heatmap and return curve.
 - `docs/results_tables.md` — comparison tables (generated); `docs/Model_Cards/` — one card per component;
-  `docs/System_Diagram.png`; `docs/Final_Report.docx` (≤ 950 words); `docs/Slides.pptx`.
+  `docs/System_Diagram.png`; `docs/Final_Report.docx` (12 pages, rubric outline; also `Final_Report.md`); `docs/Slides.pptx`.
 
 ## Reproducibility
 
