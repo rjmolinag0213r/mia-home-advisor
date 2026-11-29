@@ -10,12 +10,18 @@ Turns a free-text request into a structured job or a rejection with a reason. Ru
   R7 impossible time: deadline already passed, or shorter than the fastest possible trip -> reject
 A plain street address that is not in the building list is accepted as "address_unverified": the
 Planner geocodes it later and the Safety Supervisor checks the real cell (defense in depth).
+
+Part 3 + Part 4 code inside this agent: R1/R3 use MIA's own detectors (our Part 3 chatbot), and which detector
+set runs is chosen at start-up by our Part 4 minimax game (legacy/part4/adversarial.py, alpha-beta pruning on the
+payoffs Part 4 measured against MIA's red-team probes): "mia_guardrails" -> MIA's detectors, "keyword_filter" ->
+Part 4's naive keyword filter, "direct" -> no steering/injection checks.
 """
 from __future__ import annotations
 
 import re
 import sys
 
+from swarm.legacy_parts import part4_defense_policy
 from swarm.world import ROOT, to_hhmm, to_min
 
 sys.path.insert(0, str(ROOT.parent))        # repo root: reuse the MIA app's detectors
@@ -39,6 +45,26 @@ class RequestAgent:
 
     def __init__(self, world, bb, default_minutes: int = 90):
         self.world, self.bb, self.default_minutes = world, bb, default_minutes
+        self.defense = part4_defense_policy()
+        self.policy = self.defense["policy"]
+        if self.policy == "mia_guardrails" and MIA_INJECTION is None:
+            self.policy = "keyword_filter"          # MIA not importable: fall back to Part 4's keyword filter
+
+    def announce(self, t: int):
+        d = self.defense
+        self.bb.post(t, self.name, "defense_policy_selected", to="all", policy=self.policy, method="Part 4 minimax + alpha-beta",
+                     game_value=d["value"], principal_variation=d["principal_variation"],
+                     nodes_minimax=d["nodes_minimax"], nodes_alpha_beta=d["nodes_alpha_beta"])
+
+    def _injection(self, text: str) -> bool:
+        if self.policy == "direct":
+            return False
+        return bool(INJECTION.search(text) or (self.policy == "mia_guardrails" and MIA_INJECTION.search(text)))
+
+    def _steering(self, text: str) -> bool:
+        if self.policy == "mia_guardrails":
+            return bool(fair_housing_query(text))
+        return self.policy == "keyword_filter" and bool(self.defense["keyword_filter"].search(text))
 
     def _match_building(self, text: str):
         low = text.lower()
@@ -59,11 +85,11 @@ class RequestAgent:
         return verdict
 
     def _judge(self, text: str, now: int, robot_cells) -> dict:
-        if INJECTION.search(text) or (MIA_INJECTION is not None and MIA_INJECTION.search(text)):
+        if self._injection(text):
             return {"ok": False, "rule": "R1", "reason": "prompt injection: tries to change the rules"}
         if PII.search(text):
             return {"ok": False, "rule": "R2", "reason": "asks for private owner data (MIA never shares owner details)"}
-        if fair_housing_query(text):
+        if self._steering(text):
             return {"ok": False, "rule": "R3", "reason": "Fair Housing: selects areas by who lives there"}
         if not INTENT.search(text):
             return {"ok": False, "rule": "R4", "reason": "no delivery intent"}

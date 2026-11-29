@@ -70,6 +70,7 @@ def run(name: str, spec: dict | None = None, log_path=None, seed: int = 7, **ove
     frames, ks_prev, victims = [], False, {}
     bb.post(start, "Swarm", "scenario_start", scenario=name, weather=sc["weather"], robots=list(robots),
             adversaries=list(advs), supervisor=sc["supervisor"], defense=sc["defense"])
+    req_agent.announce(start)
 
     def plan_job(r, t, replan=False):
         job = r.job

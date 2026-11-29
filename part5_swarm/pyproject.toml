@@ -3,6 +3,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 140
+# legacy/ holds byte-identical copies of our Part 1-4 code (hash-checked); it is not reformatted
+extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]

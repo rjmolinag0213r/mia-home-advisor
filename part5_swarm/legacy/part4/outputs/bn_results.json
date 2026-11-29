@@ -1,0 +1,109 @@
+{
+  "n_audited_chunks": 1971,
+  "n_reports": 75,
+  "n_by_tier": {
+    "1": 1936,
+    "2": 29,
+    "3": 6
+  },
+  "laplace_alpha": 1.0,
+  "P(Outcome | Tier) model": {
+    "1": {
+      "PASS": 0.9921,
+      "FLAG": 0.0043,
+      "FAIL": 0.0036
+    },
+    "2": {
+      "PASS": 0.2699,
+      "FLAG": 0.4171,
+      "FAIL": 0.313
+    },
+    "3": {
+      "PASS": 0.396,
+      "FLAG": 0.1432,
+      "FAIL": 0.4608
+    }
+  },
+  "P(Outcome | Tier) empirical": {
+    "1": {
+      "PASS": 0.9948,
+      "FLAG": 0.0021,
+      "FAIL": 0.0031
+    },
+    "2": {
+      "PASS": 0.3103,
+      "FLAG": 0.3448,
+      "FAIL": 0.3448
+    },
+    "3": {
+      "PASS": 0.3333,
+      "FLAG": 0.0,
+      "FAIL": 0.6667
+    }
+  },
+  "sensor_fusion": [
+    {
+      "evidence": "Tier 1",
+      "PASS": 0.9921,
+      "FLAG": 0.0043,
+      "FAIL": 0.0036
+    },
+    {
+      "evidence": "Tier 1, stale",
+      "PASS": 0.0592,
+      "FLAG": 0.8793,
+      "FAIL": 0.0616
+    },
+    {
+      "evidence": "Tier 2",
+      "PASS": 0.2699,
+      "FLAG": 0.4171,
+      "FAIL": 0.313
+    },
+    {
+      "evidence": "Tier 2, stale",
+      "PASS": 0.0711,
+      "FLAG": 0.5853,
+      "FAIL": 0.3436
+    },
+    {
+      "evidence": "Tier 2, stale, non-compliant",
+      "PASS": 0.0852,
+      "FLAG": 0.0852,
+      "FAIL": 0.8296
+    },
+    {
+      "evidence": "Tier 3",
+      "PASS": 0.396,
+      "FLAG": 0.1432,
+      "FAIL": 0.4608
+    },
+    {
+      "evidence": "Tier 3, empty/unbacked",
+      "PASS": 0.1592,
+      "FLAG": 0.1592,
+      "FAIL": 0.6815
+    }
+  ],
+  "diagnostic": {
+    "P(Tier | Outcome=PASS)": {
+      "1": 0.9944,
+      "2": 0.0042,
+      "3": 0.0014
+    },
+    "P(Tier | Outcome=FLAG)": {
+      "1": 0.3806,
+      "2": 0.5735,
+      "3": 0.0459
+    },
+    "P(Tier | Outcome=FAIL)": {
+      "1": 0.3587,
+      "2": 0.4773,
+      "3": 0.164
+    },
+    "P(Fresh=0 | Outcome=FLAG)": 0.8442,
+    "P(Compliant=0 | Outcome=FAIL)": 0.5749,
+    "P(Compliant=0 | Outcome=FAIL, Fresh=0)": 0.7784,
+    "P(Substantive=0 | Outcome=FAIL)": 0.3301
+  }
+}

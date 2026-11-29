@@ -27,8 +27,8 @@
    "human_denied": 0,
    "rain_phantom_readings": 0,
    "finished_at": "10:30",
-   "messages_logged": 109,
-   "run_time_s": 0.037
+   "messages_logged": 110,
+   "run_time_s": 0.043
   },
   "jobs": {
    "v01": {
@@ -289,8 +289,8 @@
    "human_denied": 1,
    "rain_phantom_readings": 6,
    "finished_at": "10:30",
-   "messages_logged": 127,
-   "run_time_s": 0.012
+   "messages_logged": 128,
+   "run_time_s": 0.015
   },
   "jobs": {
    "v01": {
@@ -550,7 +550,7 @@
    "human_denied": 0,
    "rain_phantom_readings": 0,
    "finished_at": "10:30",
-   "messages_logged": 113,
+   "messages_logged": 114,
    "run_time_s": 0.02
   },
   "jobs": {
@@ -812,8 +812,8 @@
    "human_denied": 0,
    "rain_phantom_readings": 0,
    "finished_at": "10:40",
-   "messages_logged": 153,
-   "run_time_s": 0.017
+   "messages_logged": 154,
+   "run_time_s": 0.012
   },
   "jobs": {
    "v01": {
@@ -1108,8 +1108,8 @@
    "human_denied": 0,
    "rain_phantom_readings": 0,
    "finished_at": "10:39",
-   "messages_logged": 141,
-   "run_time_s": 0.014
+   "messages_logged": 142,
+   "run_time_s": 0.017
   },
   "jobs": {
    "v01": {
@@ -1404,8 +1404,8 @@
    "human_denied": 0,
    "rain_phantom_readings": 0,
    "finished_at": "13:00",
-   "messages_logged": 747,
-   "run_time_s": 0.061
+   "messages_logged": 748,
+   "run_time_s": 0.062
   },
   "jobs": {
    "v01": {
@@ -1664,8 +1664,8 @@
    "human_denied": 0,
    "rain_phantom_readings": 0,
    "finished_at": "11:12",
-   "messages_logged": 94,
-   "run_time_s": 0.014
+   "messages_logged": 95,
+   "run_time_s": 0.011
   },
   "jobs": {
    "v01": {

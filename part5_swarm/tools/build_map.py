@@ -1,4 +1,4 @@
-"""Build data/miami_map_medium.csv and data/buildings.json (run once; outputs are committed).
+"""Build data/campus_map_medium.csv and data/buildings.json (run once; outputs are committed).
 
 16x16 grid of Miami-Dade blocks (our version of the course's campus_map_medium.csv):
   .  street            #  building block (impassable)      H  MIA robot hub (depot)
@@ -48,7 +48,7 @@ def main():
         info[name] = {"cell": [r, c], "type": kind, "hours": hours, "address": addr, "aliases": aliases}
         if name in OWNERS:
             info[name]["owner"] = OWNERS[name]
-    with open(ROOT / "data" / "miami_map_medium.csv", "w", newline="", encoding="utf-8") as f:
+    with open(ROOT / "data" / "campus_map_medium.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(grid)
     (ROOT / "data" / "buildings.json").write_text(json.dumps({"hub": [6, 6], "buildings": info}, indent=1),
                                                  encoding="utf-8")

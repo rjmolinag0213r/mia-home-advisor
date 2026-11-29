@@ -4,8 +4,9 @@ Network (per street cell):   Weather ─┐
                                       ├─> Flooding ──> WaterSensor (evidence)
                           FloodZone ──┘        │
                          Visibility(Weather) ──┴──> Unsafe
-CPTs come from sensor_readings.csv. Inference: exact enumeration over Flooding given
-Weather, FloodZone and the WaterSensor reading.  Route risk = 1 - prod(1 - P(Unsafe | evidence)).
+CPTs come from sensor_readings.csv. Inference runs on our Part 4 code: legacy/part4/bayes_net.py's BayesNet
+(exact inference by enumeration), here over the hidden Flooding and Visibility variables given Weather,
+FloodZone and the WaterSensor reading.  Route risk = 1 - prod(1 - P(Unsafe | evidence)).
 
 Threshold (justified by expected cost): take a route only if P(unsafe) x C_fail < C_detour.
 A stranded robot costs about 60 robot-minutes (recovery + late deliveries); a typical detour costs about
@@ -18,6 +19,7 @@ import csv
 
 import numpy as np
 
+from swarm.legacy_parts import part4_bayes_net
 from swarm.world import ROOT
 
 P_UNSAFE = {(True, "good"): 0.85, (True, "poor"): 0.92, (False, "good"): 0.002, (False, "poor"): 0.01}
@@ -29,12 +31,39 @@ def load_conditions(path="data/sensor_readings.csv") -> dict:
                 for r in csv.DictReader(f)}
 
 
+ORDER = ["Weather", "Zone", "Flooding", "Water", "Visibility", "Unsafe"]
+PARENTS = {"Weather": [], "Zone": [], "Flooding": ["Weather", "Zone"], "Water": ["Weather", "Flooding"],
+           "Visibility": ["Weather"], "Unsafe": ["Flooding", "Visibility"]}
+
+
+def build_network(conditions: dict):
+    """The swarm's flood network as a Part 4 BayesNet, with CPTs set from sensor_readings.csv."""
+    weathers = list(conditions)
+    domains = {"Weather": weathers, "Zone": [1, 0], "Flooding": [1, 0], "Water": [1, 0],
+               "Visibility": ["good", "poor"], "Unsafe": [1, 0]}
+    bn = part4_bayes_net(ORDER, domains, PARENTS)
+    bern = lambda p: {1: p, 0: 1 - p}  # noqa: E731
+    bn.cpt = {
+        "Weather": {(): {w: 1 / len(weathers) for w in weathers}},           # always observed
+        "Zone": {(): {1: 0.5, 0: 0.5}},                                       # always observed
+        "Flooding": {(w, z): bern(conditions[w]["p_flooding_flood_zone"] if z else conditions[w]["p_flooding_other"])
+                     for w in weathers for z in (1, 0)},
+        "Water": {(w, f): bern(conditions[w]["p_water_high_if_flooded"] if f else conditions[w]["p_water_high_if_dry"])
+                  for w in weathers for f in (1, 0)},
+        "Visibility": {(w,): {v: float(conditions[w]["visibility"] == v) for v in ("good", "poor")} for w in weathers},
+        "Unsafe": {(f, v): bern(P_UNSAFE[(bool(f), v)]) for f in (1, 0) for v in ("good", "poor")},
+    }
+    return bn
+
+
 class RiskAgent:
     name = "RiskAgent"
 
     def __init__(self, world, bb, weather: str, threshold: float = 0.30, seed: int = 11):
         self.world, self.bb, self.threshold = world, bb, threshold
-        self.cond = load_conditions()[weather]
+        conditions = load_conditions()
+        self.cond = conditions[weather]
+        self.bn = build_network(conditions)
         self.weather = weather
         rng = np.random.default_rng(seed)
         # Ground truth for this run (unknown to the agents) and the noisy water-sensor reading per cell.
@@ -53,22 +82,12 @@ class RiskAgent:
     def p_unsafe(self, cell) -> float:
         """P(Unsafe | Weather, FloodZone, WaterSensor) by enumeration over Flooding."""
         cell = tuple(cell)
-        if cell in self._cache:
-            return self._cache[cell]
-        zone = self.world.is_flood_zone(cell)
-        prior = self.cond["p_flooding_flood_zone"] if zone else self.cond["p_flooding_other"]
-        s = self.sensor.get(cell, False)
-        num = {}
-        for fl in (True, False):
-            p_fl = prior if fl else 1 - prior
-            p_hi = self.cond["p_water_high_if_flooded"] if fl else self.cond["p_water_high_if_dry"]
-            num[fl] = p_fl * (p_hi if s else 1 - p_hi)
-        z = num[True] + num[False]
-        post_fl = num[True] / z
-        vis = self.cond["visibility"]
-        p = post_fl * P_UNSAFE[(True, vis)] + (1 - post_fl) * P_UNSAFE[(False, vis)]
-        self._cache[cell] = p
-        return p
+        evidence = {"Weather": self.weather, "Zone": int(self.world.is_flood_zone(cell)),
+                    "Water": int(self.sensor.get(cell, False))}
+        key = tuple(evidence.values())
+        if key not in self._cache:
+            self._cache[key] = self.bn.query("Unsafe", evidence)[1]      # Part 4 enumeration
+        return self._cache[key]
 
     def route_risk(self, path) -> float:
         q = 1.0

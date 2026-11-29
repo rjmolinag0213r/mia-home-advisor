@@ -1,6 +1,6 @@
 {
  "name": "MIA Property-Visit Swarm — Part 5 scenarios",
- "map": "data/miami_map_medium.csv",
+ "map": "data/campus_map_medium.csv",
  "buildings": "data/buildings.json",
  "sensor_readings": "data/sensor_readings.csv",
  "day_start": "09:00",

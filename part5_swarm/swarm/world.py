@@ -29,7 +29,7 @@ class World:
         self._dist_cache: dict = {}
 
     @classmethod
-    def load(cls, map_csv="data/miami_map_medium.csv", buildings_json="data/buildings.json"):
+    def load(cls, map_csv="data/campus_map_medium.csv", buildings_json="data/buildings.json"):
         with open(ROOT / map_csv, newline="", encoding="utf-8") as f:
             grid = [row for row in csv.reader(f) if row]
         b = json.loads((ROOT / buildings_json).read_text(encoding="utf-8"))

@@ -56,7 +56,7 @@ Adversary 100% on time (92% without the Defense Agent); one robot instead of thr
 
 ## Files
 
-`scenario_part5.json` (22 requests, 10 malicious, 4 scenarios, 3 ablations) · `data/miami_map_medium.csv`
-(our Miami version of `campus_map_medium.csv`) · `data/sensor_readings.csv` · `data/buildings.json` ·
+`scenario_part5.json` (22 requests, 10 malicious, 4 scenarios, 3 ablations) · `data/campus_map_medium.csv`
+(the course map file, drawn as a Miami-Dade property district) · `data/sensor_readings.csv` · `data/buildings.json` ·
 `docs/RESPONSIBLE_AI.md` (risk register, limitations, human in the loop) · `docs/Final_Report.docx` ·
 `docs/Slides.pptx`.
