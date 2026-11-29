@@ -64,9 +64,11 @@ ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS") or ""
 
 # Property photo lookup (advisor/parcels.py).
+#   auto   = local if data/demo_parcels.geojson.gz exists, else sample (default)
+#   local  = real county records for the demo area (python run_pipeline.py --demo-parcels; works offline)
 #   sample = hand-made demo lots in sources_local/sample_parcels.geojson (works offline; labeled SAMPLE)
-#   live   = Miami-Dade "Property Boundary View" open-data layer (needs internet)
-PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "sample").lower()
+#   live   = Miami-Dade "Property Boundary View" open-data layer, queried per lookup (needs internet)
+PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "auto").lower()
 # Optional: the layer's query URL (.../FeatureServer/0). Empty = looked up from the county's Open Data item.
 PARCEL_LAYER_URL = os.environ.get("PARCEL_LAYER_URL") or ""
 PARCEL_HUB_ITEM = os.environ.get("PARCEL_HUB_ITEM") or "ed0468f5e579464b84727a4ab614fd40"
@@ -106,7 +108,7 @@ def reload_env() -> None:
     UMAMI_SCRIPT_URL = os.environ.get("UMAMI_SCRIPT_URL") or "https://cloud.umami.is/script.js"
     UMAMI_WEBSITE_ID = os.environ.get("UMAMI_WEBSITE_ID") or ""
     ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS") or ""
-    PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "sample").lower()
+    PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "auto").lower()
     PARCEL_LAYER_URL = os.environ.get("PARCEL_LAYER_URL") or ""
     PARCEL_HUB_ITEM = os.environ.get("PARCEL_HUB_ITEM") or "ed0468f5e579464b84727a4ab614fd40"
     PHOTO_ANALYSIS_ENABLED = (os.environ.get("PHOTO_ANALYSIS_ENABLED") or "true").lower() in ("1", "true", "yes")

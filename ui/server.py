@@ -274,15 +274,17 @@ def property_lookup_api(body: dict, root: Path | None = None) -> tuple[int, dict
         print(f"[property lookup] {exc}")
         return 502, {"error": "The county property map isn't answering right now. Please try again shortly."}
     analytics.track_event("property_lookup", result["photo_analysis"], root)
-    return 200, {**result, "provider": "sample" if result["sample"] else "live"}
+    return 200, {**result, "provider": parcels.resolve_provider()}
 
 
 def handle_api_get(path: str, query: dict[str, list[str]], root: Path | None = None) -> tuple[int, dict]:
     root = Path(root or config.DATA_DIR)
     if path == "/api/property/config":
         config.reload_env()
+        provider = parcels.resolve_provider()
         return 200, {
-            "provider": "live" if config.PARCEL_PROVIDER == "live" else "sample",
+            "provider": provider,  # local (downloaded demo area) | sample | live
+            "data_as_of": parcels.local_as_of() if provider == "local" else "",
             "photo_analysis": photo.available(),
             "demo_locations": parcels.demo_locations(),
             "max_image_bytes": photo.MAX_IMAGE_BYTES,
@@ -373,7 +375,7 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
         except parcels.ParcelLookupError as exc:
             print(f"[property search] {exc}")
             return 502, {"error": "The county property map isn't answering right now. Please try again shortly."}
-        return 200, {**result, "provider": "sample" if result["sample"] else "live"}
+        return 200, {**result, "provider": parcels.resolve_provider()}
 
     if path == "/api/chat":
         session_id = str(body.get("session_id") or "default")
@@ -683,6 +685,15 @@ class AdvisorRequestHandler(BaseHTTPRequestHandler):
         self._run(handle_api_post, parsed.path, body)
 
 
+def _warm_demo_parcels() -> None:
+    try:
+        data = parcels.load_local()
+        print(f"Property lookup: {len(data['rings']):,} demo-area properties loaded "
+              f"(county data from {data['meta'].get('downloaded', '?')})")
+    except Exception as exc:  # noqa: BLE001 — lookups will report the problem themselves
+        print(f"Property lookup: demo-area file not loaded ({exc})")
+
+
 def serve(host: str = "127.0.0.1", port: int = 8501) -> None:
     if (host not in LOOPBACK or config.ALLOWED_HOSTS) and not config.ADMIN_TOKEN:
         # Reachable from other machines (or through a tunnel): never leave review / pipeline open to them.
@@ -690,6 +701,10 @@ def serve(host: str = "127.0.0.1", port: int = 8501) -> None:
         os.environ["ADMIN_TOKEN"] = config.ADMIN_TOKEN  # survives config.reload_env()
         print(f"ADMIN_TOKEN was not set; generated one for this run: {config.ADMIN_TOKEN}")
     server = ThreadingHTTPServer((host, port), AdvisorRequestHandler)
+    if parcels.resolve_provider() == "local":
+        # Load the demo area now (about a second) so the first photo lookup doesn't wait for it.
+        import threading
+        threading.Thread(target=_warm_demo_parcels, daemon=True).start()
     print(f"Miami Real Estate Advisor UI running at http://{host}:{port}")
     print("Design System: Dark Soft UI Evolution (Purple + Obsidian Black + Biscayne Teal) + Thinking Orbs")
     print("Press Ctrl+C to stop.")

@@ -42,15 +42,37 @@ with the county record as source [1] and what it saw in the photo as source [2].
 
 Where the location comes from, best first: GPS saved in the photo → the phone's location → **type the address**.
 
-### Demo mode (default) vs. live county data
+### Where the property data comes from
 
-| `.env` | Data | Needs |
+**For the demo, download the demo area once** (about 20 seconds, needs internet only for this step):
+
+```
+python run_pipeline.py --demo-parcels
+```
+
+It saves **real county records for ~75,000 properties** (checked 2026-11-29: 75,120) to
+`data/demo_parcels.geojson.gz` (**about 5 MB**). The area is one continuous rectangle:
+
+- from **MDC North Campus** 3 miles north and 3 miles east,
+- down through **Brownsville** and 3 miles south and east of it,
+- stretched to include **MDC Wolfson Campus**
+  (west −80.2500, south 25.7700, east −80.1850, north 25.9206; edit `DEMO_AREA` in `ingest/demo_parcels.py`).
+
+After that, lookups need **no internet and no county server**: the file is loaded once when `run_ui.py` starts
+(about 2 seconds, ~250–400 MB of memory) and each lookup takes about a millisecond. Commit the `.gz` file
+(it's allowed in `.gitignore`) so teammates get it with the repo; re-run the command to pick up the county's
+weekly update.
+
+| `.env` `PARCEL_PROVIDER` | Data | Needs |
 |---|---|---|
-| `PARCEL_PROVIDER=sample` (default) | 20 hand-made **SAMPLE** lots, one block at MDC Wolfson, one at North Campus (`sources_local/sample_parcels.geojson`). Labeled SAMPLE everywhere. | Nothing; works offline and in the tests |
-| `PARCEL_PROVIDER=live` | Miami-Dade's **Property Boundary View** open-data layer (lot outlines + Property Appraiser fields) | Internet. The layer URL is found automatically from the county Open Data item; set `PARCEL_LAYER_URL=…/FeatureServer/0` to pin it |
+| `auto` (default) | The downloaded demo area if `data/demo_parcels.geojson.gz` exists, otherwise the sample lots | — |
+| `local` | Real county records for the demo area (above) | The file |
+| `sample` | 20 hand-made **SAMPLE** lots, one block at MDC Wolfson, one at North Campus (`sources_local/sample_parcels.geojson`). Labeled SAMPLE everywhere. The tests use these | Nothing |
+| `live` | Asks the county's **Property Boundary View** layer on every lookup (whole county) | Internet during the demo |
 
-Away from campus in demo mode, the photo screen offers **Use MDC Wolfson / North Campus (demo block)** buttons,
-or type `105 NE Sample` / `205 NW Sample` as the address.
+The photo screen offers **demo spot** buttons when you're outside the area: MDC North Campus, Brownsville
+(NW 27 Ave & 52 St) and MDC Wolfson with the real data; the two sample blocks in sample mode. Typed addresses
+accept everyday spellings ("11380 Northwest 27th Avenue" finds "11380 NW 27 AVE").
 
 Owner names and mailing addresses are never requested from the county layer.
 
@@ -80,11 +102,12 @@ Safety, same rules as the rest of MIA:
 | `ui/static/sw.js` | Service worker: caches the app shell only, never `/api/` or photos. Bump `CACHE_VERSION` after changing shell files |
 | `ui/static/pwa.js` | Registers the service worker, shows the install sheet (iPhone steps / Android button) |
 | `ui/static/property-lookup.js` | Mode menu, camera/gallery, EXIF GPS, shrinking, location, lot map, sends the chosen lot to chat |
-| `advisor/parcels.py` | Sample + live county parcel lookup, ranking by distance and camera direction, address search |
+| `ingest/demo_parcels.py` | Downloads the demo area from the county (`run_pipeline.py --demo-parcels`), 20 fields only |
+| `advisor/parcels.py` | Local (demo file, grid-indexed) / sample / live parcel lookup, ranking by distance and camera direction, address search |
 | `advisor/photo.py` | Gemini vision call, cleanup, photo-vs-record match |
 | `advisor/property_lookup.py` | Keeps each session's last lookup (not the photo), builds sources [1]/[2], offline answer |
 | `ui/server.py` | `GET /api/property/config`, `POST /api/property/lookup`, `POST /api/property/search`, `property` field on `/api/chat`; `ALLOWED_HOSTS` + tunnel-safe admin check |
-| `tests/test_property_lookup.py` | 24 offline tests |
+| `tests/test_property_lookup.py`, `tests/test_demo_parcels.py` | 37 offline tests (incl. a 60,000-lot synthetic file and a mocked county download) |
 
 ## 4. Known limits / next steps
 

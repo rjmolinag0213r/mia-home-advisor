@@ -1,10 +1,14 @@
 """Find the lot (parcel) a buyer is standing in front of, and its county record.
 
 Providers (config.PARCEL_PROVIDER):
-- "sample": sources_local/sample_parcels.geojson — hand-made demo lots near MDC Wolfson and North Campus,
+- "auto" (default): "local" when data/demo_parcels.geojson.gz exists, otherwise "sample".
+- "local": real county records for the demo area, downloaded once by `python run_pipeline.py --demo-parcels`
+  (ingest/demo_parcels.py). Loaded into memory once, with a grid index, so lookups stay instant at ~60k lots
+  and need no internet.
+- "sample": sources_local/sample_parcels.geojson — 20 hand-made demo lots near MDC Wolfson and North Campus,
   labeled SAMPLE everywhere. Works offline; the unit tests use it.
-- "live": Miami-Dade's "Property Boundary View" open-data layer (ArcGIS FeatureServer). The layer URL comes
-  from PARCEL_LAYER_URL or is looked up once from the county Open Data item (PARCEL_HUB_ITEM).
+- "live": Miami-Dade's "Property Boundary View" open-data layer (ArcGIS FeatureServer), queried per lookup.
+  The layer URL comes from PARCEL_LAYER_URL or is looked up once from the county Open Data item.
 
 Rules (same spirit as AGENTS.md):
 - Code decides, the model doesn't: which lots are candidates and how they rank is plain geometry here.
@@ -13,9 +17,11 @@ Rules (same spirit as AGENTS.md):
 """
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import re
+import threading
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -23,6 +29,7 @@ from pathlib import Path
 import config
 
 SAMPLE_FILE = config.ROOT / "sources_local" / "sample_parcels.geojson"
+GRID_DEG = 0.002  # local-file index cell, about 200 m
 HUB_ITEM_URL = "https://www.arcgis.com/sharing/rest/content/items/{item}?f=json"
 OPEN_DATA_URL = "https://opendata.miamidade.gov/datasets/{item}"
 
@@ -201,18 +208,94 @@ def normalize_record(attrs: dict, sample: bool) -> dict:
 
 # ---------------------------------------------------------------------------------------- providers
 
+def local_file() -> Path:
+    return config.DATA_DIR / "demo_parcels.geojson.gz"
+
+
+def resolve_provider(provider: str | None = None) -> str:
+    """'local' | 'sample' | 'live'. 'auto' picks the downloaded demo file when it exists."""
+    p = (provider or config.PARCEL_PROVIDER or "auto").lower()
+    if p == "auto":
+        return "local" if local_file().is_file() else "sample"
+    return p if p in ("local", "sample", "live") else "sample"
+
+
+_LOCAL: dict = {}
+_LOCAL_LOCK = threading.Lock()
+
+
+def load_local() -> dict:
+    """The downloaded demo area, parsed once and cached until the file changes. Raises ParcelLookupError."""
+    path = local_file()
+    try:
+        stamp = (str(path), path.stat().st_mtime_ns)
+    except OSError as exc:
+        raise ParcelLookupError("The demo parcel file is missing; run: python run_pipeline.py --demo-parcels") from exc
+    with _LOCAL_LOCK:
+        if _LOCAL.get("stamp") == stamp:
+            return _LOCAL
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        feats = doc.pop("features", None) or []
+        rings, attrs, grid, upper = [], [], {}, []
+        keep = set(FIELDS)
+        for n in range(len(feats)):
+            f, feats[n] = feats[n], None  # free the parsed JSON as we go (keeps peak memory down)
+            ring = tuple((round(x, 6), round(y, 6)) for x, y in _outer_ring(f.get("geometry") or {}))
+            if not ring:
+                continue
+            i = len(rings)
+            rings.append(ring)
+            attrs.append({k: v for k, v in (f.get("properties") or {}).items() if k in keep and v not in (None, "")})
+            upper.append(str(attrs[-1].get("TRUE_SITE_ADDR_NO_UNIT") or "").upper())
+            xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+            for gx in range(int(math.floor(min(xs) / GRID_DEG)), int(math.floor(max(xs) / GRID_DEG)) + 1):
+                for gy in range(int(math.floor(min(ys) / GRID_DEG)), int(math.floor(max(ys) / GRID_DEG)) + 1):
+                    grid.setdefault((gx, gy), []).append(i)
+        del feats
+        _LOCAL.clear()
+        _LOCAL.update({"stamp": stamp, "rings": rings, "attrs": attrs, "grid": grid, "upper": upper,
+                       "meta": doc.get("metadata") or {}})
+        return _LOCAL
+
+
+def _local_near(lat: float, lon: float, radius_m: float) -> list[tuple[dict, list]]:
+    data = load_local()
+    dlat = radius_m / M_PER_DEG_LAT
+    dlon = radius_m / (M_PER_DEG_LON_EQ * math.cos(math.radians(lat)))
+    idx = set()
+    for gx in range(int(math.floor((lon - dlon) / GRID_DEG)), int(math.floor((lon + dlon) / GRID_DEG)) + 1):
+        for gy in range(int(math.floor((lat - dlat) / GRID_DEG)), int(math.floor((lat + dlat) / GRID_DEG)) + 1):
+            idx.update(data["grid"].get((gx, gy), ()))
+    return [(data["attrs"][i], data["rings"][i]) for i in sorted(idx)]
+
+
+def local_as_of() -> str:
+    try:
+        return str(load_local()["meta"].get("downloaded") or "")
+    except (ParcelLookupError, OSError, ValueError):
+        return ""
+
+
 def load_sample() -> dict:
     return json.loads(SAMPLE_FILE.read_text(encoding="utf-8"))
 
 
 def demo_locations() -> list[dict]:
-    """Spots in the middle of each sample block (for demos away from campus). Sample provider only."""
-    if config.PARCEL_PROVIDER != "sample":
-        return []
+    """"Use demo spot" buttons: middle of each sample block, or the campuses inside the downloaded demo area."""
+    provider = resolve_provider()
     try:
-        return load_sample().get("demo_locations", [])
-    except (OSError, ValueError):
+        if provider == "sample":
+            return load_sample().get("demo_locations", [])
+        if provider == "local":
+            spots = load_local()["meta"].get("demo_spots")
+            if not spots:
+                from ingest.demo_parcels import DEMO_SPOTS  # late import: that module imports this one
+                spots = DEMO_SPOTS
+            return spots
+    except (ParcelLookupError, OSError, ValueError):
         return []
+    return []
 
 
 def _http_json(url: str, timeout: int = 15) -> dict:
@@ -268,14 +351,18 @@ def find_candidates(lat: float, lon: float, heading: float | None = None, radius
     """
     if not (-90 <= lat <= 90 and -180 <= lon <= 180):
         raise ValueError("Location is out of range")
-    provider = (provider or config.PARCEL_PROVIDER or "sample").lower()
-    sample = provider != "live"
-    feats = _sample_features() if sample else _live_features(lat, lon, radius_m)
+    provider = resolve_provider(provider)
+    sample = provider == "sample"
+    if provider == "local":
+        pairs = _local_near(lat, lon, radius_m)
+    else:
+        feats = _sample_features() if sample else _live_features(lat, lon, radius_m)
+        pairs = [(f.get("properties") or f.get("attributes") or {}, _outer_ring(f.get("geometry") or {}))
+                 for f in feats]
+    as_of = local_as_of() if provider == "local" else ""
 
-    out, seen = [], set()
-    for f in feats:
-        attrs = f.get("properties") or f.get("attributes") or {}
-        ring_ll = _outer_ring(f.get("geometry") or {})
+    best: dict[str, dict] = {}  # one entry per property (folio), its nearest outline
+    for attrs, ring_ll in pairs:
         if not ring_ll:
             continue
         ring = [to_local(lat, lon, la, lo) for lo, la in ring_ll]
@@ -283,17 +370,18 @@ def find_candidates(lat: float, lon: float, heading: float | None = None, radius
         if dist > radius_m:
             continue
         record = normalize_record(attrs, sample=sample or bool(attrs.get("SAMPLE")))
+        if as_of:
+            record["as_of"] = as_of  # date the county data was downloaded
         key = record["folio"] or json.dumps(ring_ll[:2])
-        if key in seen:
+        if key in best and best[key]["distance_m"] <= dist:
             continue
-        seen.add(key)
         cx, cy = centroid(ring)
         brg = bearing_deg(cx, cy)
         penalty = 0.0
         if heading is not None:
             diff = angle_diff(brg, heading)
             penalty = 0.0 if diff <= 50 else (25.0 if diff >= 130 else 10.0)
-        out.append({
+        best[key] = {
             "folio": record["folio"],
             "address": record["address"],
             "record": record,
@@ -303,8 +391,8 @@ def find_candidates(lat: float, lon: float, heading: float | None = None, radius
             "polygon": [[round(x, 1), round(y, 1)] for x, y in ring],  # metres from the buyer, for the map
             "sample": record["sample"],
             "_score": dist + penalty,
-        })
-    out.sort(key=lambda c: c["_score"])
+        }
+    out = sorted(best.values(), key=lambda c: c["_score"])
     for c in out:
         c.pop("_score", None)
     return out[:limit]
@@ -361,7 +449,7 @@ def record_source(candidate: dict, as_of: str) -> dict:
         "title": SOURCE_NAMES[RECORD_SOURCE_SAMPLE if sample else RECORD_SOURCE_LIVE],
         "tier": 3 if sample else 1,
         "category": "property_record",
-        "as_of": as_of,
+        "as_of": rec.get("as_of") or as_of,
         "url": "" if sample else OPEN_DATA_URL.format(item=config.PARCEL_HUB_ITEM),
         "text": record_text(rec),
     }
@@ -369,9 +457,29 @@ def record_source(candidate: dict, as_of: str) -> dict:
 
 # ------------------------------------------------------------------------------- address fallback
 
+# Everyday spellings -> the county's (addresses there look like "11380 NW 27 AVE").
+_ADDR_WORDS = {
+    "NORTHWEST": "NW", "NORTHEAST": "NE", "SOUTHWEST": "SW", "SOUTHEAST": "SE", "NORTH": "N", "SOUTH": "S",
+    "EAST": "E", "WEST": "W", "AVENUE": "AVE", "AV": "AVE", "STREET": "ST", "ROAD": "RD", "COURT": "CT",
+    "PLACE": "PL", "TERRACE": "TER", "TERR": "TER", "DRIVE": "DR", "BOULEVARD": "BLVD", "LANE": "LN",
+    "HIGHWAY": "HWY", "PARKWAY": "PKWY", "CIRCLE": "CIR",
+}
+
+
 def _address_tokens(text: str) -> list[str]:
-    """Upper-case words/numbers only — the live query is built from these, so nothing else gets through."""
-    return re.findall(r"[A-Z0-9]+", str(text or "").upper())[:6]
+    """Upper-case words/numbers only — the live query is built from these, so nothing else gets through.
+    "27th Avenue" -> ["27", "AVE"]."""
+    out = []
+    for t in re.findall(r"[A-Z0-9]+", str(text or "").upper()):
+        t = re.sub(r"^(\d+)(ST|ND|RD|TH)$", r"\1", t)
+        out.append(_ADDR_WORDS.get(t, t))
+    return out[:6]
+
+
+def _address_matches(tokens: list[str], address: str) -> bool:
+    """Every typed word is a whole word of the address ("27" matches "27 AVE", not "127")."""
+    words = set(re.findall(r"[A-Z0-9]+", address.upper()))
+    return all(t in words for t in tokens)
 
 
 def search_address(text: str, limit: int = 3, provider: str | None = None) -> list[dict]:
@@ -380,17 +488,26 @@ def search_address(text: str, limit: int = 3, provider: str | None = None) -> li
     tokens = _address_tokens(text)
     if not tokens or not any(t.isdigit() for t in tokens) and len(tokens) < 2:
         raise ValueError("Type the street number and street name, e.g. 105 NE 2nd St")
-    provider = (provider or config.PARCEL_PROVIDER or "sample").lower()
-    sample = provider != "live"
-    if sample:
+    provider = resolve_provider(provider)
+    sample = provider == "sample"
+    as_of = ""
+    if provider == "local":
+        data = load_local()
+        hits = [i for i, a in enumerate(data["upper"]) if _address_matches(tokens, a)][:limit]
+        feats = [{"properties": data["attrs"][i],
+                  "geometry": {"type": "Polygon", "coordinates": [[list(p) for p in data["rings"][i]]]}} for i in hits]
+        as_of = str(data["meta"].get("downloaded") or "")
+    elif sample:
         feats = [f for f in _sample_features()
-                 if all(t in str((f.get("properties") or {}).get("TRUE_SITE_ADDR_NO_UNIT", "")).upper()
-                        for t in tokens)]
+                 if _address_matches(tokens, str((f.get("properties") or {}).get("TRUE_SITE_ADDR_NO_UNIT", "")))]
     else:
-        where = " AND ".join(f"UPPER(TRUE_SITE_ADDR_NO_UNIT) LIKE '%{t}%'" for t in tokens)
+        # Leading number anchored at the start; other words anywhere (tokens are [A-Z0-9] only, see above).
+        where = " AND ".join((f"TRUE_SITE_ADDR_NO_UNIT LIKE '{t} %'" if i == 0 and t.isdigit()
+                              else f"UPPER(TRUE_SITE_ADDR_NO_UNIT) LIKE '% {t}%'") for i, t in enumerate(tokens))
         params = {"where": where, "outFields": ",".join(FIELDS), "returnGeometry": "true", "outSR": "4326",
-                  "resultRecordCount": str(limit), "f": "geojson"}
-        feats = (_http_json(f"{layer_url()}/query?{urllib.parse.urlencode(params)}").get("features") or [])
+                  "resultRecordCount": "25", "f": "geojson"}
+        feats = [f for f in (_http_json(f"{layer_url()}/query?{urllib.parse.urlencode(params)}").get("features") or [])
+                 if _address_matches(tokens, str((f.get("properties") or {}).get("TRUE_SITE_ADDR_NO_UNIT", "")))]
     out = []
     origin = None
     for f in feats[:limit]:
@@ -402,6 +519,8 @@ def search_address(text: str, limit: int = 3, provider: str | None = None) -> li
             origin = (la, lo)
         ring = [to_local(origin[0], origin[1], la, lo) for lo, la in ring_ll]
         record = normalize_record(f.get("properties") or {}, sample=sample or bool((f.get("properties") or {}).get("SAMPLE")))
+        if as_of:
+            record["as_of"] = as_of
         out.append({
             "folio": record["folio"], "address": record["address"], "record": record,
             "distance_m": None, "bearing_deg": None, "where": "Matches the address you typed",

@@ -6,6 +6,8 @@
 data/*
 !data/advisor.db
 !data/eval_baseline.json
+# Property photo lookup: real county records for the demo area (python run_pipeline.py --demo-parcels)
+!data/demo_parcels.geojson.gz
 *.db-journal
 
 # sources_local/ holds the 22 hand-made SAMPLE files (marked "sample": true in the manifest) — committed on purpose.

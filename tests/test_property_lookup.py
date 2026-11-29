@@ -4,6 +4,7 @@ Runs offline: sample parcels only, the vision model is mocked, no network.
 """
 import os
 os.environ["MIA_OFFLINE"] = "1"  # unit tests never call the real LLM / Google API
+os.environ["PARCEL_PROVIDER"] = "sample"  # these tests use the 20 SAMPLE lots, even after a real demo download
 import base64
 import json
 import tempfile

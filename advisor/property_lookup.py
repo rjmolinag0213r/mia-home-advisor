@@ -87,8 +87,7 @@ def search(session_id: str, text: str, image: str | None = None) -> dict:
 
 
 def parcels_provider_is_sample() -> bool:
-    import config
-    return (config.PARCEL_PROVIDER or "sample") != "live"
+    return parcels.resolve_provider() == "sample"
 
 
 def get_selected(session_id: str, lookup_id: str, folio: str) -> tuple[dict, dict | None] | None:

@@ -39,6 +39,16 @@
     pin: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   };
 
+  /** What area the lookup covers, in words (demo file / sample lots / whole county). */
+  function areaNote() {
+    if (state.config.provider === "sample") return "Demo mode: MIA knows 20 sample lots near MDC Wolfson and North Campus.";
+    if (state.config.provider === "local") {
+      const when = state.config.data_as_of ? ` (county data from ${state.config.data_as_of})` : "";
+      return `MIA's demo area runs from MDC North Campus down through Brownsville to MDC Wolfson${when}.`;
+    }
+    return "";
+  }
+
   /* ------------------------------------------------------------------ mode menu */
   function setMenu(open) {
     const menu = $("chat-mode-menu");
@@ -296,7 +306,7 @@
         <li>${loc.icon}<div><strong>${esc(loc.title)}</strong><span class="sub mono">${esc(loc.sub)}</span></div></li>
         ${analysisLine}
       </ul>
-      ${state.config.provider === "sample" ? `<p class="sheet-note">Demo mode: MIA knows sample lots near MDC Wolfson and North Campus. Away from campus, pick a demo spot:</p><div class="row" style="display:flex; flex-wrap:wrap; gap:6px;">${demo}</div>` : ""}`;
+      ${demo ? `<p class="sheet-note">${esc(areaNote())} Away from it, pick a demo spot:</p><div class="row" style="display:flex; flex-wrap:wrap; gap:6px;">${demo}</div>` : ""}`;
     const canFind = Boolean(bestLocation());
     setChrome("Step 1 of 2 · Photo and location", `
       <div class="row">
@@ -314,6 +324,7 @@
       <label for="property-address" class="sheet-note">Address</label>
       <input id="property-address" class="pixel-input" type="text" autocomplete="street-address" inputmode="text" placeholder="e.g. 105 NE 2nd St" maxlength="120" />
       ${state.config.provider === "sample" ? '<p class="sheet-note">Demo mode: try "105 NE Sample" or "205 NW Sample".</p>' : ""}
+      ${state.config.provider === "local" ? '<p class="sheet-note">Try MDC North Campus: "11380 NW 27th Ave".</p>' : ""}
       <div id="property-address-error" role="alert"></div>`;
     setChrome("Find a lot by address", `<button type="button" class="pixel-btn primary" data-act="search">Search</button>`);
     const input = $("property-address");
@@ -361,7 +372,7 @@
     const cands = (r && r.candidates) || [];
     if (!cands.length) {
       body.innerHTML = `<div class="warn-card" role="status">${ICON.warn}<div>No lots found within about 60 m of that spot.
-        ${state.config.provider === "sample" ? "Demo mode only knows the sample blocks near MDC Wolfson and North Campus; go back and pick a demo spot." : "Move a little closer to the home, or type the address."}</div></div>`;
+        ${state.config.provider === "live" ? "Move a little closer to the home, or type the address." : esc(areaNote()) + " Go back and pick a demo spot, or type the address."}</div></div>`;
       setChrome("Step 2 of 2 · Pick the lot", `<button type="button" class="pixel-btn ghost" data-act="address">Type the address instead</button>`);
       return;
     }

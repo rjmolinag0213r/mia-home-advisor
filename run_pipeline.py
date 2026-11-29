@@ -6,6 +6,7 @@
     python run_pipeline.py --fixtures                               # poisoned demo batch (no network)
     python run_pipeline.py --eval [--set-baseline]                  # golden-set eval on the promoted index
     python run_pipeline.py --recheck-stats [--dry-run]              # re-check stored market numbers (Gate 5)
+    python run_pipeline.py --demo-parcels                           # property lookup: download the demo area
 Options: --no-llm (rules only)  --no-eval (skip Gate 7)
 """
 import argparse
@@ -25,6 +26,8 @@ def main() -> int:
     group.add_argument("--fixtures", action="store_true")
     group.add_argument("--eval", action="store_true")
     group.add_argument("--recheck-stats", action="store_true")
+    group.add_argument("--demo-parcels", action="store_true",
+                       help="download real county property records for the demo area (property photo lookup)")
     parser.add_argument("--set-baseline", action="store_true")
     parser.add_argument("--no-llm", action="store_true")
     parser.add_argument("--no-eval", action="store_true")
@@ -32,6 +35,9 @@ def main() -> int:
     parser.add_argument("--from-archive", action="store_true", help="re-audit already-archived raw files without network")
     args = parser.parse_args()
 
+    if args.demo_parcels:
+        from ingest import demo_parcels
+        return demo_parcels.main()
     if args.fixtures:
         rows = pipeline.run_fixtures()
         for r in rows:
