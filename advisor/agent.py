@@ -188,7 +188,7 @@ class Advisor:
                   f"{fh_note}\n\n# Sources\n{listing or '(no sources found)'}")
         messages = [{"role": "system", "content": system}, *self.history[-10:], {"role": "user", "content": message}]
         steps.append({"state": "solving", "label": "Running LLM reasoning & tool calls"})
-        answer = self._complete(messages, evidence)
+        answer = guardrails.normalize_citations(self._complete(messages, evidence))
         steps.append({"state": "composing", "label": "Verifying output guardrails (grounding, Fair Housing, citations)"})
         problems = guardrails.check(answer, evidence, intent, llm_assist.classify_fair_housing)
         if any(p.startswith("end with the disclaimer") for p in problems):
@@ -199,7 +199,7 @@ class Advisor:
             self.trace["guardrail_issues"] = list(problems)
             messages += [{"role": "assistant", "content": answer},
                          {"role": "user", "content": "Revise your previous answer. Problems: " + "; ".join(problems)}]
-            answer = self._complete(messages, evidence)
+            answer = guardrails.normalize_citations(self._complete(messages, evidence))
             if bad := guardrails.ungrounded_numbers(answer, evidence):  # still ungrounded → drop those claims
                 answer = guardrails.remove_sentences(answer, bad)
             # Steering is never shown: if the revision still fails the Fair Housing check, use the safe redirect.
@@ -222,8 +222,10 @@ class Advisor:
                     args = json.loads(call["function"].get("arguments") or "{}")
                 except json.JSONDecodeError:
                     args = {}
-                self.trace.setdefault("tools", []).append(call["function"]["name"])
-                result = json.dumps(tools.call_tool(call["function"]["name"], args, self.profile), ensure_ascii=False)
+                name = call["function"]["name"]
+                self.trace.setdefault("tools", []).append(name)
+                raw = self._search_tool(args) if name == "search_knowledge" else tools.call_tool(name, args, self.profile)
+                result = json.dumps(raw, ensure_ascii=False)
                 # Inputs count as evidence too, so the answer may restate the price/rate it used.
                 evidence += [json.dumps(args, ensure_ascii=False), result]
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
@@ -231,6 +233,32 @@ class Advisor:
         final = llm.chat(messages + [{"role": "user", "content": "Answer the buyer now using only the tool results "
                                       "and sources above. Do not call any more tools."}], max_tokens=900)
         return final.get("content") or "I couldn't finish that. Could you narrow the question?"
+
+    def _search_tool(self, args: dict) -> dict:
+        """search_knowledge called by the model mid-answer.
+
+        Results join this turn's source list and continue its numbering (after the [1]…[n] already in the
+        prompt), so the model cites them as [n+1]… and the app shows them as source chips. They used to get
+        their own 1, 2, 3 — the model then wrote "[search_knowledge ref 1]", which the app and the
+        citation guardrail could not read.
+        """
+        query = str(args.get("query") or "")[:300]
+        found = retrieval.search_knowledge(query, str(args.get("intent") or ""))
+        found = [c for c in found if not gates.INJECTION.search(c.get("text", ""))]
+        sources = self.trace.setdefault("sources", [])
+        ref_of = {c.get("chunk_id"): i for i, c in enumerate(sources, 1) if c.get("chunk_id")}
+        results = []
+        for c in found:
+            ref = ref_of.get(c.get("chunk_id"))
+            if ref is None:
+                sources.append(c)
+                ref = ref_of[c.get("chunk_id")] = len(sources)
+            results.append({"ref": ref, "cite_as": f"[{ref}]", "source_id": c.get("source_id", ""),
+                            "section": c.get("section", ""), "tier": c.get("tier"), "as_of": c.get("as_of", ""),
+                            "url": c.get("url", ""), "text": c.get("text", "")[:1500]})
+        return {"results": results,
+                "how_to_cite": "Cite each result with its cite_as number, e.g. [%d]. Never write the tool name."
+                               % (results[0]["ref"] if results else 1)}
 
     def _extract_profile_clues(self, message: str) -> None:
         low = message.lower()

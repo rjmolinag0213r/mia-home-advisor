@@ -4,6 +4,16 @@ import re
 from audit import gates
 
 CITE = re.compile(r"\[\d+\]")
+# Citation styles the model sometimes invents: "[search_knowledge ref 1]", "[ref 3]", "[source 2]", "[1, 2]".
+_ODD_CITE = re.compile(r"\[\s*(?:(?:search_knowledge|sources?|refs?|citations?)\b[\s:#]*(?:refs?\b[\s:#]*)?)?"
+                       r"(\d+(?:\s*(?:,|and|&)\s*\d+)*)\s*\]", re.I)
+
+
+def normalize_citations(text: str) -> str:
+    """Rewrite invented citation styles to the app's [n] chips: "[search_knowledge ref 1]" → "[1]", "[1, 2]" → "[1][2]"."""
+    if not text:
+        return text
+    return _ODD_CITE.sub(lambda m: "".join(f"[{n}]" for n in re.findall(r"\d+", m.group(1))), text)
 SECTION_NUM = re.compile(r"\d{3}\.\d{2,4}")
 DISCLAIMER = re.compile(r"not (a )?licensed|licensed professional", re.I)
 # A sentence counts as a Fair Housing *refusal/explanation* only if it names Fair Housing or protected traits.
