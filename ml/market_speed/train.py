@@ -349,7 +349,7 @@ def plot(summary):
         if (s["feature_set"], s["model"]) not in seen:
             seen.add((s["feature_set"], s["model"]))
             rows.append(s)
-    fig, ax = plt.subplots(figsize=(11, 0.6 * len(rows) + 1.6))
+    fig, ax = plt.subplots(figsize=(11, 0.6 * len(rows) + 2.4))
     fig.patch.set_facecolor("#08070D")
     ax.set_facecolor("#08070D")
     yv = np.arange(len(rows))
@@ -359,11 +359,13 @@ def plot(summary):
             label="mean test AUC over 3 periods (reported only)")
     ax.set_yticks(yv, [f"{s['model']} · {s['feature_set']}" for s in rows], color="#F5F3FF")
     ax.invert_yaxis()
-    ax.set_xlim(0.5, 0.95)
+    ax.set_xlim(0.75, 0.88)  # zoomed in: the differences are a few hundredths of AUC
     ax.tick_params(colors="#C4B5FD")
     for side in ax.spines.values():
         side.set_color("#3B2E63")
-    ax.legend(facecolor="#110E1B", labelcolor="#F5F3FF", edgecolor="#3B2E63", loc="lower right")
+    ax.legend(facecolor="#110E1B", labelcolor="#F5F3FF", edgecolor="#3B2E63", loc="upper center",
+              bbox_to_anchor=(0.5, -0.12), ncol=2)
+    ax.set_xlabel("ROC-AUC (x-axis starts at 0.75)", color="#C4B5FD")
     ax.set_title("Market Speed model: Project 3 baselines vs. GPU improvements", color="#F5F3FF")
     fig.tight_layout()
     fig.savefig(config.FIGURES_FOLDER / "model_comparison.png", dpi=150, facecolor=fig.get_facecolor())
