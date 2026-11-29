@@ -167,9 +167,7 @@ Project 3 rows are our GPU re-runs of the same models on the same time splits (t
 > ⚠️ **Sample data:** 22 sources in `sources_local/` (including the MIAMI REALTORS® market report, CFPB guides and two market dashboards) and the 20 fallback lots in `sources_local/sample_parcels.geojson` are hand-made demo files, labeled **SAMPLE** in the app. The Florida Statutes, Freddie Mac rates, HUD/DBPR/Property Appraiser pages, Miami Today news, the demo-area county parcel records and the Redfin ZIP data behind Market Speed are real. Market Speed is a ZIP-level screening forecast, not a prediction for a specific house. MIA is a class project, **not** legal, lending or real estate advice.
 
 ## Video Demo
-[ Demo ]
-
-[Demo]: # "Add the YouTube demo link here"
+[▶ Watch the demo (2:25)](presentation/MIA_demo.mp4) — recorded on the live Railway site: Property Lookup by address, the photo check, Market Speed for ZIP 33127, a cited condo-law answer, and the Fair Housing and off-topic guardrails. Waits for the AI answers are sped up; everything else is real time.
 
 # Folder Organization 
 ---
