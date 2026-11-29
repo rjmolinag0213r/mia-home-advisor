@@ -14,7 +14,7 @@ from pptx.util import Pt as PP
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 R = json.loads((ROOT / "outputs" / "results.json").read_text(encoding="utf-8"))
 C, N, S, G, RL, GEN = R["classic"], R["neural"], R["sequential"], R["graph"], R["rl"], R["generative"]
-TEAM = "Group 4: Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, Rodrigo Betancourt · CAI 4510C Machine Intelligence · Project 5 · December 2026"
+TEAM = "Group 4: Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, Rodrigo Betancourt · CAI 4510C Machine Intelligence · Dr. Martins Idahosa · Project 5 · December 2026"
 
 REPORT = [
     ("title", "MIA Market Intelligence: An Integrated Machine-Learning System for South Florida Home Buyers"),
