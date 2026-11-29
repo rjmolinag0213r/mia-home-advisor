@@ -88,7 +88,7 @@ OFF_TOPIC_REPLY = (
     "- **Explain Florida buyer and condo rules**, like inspections, reserves and disclosures\n"
     "- **Estimate a monthly payment** or what you can afford\n"
     "- **Share Miami-Dade market numbers** and mortgage rates\n\n"
-    "For example, try: *\"What's the monthly payment on a $400,000 condo with 10% down?\"*"
+    "For example, try: “What's the monthly payment on a $400,000 condo with 10% down?”"
 )
 MAX_TOOL_ROUNDS = 4
 # Buyer-facing wording for market statistics (offline answers).
