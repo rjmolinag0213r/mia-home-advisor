@@ -95,5 +95,46 @@ class TestToolCitations(unittest.TestCase):
         self.assertNotIn("search_knowledge", out["how_to_cite"].replace("Never write the tool name", ""))
 
 
+class TestOffTopic(unittest.TestCase):
+    """Fix 2026-11-29: off-topic questions got flood-guide or statute quotes (offline) or legal filler (AI)."""
+
+    def setUp(self):
+        self.p = mock.patch.object(llm, "available", return_value=False)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+
+    def test_off_topic_questions_get_the_scope_reply(self):
+        for q in ("What's the best pizza place in Miami?", "Who won the World Series?",
+                  "Write me a Python function to sort a list", "Can you help me with my chemistry homework?",
+                  "Yo what's the score of the game"):
+            adv = agent.Advisor()
+            answer = adv.ask(q)
+            self.assertEqual(answer, agent.OFF_TOPIC_REPLY, q)
+            self.assertEqual(adv.trace["sources"], [], q)
+            self.assertNotIn("licensed", answer)  # no disclaimer on a scope reply
+
+    def test_home_questions_and_small_talk_are_not_off_topic(self):
+        adv = agent.Advisor()
+        for q in ("Hi!", "Thanks, got it", "What can you help me with today?", "What is a SIRS?",
+                  "Can the seller back out?", "What's PMI?", "How long does closing take?", "Tell me about Doral",
+                  "What documents do I need?", "Is Kendall safe for families?", "What does s. 718.112 say?"):
+            self.assertFalse(adv._off_topic(q), q)
+
+    def test_answer_to_mias_own_question_is_not_off_topic(self):
+        adv = agent.Advisor()
+        adv.history = [{"role": "user", "content": "Which area should I pick?"},
+                       {"role": "assistant", "content": "What's your timeline?"}]
+        self.assertFalse(adv._off_topic("Around next summer"))
+
+    def test_conversation_continues_after_an_off_topic_question(self):
+        adv = agent.Advisor()
+        adv.ask("Who won the World Series?")
+        answer = adv.ask("What's the monthly payment on a $400,000 condo with 10% down?")
+        self.assertIn("400,000", answer)
+        self.assertEqual(adv.trace["intent"], "affordability_math")
+
+
 if __name__ == "__main__":
     unittest.main()

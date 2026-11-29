@@ -50,6 +50,42 @@ HOMESTEAD_CITY = re.compile(
     r"|\bhomestead,?\s+(fl|florida)\b|\bhomestead (area|neighbou?rhood|city)\b",
     re.I,
 )
+# ---- Off-topic questions (fix 2026-11-29) -----------------------------------------------------------
+# A message with none of these words is probably not about buying a home ("best pizza place?", "chemistry
+# homework"). Word boundaries matter: "homework" is not "home", "list" is not "listing".
+ON_TOPIC = re.compile(
+    r"\b(homes?|house\w*|housing|condo\w*|townhou\w*|apartments?|propert\w*|real estate|realt\w*|parcels?|lots?|"
+    r"folio|units?|buildings?|stor(y|ies)|floors?|bedrooms?|bath\w*|sq\.? ?ft|square f\w*|"
+    r"buy\w*|bought|sell\w*|sold|purchas\w*|owner\w*|own|rent\w*|lease\w*|landlord|tenant|move|moving|relocat\w*|"
+    r"mortgage\w*|loans?|lend\w*|rates?|interest|apr|pmi|fha|va loan|usda|heloc|refinanc\w*|pre-?approv\w*|"
+    r"down ?payment|deposit|escrow|closing|title|deed|apprais\w*|inspect\w*|insur\w*|wind\w*|hurricane|roof\w*|"
+    r"flood\w*|fema|elevation|septic|sewer|budget|afford\w*|income|credit|debt|dti|savings|401k|1031|"
+    r"documents?|paperwork|(good|right|best) time|pay(ment)?s?|monthly|price\w*|cost\w*|fees?|tax\w*|assess\w*|homestead|exemption|"
+    r"market|inventory|median|sales?|listings?|mls|days on market|forecast|news|"
+    r"neighbou?rhoods?|areas?|zip ?codes?|commute|schools?|zoning|permits?|hoa|association|board|sirs|"
+    r"milestone|reserves?|special assessments?|developer|pre-?construction|new construction|"
+    r"agents?|brokers?|brokerage|commission|contract\w*|offer|negotiat\w*|contingenc\w*|disclos\w*|"
+    r"statutes?|laws?|legal\w*|rules?|rights?|fair housing|discriminat\w*|dbpr|cfpb|fannie|freddie|"
+    r"florida|miami-dade|dade|" + AREA_NAMES[1:-1] + r")\b",
+    re.I,
+)
+# Greetings, thanks and "what can you do" are answered as small talk, never as off-topic.
+CASUAL = re.compile(
+    r"^\s*(hi|hello|hey|hola|yo|good (morning|afternoon|evening)|thanks|thank you|thx|appreciate|awesome|great|"
+    r"got it|makes sense|cool|ok|okay|sure|yes|yeah|no|nope|bye|goodbye|see you|how are you|how's it going|"
+    r"what's up|who are you|what are you|what can you (do|help)|how do you work|where do i (start|begin))\b",
+    re.I,
+)
+ABOUT_MIA = re.compile(r"\s*(who are you|what are you|what can you|how do you work|where do i (start|begin))", re.I)
+OFF_TOPIC_REPLY = (
+    "That's outside what I cover. I'm MIA, and I only help with buying a home or condo in Miami-Dade.\n\n"
+    "Here's what I can do:\n"
+    "- **Look up a property** from a photo or an address (🏠 Property Lookup tab)\n"
+    "- **Explain Florida buyer and condo rules**, like inspections, reserves and disclosures\n"
+    "- **Estimate a monthly payment** or what you can afford\n"
+    "- **Share Miami-Dade market numbers** and mortgage rates\n\n"
+    "For example, try: *\"What's the monthly payment on a $400,000 condo with 10% down?\"*"
+)
 MAX_TOOL_ROUNDS = 4
 # Buyer-facing wording for market statistics (offline answers).
 METRIC_LABEL = {
@@ -133,6 +169,31 @@ class Advisor:
         # A pronoun counts only if no topic word appears before it (otherwise it refers inside the message).
         return bool(anaphor and (not topic or topic.start() > anaphor.start()))
 
+    def _off_topic(self, message: str, intent: str = "") -> bool:
+        """True when the message is clearly not about buying, owning or financing a home.
+
+        Any real-estate word, small talk, a Fair Housing question, a statute citation or a reply to MIA's own
+        question keeps the normal path. Otherwise: offline, that's enough to say off-topic; with AI, the model
+        has the last word (it already labeled the message, or a short yes/no check decides).
+        """
+        # Small talk only when it's short ("Hi!", "Thanks, got it") or asks about MIA; "Yo, what's the score of
+        # the game?" is not small talk just because it starts with a greeting.
+        casual = CASUAL.search(message) and (len(message.split()) <= 4 or ABOUT_MIA.match(message))
+        if (ON_TOPIC.search(message) or casual or retrieval.CITATION.search(message)
+                or guardrails.fair_housing_query(message)):
+            return False
+        if self.history and (self.is_followup(message) or "?" in self.history[-1]["content"][-300:]):
+            return False  # a follow-up, or the buyer answering a question MIA just asked
+        if not llm.available() or intent == "out_of_scope":
+            return True
+        try:
+            out = llm.chat_json("Is this message about buying, selling, renting, owning or financing a home or "
+                                "property, real estate law, taxes, insurance, or a place to live? Reply JSON "
+                                '{"on_topic": true or false}.', message, max_tokens=20)
+            return out.get("on_topic") is False
+        except (ValueError, OSError, KeyError, AttributeError):
+            return False  # unsure: answer normally rather than turn a buyer away
+
     def _contextualize_query(self, message: str) -> str:
         """If the user asks a short follow-up ('Can they waive it?', 'What about 2 stories?'), carry forward context."""
         if self._last_query and self.is_followup(message):
@@ -145,6 +206,15 @@ class Advisor:
         self._extract_profile_clues(message)
         search_query = self._contextualize_query(message)
         intent = route(message)
+        if not extra_sources and self._off_topic(message, intent):
+            # Not a home-buying question: a short scope reply, with no sources, citations or disclaimer.
+            steps.append({"state": "composing", "label": "Off-topic question: explaining what MIA covers"})
+            self._last_intent, self._last_query, self._last_sections = "out_of_scope", "", []
+            self.trace = {"intent": "out_of_scope", "sources": [], "tools": [], "evidence": [message], "steps": steps,
+                          "mode": "llm" if llm.available() else "rules_fallback", "guardrail_issues": [],
+                          "off_topic": True}
+            self.history += [{"role": "user", "content": message}, {"role": "assistant", "content": OFF_TOPIC_REPLY}]
+            return OFF_TOPIC_REPLY
         if intent == "process" and self._last_intent in ("neighborhood_compare", "affordability_math"):
             intent = self._last_intent
         elif intent == "process" and search_query != message and self._last_intent == "legal":
@@ -300,8 +370,8 @@ class Advisor:
             self.trace["steps"].append({"state": "composing", "label": "Fair Housing guardrail redirect"})
             return f"{guardrails.FH_REDIRECT} {DISCLAIMER_TEXT}"
 
-        # 2. Out-of-scope / MLS members-only
-        if intent == "out_of_scope" or "mls" in low or "listing history" in low:
+        # 2. MLS members-only data (other off-topic questions never reach this point; see _off_topic)
+        if "mls" in low or "listing history" in low or (intent == "out_of_scope" and ON_TOPIC.search(message)):
             return (
                 "MLS listing history is members-only, so I can't see it. You can check a property's public sale and "
                 "assessment history on the Miami-Dade Property Appraiser website, or ask a licensed REALTOR® to pull "
