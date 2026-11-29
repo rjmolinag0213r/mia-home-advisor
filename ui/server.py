@@ -447,7 +447,9 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
             answer = adv.ask(message, extra_sources=extra_sources, as_of=as_of)
         trace = adv.trace
         analytics.track_event("chat_query", trace.get("intent", "process"), root)
-        check_issues = guardrails.check(answer, trace.get("evidence", []), trace.get("intent", ""))
+        # The off-topic scope reply is fixed app text (its "$400,000" is an example question, not a claim).
+        check_issues = [] if trace.get("off_topic") else guardrails.check(answer, trace.get("evidence", []),
+                                                                          trace.get("intent", ""))
         names = source_names()
         samples = set(sample_source_ids())
         return 200, {

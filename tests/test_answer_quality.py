@@ -128,6 +128,18 @@ class TestOffTopic(unittest.TestCase):
                        {"role": "assistant", "content": "What's your timeline?"}]
         self.assertFalse(adv._off_topic("Around next summer"))
 
+    def test_scope_reply_is_not_flagged_by_the_chat_api(self):
+        import tempfile
+        from pathlib import Path
+        from ui import server
+        server.get_advisor("offtopic-api", reset=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            status, body = server.handle_api_post("/api/chat", {"session_id": "offtopic-api",
+                                                                "message": "Who won the World Series?"}, Path(tmp))
+        self.assertEqual(status, 200)
+        self.assertEqual(body["answer"], agent.OFF_TOPIC_REPLY)
+        self.assertTrue(body["guardrails_passed"], body["guardrail_notes"])  # no "Please double-check" badge
+
     def test_conversation_continues_after_an_off_topic_question(self):
         adv = agent.Advisor()
         adv.ask("Who won the World Series?")
