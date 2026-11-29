@@ -76,6 +76,15 @@ class TestParcels(unittest.TestCase):
         self.assertEqual(parcels._address_tokens("105' OR 1=1; -- %"), ["105", "OR", "1", "1"])
 
 
+class TestAssessedValueWording(unittest.TestCase):
+    """Fix 2026-11-29: MIA called the assessed value "the seller's current property taxes"."""
+
+    def test_record_says_assessed_value_is_not_the_tax_bill(self):
+        text = parcels.record_text({"assessed_value": 440610, "assessment_year": 2027})
+        self.assertIn("$440,610", text)
+        self.assertIn("not the property tax bill", text)
+
+
 class TestPhoto(unittest.TestCase):
     def test_sanitize_keeps_only_allowed_shapes(self):
         clean = photo.sanitize({**VISION_SINGLE_FAMILY, "stories": "900", "house_number_seen": "No. 12a",

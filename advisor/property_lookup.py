@@ -142,7 +142,8 @@ def offline_answer(candidate: dict, observed: dict | None, disclaimer: str, samp
         facts.append("- " + " · ".join(x for x in rooms if x) + "")
     if r.get("assessed_value"):
         yr = f" ({r['assessment_year']})" if r.get("assessment_year") else ""
-        facts.append(f"- Assessed value{yr}: ${_fmt(r['assessed_value'])}")
+        facts.append(f"- Assessed value{yr}: ${_fmt(r['assessed_value'])} (the county's value for tax purposes, "
+                     "not the tax bill)")
     if r.get("last_sale_price") and r.get("last_sale_date"):
         facts.append(f"- Last recorded sale: {r['last_sale_date']} for ${_fmt(r['last_sale_price'])}")
 

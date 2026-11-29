@@ -432,7 +432,8 @@ def record_text(rec: dict) -> str:
         parts.append(f"Lot size: {_fmt_int(rec['lot_size_sqft'])} sq ft.")
     if rec.get("assessed_value"):
         yr = f" ({rec['assessment_year']})" if rec.get("assessment_year") else ""
-        parts.append(f"Assessed value{yr}: ${_fmt_int(rec['assessed_value'])}.")
+        parts.append(f"Assessed value{yr}: ${_fmt_int(rec['assessed_value'])} (the county's value for tax purposes; "
+                     "this is not the property tax bill and not a market price).")
     if rec.get("last_sale_price") and rec.get("last_sale_date"):
         parts.append(f"Last recorded sale: {rec['last_sale_date']} for ${_fmt_int(rec['last_sale_price'])}.")
     return " ".join(parts)
