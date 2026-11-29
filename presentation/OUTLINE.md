@@ -1,25 +1,25 @@
 # MIA Final Presentation — Team Outline (Group 4)
 
-**Total time:** about 16 minutes + Q&A · **Order:** title slide → live demo → slides
+**Total time:** about 16 minutes + Q&A · **Order:** slides first → live demo on the real website last → Q&A
 
 | # | Slide | Presenter | Time | Key message |
 |---|---|---|---|---|
 | 1 | Title + team | Ricardo Molina Gonzalez | 1:00 | Who we are; MIA helps Miami-Dade home and condo buyers with sourced answers. |
-| 2 | **Live demo** | Ricardo Molina Gonzalez | 4:00 | Show it working before explaining it. |
-| 3 | The problem | Deemond Allbritton | 1:30 | Condo rules, hidden costs, and chatbots that guess. |
-| 4 | Our solution | Deemond Allbritton | 1:30 | Two tabs: Property Lookup and Ask MIA, both with sources. |
-| 5 | User walkthrough (Archify diagram) | Diana Gomez | 1:30 | Location picks the house, the photo double-checks it. |
-| 6 | Tech stack (Archify diagram) | Rodrigo Betancourt | 1:30 | Simple pieces in one Railway container. |
-| 7 | How MIA answers | Rodrigo Betancourt | 1:30 | Search → reason → check → answer; steering is never shown. |
-| 8 | How we validate the data | Diana Gomez | 2:00 | 7 audit gates before anything goes live. |
-| 9 | Testing and results | Diana Gomez | 1:00 | 170 tests, 31/31 red team, 23/23 conversations, recall@5 1.00. |
-| 10 | Limits, next steps, Q&A | Rodrigo Betancourt | 1:00 + Q&A | Honest limits; everyone answers questions. |
+| 2 | The problem | Deemond Allbritton | 1:30 | Condo rules, hidden costs, and chatbots that guess. |
+| 3 | Our solution | Deemond Allbritton | 1:30 | Two tabs: Property Lookup and Ask MIA, both with sources. |
+| 4 | User walkthrough (Archify diagram) | Diana Gomez | 1:30 | Location picks the house, the photo double-checks it. |
+| 5 | Tech stack (Archify diagram) | Rodrigo Betancourt | 1:30 | Simple pieces in one Railway container. |
+| 6 | How MIA answers | Rodrigo Betancourt | 1:30 | Search → reason → check → answer; steering is never shown. |
+| 7 | How we validate the data | Diana Gomez | 2:00 | 7 audit gates before anything goes live. |
+| 8 | Testing and results | Diana Gomez | 1:00 | 170 tests, 31/31 red team, 23/23 conversations, recall@5 1.00. |
+| 9 | Limits and next steps | Rodrigo Betancourt | 1:00 | Honest limits; "Up next: live demo". |
+| 10 | **Live demo** → switch to the website, then Q&A | Ricardo Molina Gonzalez | 4:00 + Q&A | Show it working on the real site; everyone answers questions. |
 
 Speaker notes with a full script are inside each slide (open the deck → speaker notes).
 
-## Live demo script (slide 2, Ricardo)
+## Live demo script (slide 10, Ricardo)
 
-Open https://mia-home-advisor-production.up.railway.app **before class** so it is warm.
+Open https://mia-home-advisor-production.up.railway.app in a second browser tab **before class** so it is warm. On slide 10, say "Let's see it for real" and switch to that tab. When done, switch back to slide 10 for "Thank you · Questions?".
 
 1. **Property Lookup** → *Type an address* → `300 NE 2nd Ave` → Search → tap lot 1 → **Use lot 1 and ask MIA**.
    Point out the folio, year built, and the green "Checked against official sources" badge.
@@ -32,11 +32,12 @@ Open https://mia-home-advisor-production.up.railway.app **before class** so it i
 
 ## Hand-offs (say these out loud)
 
-- Ricardo → Deemond: "Now let's talk about why we built this."
+- Ricardo → Deemond: "Deemond will start with the problem; we'll finish with a live demo."
 - Deemond → Diana: "Diana will walk you through how a buyer uses it."
 - Diana → Rodrigo: "Rodrigo will show what's under the hood."
 - Rodrigo → Diana: "That covers answers. But how do we know the data itself is right?"
-- Diana → Rodrigo: "Rodrigo will close with what's next."
+- Diana → Rodrigo: "Rodrigo will tell you what's next."
+- Rodrigo → Ricardo: "Enough slides. Ricardo will show you MIA live."
 
 ## Likely questions (anyone can answer)
 
