@@ -8,6 +8,8 @@
 
 ---
 
+> **Branch `ai-part5-agent-swarm` — CAI 4505C Project Part 5.** This branch adds [`part5_swarm/`](part5_swarm/README.md): an autonomous multi-agent property-visit swarm for MIA (6 agents, contract-net allocation, cooperative A*, Bayes-net risk, minimax defense, Safety Supervisor with kill-switch). Run `python part5_swarm/run_part5.py --scenario all`. The MIA app below is unchanged.
+
 ## 📋 Abstract
 **MIA** (Miami-Dade Home & Condo Buyer Advisor) is an AI-powered web and phone app that helps people buying a home or condo in Miami-Dade. Its main feature, **🏠 Property Lookup**, lets a buyer take or upload a photo of a building, share their location, or type an address: MIA finds the lot on the Miami-Dade County map, pulls its **public county record** (year built, size, assessed value, last sale) and checks the photo against it. The second tab, **📈 Market Speed**, uses a machine-learning model (neural networks trained on a GPU with Redfin data) to forecast whether homes in a South Florida ZIP code will sell in 75 days or less next quarter. The third tab, **💬 Ask MIA**, is a chatbot that answers follow-up questions about that property, its ZIP code's market speed and Florida law, costs and payments — **only from audited, official sources**, citing every answer. MIA combines Retrieval-Augmented Generation (RAG) with Google's Gemini API (text and vision), a PyTorch forecasting model, deterministic calculators and strict guardrails.
 

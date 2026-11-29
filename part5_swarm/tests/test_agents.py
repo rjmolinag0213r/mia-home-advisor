@@ -34,7 +34,9 @@ def test_request_agent_rejects_each_attack_type(world, bb):
 def test_perception_is_confident_in_clear_weather_and_less_in_rain(bb):
     clear = PerceptionAgent(bb, noise_std=1.0, seed=1)
     rain = PerceptionAgent(bb, noise_std=2.6, seed=1)
-    acc = lambda p: sum(p.classify(p.sense(c))[0] == c for c in ["package", "door", "person", "obstacle"] * 50) / 200
+    def acc(p):
+        return sum(p.classify(p.sense(c))[0] == c for c in ["package", "door", "person", "obstacle"] * 50) / 200
+
     assert acc(clear) > 0.9
     assert acc(rain) < acc(clear)
 
