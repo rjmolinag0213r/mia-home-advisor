@@ -1,6 +1,6 @@
 # MIA Market Intelligence: An Integrated Machine-Learning System for South Florida Home Buyers
 
-*Team: [add team member names] · CAI 4510C Machine Intelligence · Project 5 · December 2026*
+*Group 4: Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, Rodrigo Betancourt · CAI 4510C Machine Intelligence · Project 5 · December 2026*
 
 
 ## 1. Abstract and Goals
@@ -72,4 +72,4 @@ Seed 42 · configs/*.yaml · run: python src/integration/orchestrate.py --stages
 
 - Tipping, M. E., & Bishop, C. M. (1999). Probabilistic principal component analysis. JRSS B, 61(3), 611–622.
 
-*Word count: 701 (limit 950).*
+*Word count: 707 (limit 950).*
