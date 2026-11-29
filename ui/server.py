@@ -11,6 +11,7 @@ import json
 import mimetypes
 import os
 import secrets
+import socket
 import sys
 import traceback
 import urllib.parse
@@ -694,13 +695,58 @@ def _warm_demo_parcels() -> None:
         print(f"Property lookup: demo-area file not loaded ({exc})")
 
 
+class MIAServer(ThreadingHTTPServer):
+    """HTTP server that never shares its port with another program.
+
+    Python's default (allow_reuse_address) maps to SO_REUSEADDR, which on Windows lets a second program
+    bind the same port with no error — e.g. a Streamlit app on 8501 — so the browser reached the wrong
+    app and MIA showed "can't be reached". On Windows we bind exclusively instead.
+    """
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self) -> None:
+        if os.name == "nt" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def port_in_use(port: int) -> bool:
+    """True if any program already answers on this port (IPv4 or IPv6 loopback)."""
+    for family, addr in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+        try:
+            with socket.socket(family, socket.SOCK_STREAM) as s:
+                s.settimeout(0.5)
+                if s.connect_ex((addr, port)) == 0:
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def open_server(host: str, port: int, tries: int = 20) -> tuple[MIAServer, int]:
+    """Start on `port`, or on the next free one if another program already uses it."""
+    for p in range(port, port + tries):
+        if port_in_use(p):
+            print(f"Port {p} is already used by another program; trying {p + 1}…")
+            continue
+        try:
+            return MIAServer((host, p), AdvisorRequestHandler), p
+        except OSError:
+            print(f"Port {p} is not available; trying {p + 1}…")
+    raise SystemExit(f"No free port between {port} and {port + tries - 1}. Close other servers or use --port.")
+
+
 def serve(host: str = "127.0.0.1", port: int = 8501) -> None:
     if (host not in LOOPBACK or config.ALLOWED_HOSTS) and not config.ADMIN_TOKEN:
         # Reachable from other machines (or through a tunnel): never leave review / pipeline open to them.
         config.ADMIN_TOKEN = secrets.token_urlsafe(18)
         os.environ["ADMIN_TOKEN"] = config.ADMIN_TOKEN  # survives config.reload_env()
         print(f"ADMIN_TOKEN was not set; generated one for this run: {config.ADMIN_TOKEN}")
-    server = ThreadingHTTPServer((host, port), AdvisorRequestHandler)
+    server, actual = open_server(host, port)
+    if actual != port:
+        print(f"MIA is using port {actual} instead of {port}. Open the address below "
+              f"(and use it in 'cloudflared tunnel --url' too).")
+    port = actual
     if parcels.resolve_provider() == "local":
         # Load the demo area now (about a second) so the first photo lookup doesn't wait for it.
         import threading
