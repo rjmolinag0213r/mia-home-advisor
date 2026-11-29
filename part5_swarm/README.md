@@ -14,10 +14,10 @@ bad weather, faulty sensors, a blocking robot and malicious requests.
 
 | Agent | Built from | Input → output |
 |---|---|---|
-| **Request Agent** (`swarm/agents/request_agent.py`) | Part 3: NLP intents, slot parsing, logic rules + MIA's injection and Fair Housing detectors | request text → validated job or rejection with the rule (R1–R7) |
+| **Request Agent** (`swarm/agents/request_agent.py`) | Part 3: NLP intents, slot parsing, logic rules + MIA's injection and Fair Housing detectors (our Part 3 code, unchanged); defense policy chosen by **our Part 4 minimax + alpha-beta** (`legacy/part4/adversarial.py`) | request text → validated job or rejection with the rule (R1–R7) |
 | **Perception Agent** (`perception_agent.py`) | Part 2: object classifier (Gaussian Naive Bayes) | sensor reading → package / door / person / obstacle + confidence |
 | **Planner Agent** (`planner_agent.py`) | Part 1: A* search + CSP time slots; contract-net allocation | jobs + robots → assignments and conflict-free space-time routes; replans |
-| **Risk Agent** (`risk_agent.py`) | Part 4: Bayesian network | weather + flood zone + water sensor → P(unsafe) per cell and route (threshold 0.30) |
+| **Risk Agent** (`risk_agent.py`) | Part 4: Bayesian network, run on **our Part 4 `BayesNet` class** (`legacy/part4/bayes_net.py`, exact enumeration) | weather + flood zone + water sensor → P(unsafe) per cell and route (threshold 0.30) |
 | **Defense Agent** (`defense_agent.py`) | Part 4: minimax (depth 2) | robot, goal, blocking robot → evasive move |
 | **Safety Supervisor** (`safety_supervisor.py`) | Modules 9–13: responsible AI | any action → allow or **veto** (6 invariants, kill-switch, human approval) |
 

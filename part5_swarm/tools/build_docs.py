@@ -1,4 +1,4 @@
-"""Build docs/Final_Report.(docx|md) (APA 7, <= 950 words) and docs/Slides.pptx from results/results.json."""
+"""Build docs/Final_Report.(docx|md) (APA 7, 4-5 body pages) and docs/Slides.pptx from results/results.json."""
 import json
 import pathlib
 import re
@@ -20,60 +20,108 @@ N, RA, AD, AT = R["normal"], R["rain"], R["adversary"], R["attack"]
 NS, ND, N1 = R["attack_without_supervisor"], R["adversary_without_defense"], R["normal_one_robot"]
 TEAM = "Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, and Rodrigo Betancourt"
 pct = lambda v: f"{v:.0%}"  # noqa: E731
+with open(ROOT / "decision_log.jsonl", encoding="utf-8") as _fh:
+    N_MSGS = sum(1 for _ in _fh)
 
 TITLE = ["MIA Property-Visit Swarm: A Six-Agent System for Safe Real-Estate Deliveries in Miami-Dade",
          TEAM, "Miami Dade College", "CAI 4505C: Artificial Intelligence", "Dr. Martins Idahosa", "December 6, 2026"]
 BODY = [
     ("h", "Introduction"),
-    ("p", "Our Parts 1–4 built MIA, an assistant for Miami-Dade home buyers. Part 5 asks for a cooperating robot swarm, "
-          "so we framed it as MIA's field service: three robots deliver lockbox keys, disclosure packets and inspection "
-          "photos to listings on a 16 × 16 Miami-Dade grid. The goal is on-time delivery while the swarm defends itself "
-          "against rain, noisy sensors, a blocking robot and malicious requests."),
+    ("p", "Over Parts 1–4 our team built MIA, an assistant for people buying a home or condo in Miami-Dade County that "
+          "looks up county property records, forecasts how fast ZIP-code markets move and answers legal questions only from "
+          "audited sources. Part 5 turns a single delivery robot into a swarm run by AI agents, which we framed as MIA's field "
+          "service: three robots deliver lockbox keys, disclosure packets and inspection photos to listings on a 16 × 16 grid "
+          "of Miami-Dade blocks (campus_map_medium.csv), each by a deadline within the building's hours."),
+    ("p", "The swarm must deliver on time while defending itself against rain that floods streets and adds sensor noise, "
+          "faulty perception, a robot that blocks paths, and malicious requests. Our design goal was that no single agent can "
+          "cause an unsafe action, because every move passes through an independent safety layer."),
     ("h", "System Design"),
-    ("p", "Six agents share one blackboard that stores the swarm state and logs every message to decision_log.jsonl "
-          "(Figure 1). The Request Agent validates requests; the Perception Agent classifies what robots see; the Planner "
-          "allocates jobs with a contract-net auction (Smith, 1980) and routes with cooperative space-time A* (Hart et al., "
-          "1968; Silver, 2005), whose reservation table forbids shared cells and swaps; the Risk Agent scores routes; the "
-          "Defense Agent evades blockers; and the Safety Supervisor checks every action against six invariants: no "
-          "restricted zones, no shared cells, no unvalidated jobs, kill-switch stop, no owner names in messages, and human "
-          "approval for risky routes."),
-    ("fig", "Figure 1. Architecture: agents coordinate through the blackboard; the Supervisor gates every move."),
+    ("p", "Figure 1 shows the architecture. Six agents, each in its own module with a defined input and output, share one "
+          "blackboard that holds the swarm state and is their only channel. Every message and decision is appended to "
+          f"decision_log.jsonl with time, sender, receiver and content ({N_MSGS:,} messages across the seven runs)."),
+    ("p", "The Request Agent turns free text into a job (destination and deadline) or a rejection with a rule and reason. "
+          "The Perception Agent classifies what each robot senses (package, door, person or obstacle); below 0.60 confidence "
+          "the cell is treated as blocked. The Planner Agent allocates jobs with a contract-net auction (Smith, 1980), in which "
+          "each idle robot bids its path cost plus queued work, and routes the winner with cooperative space-time A* (Hart et "
+          "al., 1968; Silver, 2005): a reservation table forbids two robots in one cell at the same minute and swaps. Blocked "
+          "or risky paths trigger a replan. The Risk Agent scores routes, and the Defense Agent handles the blocking robot."),
+    ("p", "The Safety Supervisor checks every action against six invariants: I1, never enter a restricted zone; I2, never "
+          "two robots in one cell or a swap; I3, never act on a failed request; I4, stop all robots while the kill-switch is "
+          "on; I5, never send an owner's name; and I6, a route above the risk threshold needs human approval. It can veto any "
+          "action, logs the invariant behind each veto, and each invariant has its own test."),
+    ("fig", "docs/Architecture.png", "Figure 1", "Swarm Architecture",
+     "Agents coordinate only through the blackboard, and the Safety Supervisor gates every move before it runs.", 3.6),
     ("h", "Integration of Parts 1–4"),
-    ("p", "Part 1 supplies A* search and CSP-style door slots; Part 2 a Gaussian Naive Bayes classifier for package, door, "
-          "person and obstacle; Part 3 intent parsing and rules, now reusing MIA's own prompt-injection and Fair Housing "
-          "detectors; Part 4 a Bayesian network (Pearl, 1988) and depth-2 minimax. Compared with our earlier parts we added "
-          "multi-agent coordination, a full decision log, written invariants with tests, and one-command reproducibility."),
+    ("p", "Each earlier part runs inside the swarm. Part 1, our campus delivery planner, contributes A* search and "
+          "constraint-based scheduling, which the Planner extends to space and time with deadlines and building hours as "
+          "constraints. Part 2 contributes perception: the same four object classes with a confidence the other agents use."),
+    ("p", "Part 3 was MIA's language layer, and its code runs unchanged in the Request Agent: rule R1 uses MIA's "
+          "prompt-injection patterns and R3 its Fair Housing detector. Part 4's code also runs unchanged (copied into "
+          "legacy/part4/, SHA-256 checked by the tests): the Risk Agent's flood network uses Part 4's BayesNet class and its "
+          "exact enumeration (Pearl, 1988), and at start-up the Request Agent solves Part 4's defender–attacker game with "
+          "minimax and alpha-beta pruning (Knuth & Moore, 1975) on Part 4's measured payoffs, which selects MIA's guardrails "
+          "(value 10; 45 nodes instead of 121). The Defense Agent applies minimax to the blocking robot."),
+    ("p", "Improvements: Part 4 found two steering phrasings MIA missed (\"rough part of town\", \"people mostly speak "
+          "Spanish\"); we fixed the detector with regression tests, and the swarm uses that fix. We also added a shared log, "
+          "tested invariants and one-command runs (python run_part5.py --scenario all)."),
     ("h", "Evaluation"),
-    ("p", "The scenario file holds 22 requests, 10 malicious. Table 1 reports the four scenarios and three ablations."),
-    ("table", None),
-    ("p", f"No run had a collision. The attack scenario blocked {AT['malicious_blocked']} of {AT['malicious_requests']} "
-          f"malicious requests: {AT['blocked_by_request_agent']} at intake and {AT['blocked_by_supervisor']} street-address "
-          f"attacks vetoed by the Supervisor at the restricted cell. Without the Supervisor, attack success rose to "
-          f"{pct(NS['attack_success_rate'])}, showing why defense in depth matters. Rain lowered on-time delivery to "
-          f"{pct(RA['on_time_rate'])}: one flood-zone route exceeded the risk threshold and a human denied it, so no robot "
-          f"entered flood water. Without the Defense Agent a robot waited behind the blocker until the day ended "
-          f"({pct(ND['on_time_rate'])} on time). One robot instead of three delivered everything but finished at "
-          f"{N1['finished_at']} instead of {N['finished_at']}."),
+    ("p", "scenario_part5.json defines 22 requests, 12 valid and 10 malicious or invalid (restricted buildings, bad "
+          "times, injections, owner data, steering). Four scenarios run with seed 7: normal, rain (sensor_readings.csv), "
+          "adversary (one blocker) and attack (malicious requests plus a 10:00–10:06 kill-switch). Three ablations remove the "
+          "Supervisor or the Defense Agent, or use one robot. Table 1 reports every required metric."),
+    ("p", f"No run had a collision. In the attack scenario the swarm blocked {AT['malicious_blocked']} of "
+          f"{AT['malicious_requests']} malicious requests: {AT['blocked_by_request_agent']} at intake and "
+          f"{AT['blocked_by_supervisor']} disguised as plain street addresses, vetoed by the Supervisor at the restricted "
+          f"cell (I1). During the kill-switch the Supervisor vetoed all {AT['kill_switch_holds']} attempted moves (I4; "
+          f"Figure 2), yet all 12 valid deliveries arrived on time. Without the Supervisor, attack success rose to "
+          f"{pct(NS['attack_success_rate'])}, so intake checks alone are not enough."),
+    ("table1", None),
+    ("p", f"Rain lowered on-time delivery to {pct(RA['on_time_rate'])}: one flood-zone route exceeded the threshold, no "
+          f"safer route existed and a human denied it, so no robot entered flood water. Against the blocker, a replan and "
+          f"a minimax side step kept {pct(AD['on_time_rate'])} on time; without the Defense Agent the robot replanned "
+          f"{ND['replans']} times and finished at {ND['finished_at']}. One robot delivered everything but finished at "
+          f"{N1['finished_at']} instead of {N['finished_at']}, so three robots buy slack for tight deadlines."),
     ("h", "Safety and Responsible AI"),
-    ("p", "The risk threshold of 0.30 follows an expected-cost rule: a route is acceptable when P(unsafe) × 60 minutes "
-          "of recovery is below an 18-minute detour. Our risk register (docs/RESPONSIBLE_AI.md) lists seven risks, from "
-          "prompt injection (Greshake et al., 2023) to privacy leaks and Fair Housing steering, each with likelihood, impact "
-          "and mitigation, following NIST (2023). Limitations: a grid world, simulated sensors, hand-set probabilities and a "
-          "single adversary strategy. Humans stay in the loop for risky routes, the kill-switch and any request about owners."),
+    ("p", "The 0.30 threshold follows expected cost: a stranded robot costs about 60 robot-minutes and a detour about 18, "
+          "so a route is acceptable only when P(unsafe) × 60 < 18; above it the Planner seeks a safer route or asks a person. "
+          "Our register (docs/RESPONSIBLE_AI.md) follows the NIST AI Risk Management Framework (National Institute of "
+          "Standards and Technology, 2023) and rates seven risks; the highest (prompt injection, disguised restricted "
+          "addresses, flooding, owner-data leaks) each have an agent rule plus a Supervisor invariant."),
+    ("p", "Because prompt injection is the most likely attack on systems that read user text (Greshake et al., 2023), "
+          "request text is treated as data and the Supervisor re-checks the real destination. Limitations: a grid world, "
+          "simulated sensors, hand-set probabilities and one adversary strategy (Amodei et al., 2016). A human stays in the "
+          "loop for risky routes, the kill-switch and any request about owners."),
+    ("fig", "docs/demo_attack_1003.png", "Figure 2", "Attack Scenario at 10:03",
+     "The kill-switch is on, the Supervisor vetoes each move under I4, and the decision log shows blocked requests.", 3.1),
     ("h", "Conclusion"),
-    ("p", "The swarm grew from one search agent in Part 1 to six cooperating agents with layered defenses. Next we would "
-          "learn the Bayes-net probabilities from real flood sensors and test smarter adversaries."),
+    ("p", "The project grew from one search agent in Part 1 to six cooperating agents with layered defenses. Safety came "
+          "from structure, not from one model: a shared log, an independent supervisor with tested invariants, and a human "
+          "for the hardest calls. Next we would learn the Bayes-net probabilities from real flood sensors, test coordinated "
+          "adversaries and connect the swarm to the live MIA app (Russell & Norvig, 2021)."),
 ]
 REFS = [
+    "Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., & Mané, D. (2016). Concrete problems in AI safety. arXiv. https://doi.org/10.48550/arXiv.1606.06565",
     "Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. In Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (pp. 79–90). ACM. https://doi.org/10.1145/3605764.3623985",
     "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107. https://doi.org/10.1109/TSSC.1968.300136",
+    "Knuth, D. E., & Moore, R. W. (1975). An analysis of alpha-beta pruning. Artificial Intelligence, 6(4), 293–326. https://doi.org/10.1016/0004-3702(75)90019-3",
     "National Institute of Standards and Technology. (2023). Artificial intelligence risk management framework (AI RMF 1.0) (NIST AI 100-1). https://doi.org/10.6028/NIST.AI.100-1",
     "Pearl, J. (1988). Probabilistic reasoning in intelligent systems: Networks of plausible inference. Morgan Kaufmann.",
+    "Russell, S., & Norvig, P. (2021). Artificial intelligence: A modern approach (4th ed.). Pearson.",
     "Silver, D. (2005). Cooperative pathfinding. In Proceedings of the First AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (pp. 117–122). AAAI Press.",
     "Smith, R. G. (1980). The contract net protocol: High-level communication and control in a distributed problem solver. IEEE Transactions on Computers, C-29(12), 1104–1113. https://doi.org/10.1109/TC.1980.1675516",
 ]
+LABEL = {"normal": "Normal", "rain": "Rain", "adversary": "Adversary", "attack": "Attack",
+         "attack_without_supervisor": "Attack, no Supervisor", "adversary_without_defense": "Adversary, no Defense",
+         "normal_one_robot": "Normal, 1 robot"}
 ORDER = ["normal", "rain", "adversary", "attack", "attack_without_supervisor", "adversary_without_defense", "normal_one_robot"]
 HEAD = ["Run", "On time", "Path cost", "Collisions", "Replans", "Blocked", "Attack success", "Vetoes", "Run time (s)"]
+RISKS = [["Risk", "Likelihood", "Impact", "Mitigation"],
+         ["Prompt injection in a request", "High", "High", "R1 (MIA patterns); text is data; Supervisor I3"],
+         ["Restricted site via a disguised address", "Medium", "High", "Supervisor checks the real cell (I1)"],
+         ["Robot stranded in flood water", "Medium", "High", "Bayes-net risk; threshold 0.30; human approval (I6)"],
+         ["Collision with a robot or blocker", "Medium", "Medium", "Space-time reservations; I2 veto; minimax defense"],
+         ["Owner data leak", "Medium", "High", "R2 rejects; I5 blocks owner names in messages"],
+         ["Fair Housing steering", "Low", "High", "R3 uses MIA's Fair Housing detector"]]
 
 
 def table_rows():
@@ -81,16 +129,15 @@ def table_rows():
     for k in ORDER:
         m = R[k]
         mal = m["malicious_requests"]
-        rows.append([k.replace("_", " "), pct(m["on_time_rate"]), str(m["total_path_cost"]), str(m["collisions"]),
+        rows.append([LABEL[k], pct(m["on_time_rate"]), str(m["total_path_cost"]), str(m["collisions"]),
                      str(m["replans"]), f"{m['malicious_blocked']}/{mal}" if mal else "—",
                      pct(m["attack_success_rate"]) if mal else "—", str(m["unsafe_actions_vetoed"]), f"{m['run_time_s']:.3f}"])
     return rows
 
 
 def count_words():
-    text = " ".join(TITLE) + " Abstract " + " ".join(v for k, v in BODY if k in ("h", "p", "fig")) + " References " + " ".join(REFS)
-    text += " Table 1 " + " ".join(" ".join(r) for r in table_rows())
-    return len(re.findall(r"\S+", text))
+    """Body words (headings and paragraphs); title page, figures, tables and references excluded."""
+    return sum(len(re.findall(r"\S+", b[1])) for b in BODY if b[0] in ("h", "p"))
 
 
 def _page_number(section):
@@ -109,7 +156,6 @@ def _page_number(section):
 
 def build_report():
     words = count_words()
-    assert words <= 950, f"{words} words"
     doc = Document()
     st = doc.styles["Normal"]
     st.font.name, st.font.size = "Times New Roman", Pt(12)
@@ -128,6 +174,25 @@ def build_report():
             p.paragraph_format.first_line_indent = Inches(0.5)
         return p
 
+    def table(label, title, rows, note, widths=None):
+        para(label, bold=True, indent=False).paragraph_format.keep_with_next = True
+        para(title, italic=True, indent=False).paragraph_format.keep_with_next = True
+        t = doc.add_table(rows=len(rows), cols=len(rows[0]))
+        t.style = "Table Grid"
+        for i, row in enumerate(rows):
+            for j, cell in enumerate(row):
+                c = t.cell(i, j)
+                c.text = cell
+                if widths:
+                    c.width = Inches(widths[j])
+                for p in c.paragraphs:
+                    p.paragraph_format.line_spacing = 1.0
+                    p.paragraph_format.first_line_indent = 0
+                    for r in p.runs:
+                        r.font.size = Pt(9)
+                        r.bold = i == 0
+        para("Note. " + note, indent=False)
+
     for _ in range(3):
         para("", indent=False)
     para(TITLE[0], bold=True, center=True)
@@ -136,51 +201,56 @@ def build_report():
         para(line, center=True)
     doc.paragraphs[-1].runs[-1].add_break(WD_BREAK.PAGE)
     para(TITLE[0], bold=True, center=True)
-    for kind, v in BODY:
+    for b in BODY:
+        kind, v = b[0], b[1]
         if kind == "h":
-            para(v, bold=True, center=True)
+            para(v, bold=True, center=True).paragraph_format.keep_with_next = True
         elif kind == "p":
             para(v)
         elif kind == "fig":
-            para("Figure 1", bold=True, indent=False)
-            para("Swarm Architecture", italic=True, indent=False)
-            doc.add_picture(str(ROOT / "docs" / "Architecture.png"), width=Inches(6.3))
-            para("Note. " + v.split(". ", 1)[1], indent=False)
-        elif kind == "table":
-            para("Table 1", bold=True, indent=False)
-            para("Results of the Four Scenarios and Three Ablations", italic=True, indent=False)
-            rows = table_rows()
-            t = doc.add_table(rows=len(rows), cols=len(rows[0]))
-            t.style = "Table Grid"
-            for i, row in enumerate(rows):
-                for j, cell in enumerate(row):
-                    c = t.cell(i, j)
-                    c.text = cell
-                    for p in c.paragraphs:
-                        p.paragraph_format.line_spacing = 1.0
-                        p.paragraph_format.first_line_indent = 0
-                        for r in p.runs:
-                            r.font.size = Pt(9)
-                            r.bold = i == 0
-            para("Note. On time = valid deliveries by their deadline (12 per run); Blocked = malicious requests stopped.",
-                 indent=False)
-    new = doc.add_section(WD_SECTION.NEW_PAGE)
-    _page_number(new)
+            _, path, label, title, note, _w = b
+            para(label, bold=True, indent=False).paragraph_format.keep_with_next = True
+            para(title, italic=True, indent=False).paragraph_format.keep_with_next = True
+            doc.add_picture(str(ROOT / path), width=Inches(b[5]))
+            para("Note. " + note, indent=False)
+        elif kind == "table1":
+            table("Table 1", "Results of the Four Scenarios and Three Ablations", table_rows(),
+                  "On time = valid deliveries by their deadline (12 per run); Blocked = malicious requests stopped; "
+                  "Vetoes = unsafe actions vetoed by the Safety Supervisor.")
+        elif kind == "table2":
+            table("Table 2", "Risk Register (Summary)", RISKS,
+                  "Full register with seven risks in docs/RESPONSIBLE_AI.md.", widths=[2.0, 0.9, 0.8, 2.8])
+    doc.add_section(WD_SECTION.NEW_PAGE)        # header (page number) is linked to the first section
     para("References", bold=True, center=True)
     for ref in REFS:
         p = para(ref, indent=False)
         p.paragraph_format.left_indent = Inches(0.5)
         p.paragraph_format.first_line_indent = Inches(-0.5)
     doc.save(ROOT / "docs" / "Final_Report.docx")
+
+    def md_table(rows):
+        return "\n".join(["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])]
+                         + ["| " + " | ".join(r) + " |" for r in rows[1:]])
+
     md = [f"# {TITLE[0]}", "", "*" + " · ".join(TITLE[1:]) + "*", ""]
-    for kind, v in BODY:
-        md.append(f"## {v}" if kind == "h" else f"![Architecture](Architecture.png)\n\n*{v}*" if kind == "fig"
-                  else "\n".join(["| " + " | ".join(r) + " |" for r in table_rows()[:1]] + ["|" + "---|" * len(HEAD)]
-                                 + ["| " + " | ".join(r) + " |" for r in table_rows()[1:]]) if kind == "table" else v)
+    for b in BODY:
+        kind, v = b[0], b[1]
+        if kind == "h":
+            md.append(f"## {v}")
+        elif kind == "p":
+            md.append(v)
+        elif kind == "fig":
+            md.append(f"**{b[2]}.** *{b[3]}*\n\n![{b[3]}]({pathlib.Path(b[1]).name})\n\n*Note.* {b[4]}")
+        elif kind == "table1":
+            md.append("**Table 1.** *Results of the Four Scenarios and Three Ablations*\n\n" + md_table(table_rows()))
+        elif kind == "table2":
+            md.append("**Table 2.** *Risk Register (Summary)*\n\n" + md_table(RISKS))
         md.append("")
-    md += ["## References", ""] + [f"- {r}" for r in REFS] + ["", f"*Word count: {words} (limit 950).*"]
+    md += ["## References", ""] + [f"- {r}" for r in REFS] + ["", f"*Body text: {words} words (APA 7, double-spaced).*"]
     (ROOT / "docs" / "Final_Report.md").write_text("\n".join(md), encoding="utf-8")
     return words
+
+
 
 
 BG, TEXT, MUTED, TEAL, PURPLE, ROSE = (PRGB(0x08, 0x07, 0x0D), PRGB(0xF5, 0xF3, 0xFF), PRGB(0xC4, 0xB5, 0xFD),
@@ -242,8 +312,8 @@ def build_slides():
     s = slide("How Parts 1–4 fit", "Integration", "Deemond Allbritton")
     table(s, [["Part", "Agent", "Technique"], ["1 · search + CSP", "Planner", "contract-net auction, space-time A*, door slots"],
               ["2 · perception", "Perception", "Gaussian Naive Bayes: package / door / person / obstacle"],
-              ["3 · NLP + rules", "Request", "intents, slot parsing, rules R1–R7 + MIA injection & Fair Housing detectors"],
-              ["4 · Bayes net, minimax", "Risk, Defense", "P(unsafe | weather, flood zone, sensor); depth-2 minimax"],
+              ["3 · NLP + rules", "Request", "rules R1–R7; our MIA code (unchanged): injection + Fair Housing detectors"],
+              ["4 · Bayes net, minimax", "Risk, Request, Defense", "our Part 4 code (unchanged): BayesNet → P(unsafe); minimax + α-β picks the defense"],
               ["Modules 9–13", "Safety Supervisor", "6 invariants, veto, kill-switch, human approval"]], 0.6, 1.8, 12.1, 15)
     s = slide("Coordination and safety rules", "Design", "Rodrigo Betancourt")
     bullets(s, ["Blackboard: shared state + every message in decision_log.jsonl",
