@@ -69,6 +69,17 @@ ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
 # Needed when MIA runs behind a tunnel or hosting proxy so phones can reach it over HTTPS.
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS") or ""
 
+
+def _int_env(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name) or default)
+    except ValueError:
+        return default
+
+
+# Max questions / lookups per visitor per minute on a public deployment (protects the Gemini quota). 0 = off.
+RATE_LIMIT_PER_MIN = _int_env("RATE_LIMIT_PER_MIN", 20)
+
 # Property photo lookup (advisor/parcels.py).
 #   auto   = local if data/demo_parcels.geojson.gz exists, else sample (default)
 #   local  = real county records for the demo area (python run_pipeline.py --demo-parcels; works offline)
@@ -96,8 +107,10 @@ def reload_env() -> None:
     global ALERT_EMAIL_TO, SMTP_HOST, SMTP_PORT
     global UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID, ADMIN_TOKEN
     global ALLOWED_HOSTS, PARCEL_PROVIDER, PARCEL_LAYER_URL, PARCEL_HUB_ITEM, PHOTO_ANALYSIS_ENABLED
+    global RATE_LIMIT_PER_MIN
     _load_dotenv(ROOT / ".env", override=True)
     ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
+    RATE_LIMIT_PER_MIN = _int_env("RATE_LIMIT_PER_MIN", 20)
     d = Path(os.environ.get("DATA_DIR") or "data").expanduser()
     DATA_DIR = d if d.is_absolute() else ROOT / d
     EMBED_MODEL = os.environ.get("EMBED_MODEL") or "none"

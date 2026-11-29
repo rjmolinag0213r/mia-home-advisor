@@ -177,6 +177,50 @@ class TestPortClash(unittest.TestCase):
     def test_windows_binds_exclusively(self):
         self.assertEqual(server.MIAServer.allow_reuse_address, os.name != "nt")
 
+    def test_strict_port_exits_instead_of_moving(self):
+        import socket
+        other = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        other.bind(("127.0.0.1", 0))
+        other.listen()
+        try:
+            with self.assertRaises(SystemExit):
+                server.open_server("127.0.0.1", other.getsockname()[1], tries=1)
+        finally:
+            other.close()
+
+
+class TestHostingSupport(unittest.TestCase):
+    """Railway (and similar hosts): PORT from the environment, per-visitor rate limit."""
+
+    def test_port_comes_from_environment(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"PORT": "4321"}):
+            self.assertEqual(server.default_port(), 4321)
+        with mock.patch.dict(os.environ, {"PORT": ""}):
+            self.assertEqual(server.default_port(), 8501)
+        with mock.patch.dict(os.environ, {"PORT": "not-a-number"}):
+            self.assertEqual(server.default_port(), 8501)
+
+    def test_visitor_is_the_first_forwarded_address(self):
+        self.assertEqual(server.client_key({"X-Forwarded-For": "203.0.113.7, 10.0.0.2"}, "10.0.0.2"), "203.0.113.7")
+        self.assertEqual(server.client_key({}, "127.0.0.1"), "127.0.0.1")
+
+    def test_rate_limit_per_visitor_per_minute(self):
+        from unittest import mock
+        import config
+        limiter = server.RateLimiter()
+        with mock.patch.object(config, "RATE_LIMIT_PER_MIN", 3):
+            self.assertEqual([limiter.allow("a", now=t) for t in (0, 1, 2, 3)], [True, True, True, False])
+            self.assertTrue(limiter.allow("b", now=3))        # other visitors are not affected
+            self.assertTrue(limiter.allow("a", now=61))       # the window moves on after a minute
+        with mock.patch.object(config, "RATE_LIMIT_PER_MIN", 0):
+            self.assertTrue(all(limiter.allow("a", now=5) for _ in range(50)))  # 0 = off
+
+    def test_only_paid_endpoints_are_limited(self):
+        self.assertIn("/api/chat", server.RATE_LIMITED_PATHS)
+        self.assertIn("/api/property/lookup", server.RATE_LIMITED_PATHS)
+        self.assertNotIn("/api/public", server.RATE_LIMITED_PATHS)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -162,3 +162,9 @@ Guide: `docs/PHONE_APP.md`. Tests: `tests/test_property_lookup.py` (24, offline)
 - Address search normalizes "27th"→"27", "Avenue"→"AVE", "Northwest"→"NW" and matches whole words; the live where-clause is still built only from `[A-Z0-9]` tokens.
 - `find_candidates` keeps one entry per folio (its nearest outline).
 - Tests: `tests/test_demo_parcels.py` (13; synthetic 60k-lot file, grid vs brute force, speed, mocked paging/owner-field stripping/incomplete download). `tests/test_property_lookup.py` pins `PARCEL_PROVIDER=sample`. Suite: 152.
+
+## Railway deployment (2026-11-29)
+- `railway.json`: start `python run_ui.py --host 0.0.0.0 --strict-port` (port from `$PORT`; `--strict-port` exits instead of moving to another port), health check `GET /api/public`, restart on failure. `.python-version` pins 3.13.
+- Railway variables: `GEMINI_API_KEY`, `ADMIN_TOKEN` (protects `/admin`; behind Railway's proxy no request counts as "this computer"), `ALLOWED_HOSTS=<app>.up.railway.app,healthcheck.railway.app`, optional `RATE_LIMIT_PER_MIN` (default 20).
+- `ui/server.py`: per-visitor sliding-window rate limit on the paid endpoints (`RATE_LIMITED_PATHS`: chat, property lookup/search, web search, calculator), visitor = first `X-Forwarded-For` address; returns 429 with a friendly message. In memory, per process.
+- Memory: ~300 MB with the 74,718-lot demo area loaded. The SQLite DB lives in the container; usage counters reset on each redeploy.

@@ -13,6 +13,8 @@ import os
 import secrets
 import socket
 import sys
+import threading
+import time
 import traceback
 import urllib.parse
 from collections import OrderedDict
@@ -683,7 +685,50 @@ class AdvisorRequestHandler(BaseHTTPRequestHandler):
         if not isinstance(body, dict):
             self._send_json(400, {"error": "JSON body must be an object"})
             return
+        if parsed.path in RATE_LIMITED_PATHS and not RATE_LIMITER.allow(client_key(self.headers, str(self.client_address[0]))):
+            self._send_json(429, {"error": "You're sending questions very fast. Please wait a minute and try again.",
+                                  "code": "rate_limited"})
+            return
         self._run(handle_api_post, parsed.path, body)
+
+
+# Endpoints that cost something per call (Gemini, county lookups): limited per visitor on public deployments.
+RATE_LIMITED_PATHS = {"/api/chat", "/api/property/lookup", "/api/property/search", "/api/web-search",
+                      "/api/tools/calculate"}
+
+
+def client_key(headers, client_ip: str) -> str:
+    """Who is asking: the first X-Forwarded-For address behind a proxy (Railway, tunnel), else the socket IP."""
+    fwd = (headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    return fwd or headers.get("X-Real-IP") or client_ip
+
+
+class RateLimiter:
+    """Sliding one-minute window per visitor; config.RATE_LIMIT_PER_MIN (0 = off). In memory, per process."""
+
+    MAX_KEYS = 10_000
+
+    def __init__(self) -> None:
+        self._hits: "OrderedDict[str, list[float]]" = OrderedDict()
+        self._lock = threading.Lock()
+
+    def allow(self, key: str, now: float | None = None) -> bool:
+        limit = config.RATE_LIMIT_PER_MIN
+        if limit <= 0:
+            return True
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            hits = [t for t in self._hits.pop(key, []) if now - t < 60]
+            ok = len(hits) < limit
+            if ok:
+                hits.append(now)
+            self._hits[key] = hits  # most recent visitor last
+            while len(self._hits) > self.MAX_KEYS:
+                self._hits.popitem(last=False)
+            return ok
+
+
+RATE_LIMITER = RateLimiter()
 
 
 def _warm_demo_parcels() -> None:
@@ -726,30 +771,33 @@ def port_in_use(port: int) -> bool:
 def open_server(host: str, port: int, tries: int = 20) -> tuple[MIAServer, int]:
     """Start on `port`, or on the next free one if another program already uses it."""
     for p in range(port, port + tries):
+        nxt = f"; trying {p + 1}…" if p + 1 < port + tries else "."
         if port_in_use(p):
-            print(f"Port {p} is already used by another program; trying {p + 1}…")
+            print(f"Port {p} is already used by another program{nxt}")
             continue
         try:
             return MIAServer((host, p), AdvisorRequestHandler), p
         except OSError:
-            print(f"Port {p} is not available; trying {p + 1}…")
+            print(f"Port {p} is not available{nxt}")
+    if tries == 1:
+        raise SystemExit(f"Port {port} is busy and --strict-port is set, so MIA won't move to another port.")
     raise SystemExit(f"No free port between {port} and {port + tries - 1}. Close other servers or use --port.")
 
 
-def serve(host: str = "127.0.0.1", port: int = 8501) -> None:
+def serve(host: str = "127.0.0.1", port: int = 8501, strict_port: bool = False) -> None:
     if (host not in LOOPBACK or config.ALLOWED_HOSTS) and not config.ADMIN_TOKEN:
         # Reachable from other machines (or through a tunnel): never leave review / pipeline open to them.
         config.ADMIN_TOKEN = secrets.token_urlsafe(18)
         os.environ["ADMIN_TOKEN"] = config.ADMIN_TOKEN  # survives config.reload_env()
         print(f"ADMIN_TOKEN was not set; generated one for this run: {config.ADMIN_TOKEN}")
-    server, actual = open_server(host, port)
+    # Hosting platforms (Railway) route traffic to one exact port: fail loudly rather than move.
+    server, actual = open_server(host, port, tries=1 if strict_port else 20)
     if actual != port:
         print(f"MIA is using port {actual} instead of {port}. Open the address below "
               f"(and use it in 'cloudflared tunnel --url' too).")
     port = actual
     if parcels.resolve_provider() == "local":
         # Load the demo area now (about a second) so the first photo lookup doesn't wait for it.
-        import threading
         threading.Thread(target=_warm_demo_parcels, daemon=True).start()
     print(f"Miami Real Estate Advisor UI running at http://{host}:{port}")
     print("Design System: Dark Soft UI Evolution (Purple + Obsidian Black + Biscayne Teal) + Thinking Orbs")
@@ -762,12 +810,23 @@ def serve(host: str = "127.0.0.1", port: int = 8501) -> None:
         server.server_close()
 
 
+def default_port() -> int:
+    """PORT from the environment (set by Railway and similar hosts), else 8501."""
+    try:
+        return int(os.environ.get("PORT") or 8501)
+    except ValueError:
+        return 8501
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Launch the Miami Real Estate Advisor Web UI.")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8501)
+    parser.add_argument("--host", default="127.0.0.1",
+                        help="127.0.0.1 = this computer only; 0.0.0.0 = public (hosting, e.g. Railway)")
+    parser.add_argument("--port", type=int, default=None, help="default: $PORT if set, else 8501")
+    parser.add_argument("--strict-port", action="store_true",
+                        help="exit if the port is busy instead of moving to the next free one (use on Railway)")
     args = parser.parse_args(argv)
-    serve(args.host, args.port)
+    serve(args.host, args.port if args.port is not None else default_port(), strict_port=args.strict_port)
     return 0
 
 
