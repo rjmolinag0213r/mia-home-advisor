@@ -1,5 +1,7 @@
 <img width="100" height="100" alt="MIA Logo" src="docs/mia-logo.svg" />
 
+> **Branch `ml-project5-final-system` — CAI 4510C Machine Intelligence, Project 5.** The integrated ML system (classic, neural, sequential, generative, graph, RL, MLOps) lives in [`project5_final_system/`](project5_final_system/README.md). The MIA web app below is unchanged from `main`.
+
 # MIA — Miami-Dade Home & Condo Buyer Advisor
 # Team: Group 4 — Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, Rodrigo Betancourt
 ## [Github] [Linkedin]

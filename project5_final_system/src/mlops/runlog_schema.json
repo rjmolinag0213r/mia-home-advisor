@@ -1,0 +1,19 @@
+{
+  "file": "outputs/run_log.csv",
+  "append_only": true,
+  "components": ["classic", "neural", "sequential", "generative", "graph", "rl"],
+  "columns": [
+    {"name": "run_id", "type": "string", "description": "<component>-<8 hex>; one id per training/eval run"},
+    {"name": "timestamp", "type": "string", "description": "UTC ISO-8601, e.g. 2026-11-29T21:05:11Z"},
+    {"name": "git_commit", "type": "string", "description": "short commit of the code that produced the row (nogit outside a repo)"},
+    {"name": "data_hash", "type": "string", "description": "SHA256 of the input file(s) under data/base"},
+    {"name": "config_hash", "type": "string", "description": "SHA256 of configs/default.yaml + the component YAML"},
+    {"name": "seed", "type": "integer", "description": "random seed used"},
+    {"name": "component", "type": "string", "description": "classic|neural|sequential|generative|graph|rl"},
+    {"name": "metric_name", "type": "string", "description": "e.g. roc_auc, ece, mae, hit_at_5, avg_return"},
+    {"name": "metric_value", "type": "number", "description": "metric value"},
+    {"name": "latency_ms", "type": "number", "description": "mean inference latency in ms (blank if not measured)"},
+    {"name": "params_json", "type": "string", "description": "key hyperparameters as JSON, < 256 characters"},
+    {"name": "notes", "type": "string", "description": "free text: split, model variant, ablation arm"}
+  ]
+}

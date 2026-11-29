@@ -1,0 +1,8 @@
+series: "Median Days On Market (days)"
+window: 12                # months of history the model reads
+horizon: 3                # months forecast (Redfin is monthly; 3 months = next quarter)
+lstm: {hidden: 32, layers: 1, dropout: 0.2}
+transformer: {d_model: 32, nhead: 4, layers: 2, dropout: 0.2}
+train: {lr: 0.003, batch_size: 64, max_epochs: 120, patience: 15}
+mc_dropout_samples: 50
+interval: [0.1, 0.9]      # 80% prediction interval

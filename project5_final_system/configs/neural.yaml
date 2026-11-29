@@ -1,0 +1,4 @@
+mlp: {hidden: [128, 64], dropout: 0.2, lr: 0.001, batch_size: 64, max_epochs: 40, patience: 7}
+mc_dropout_samples: 30
+temperature_scaling: true
+review_threshold: 0.15    # |p - 0.5| below this -> send to a human (low confidence)

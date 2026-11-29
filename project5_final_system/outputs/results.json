@@ -1,0 +1,285 @@
+{
+ "data": {
+  "train": {
+   "rows": 1973,
+   "share_fast": 0.626
+  },
+  "validation": {
+   "rows": 359,
+   "share_fast": 0.298
+  },
+  "test": {
+   "rows": 358,
+   "share_fast": 0.575
+  }
+ },
+ "drift": [
+  {
+   "feature": "chg3_Inventory",
+   "psi": 0.9658,
+   "drift": true
+  },
+  {
+   "feature": "chg3_Median Days On Market (days)",
+   "psi": 0.6087,
+   "drift": true
+  },
+  {
+   "feature": "chg3_Homes Sold",
+   "psi": 0.5803,
+   "drift": true
+  },
+  {
+   "feature": "Median Days On Market (days)",
+   "psi": 0.2579,
+   "drift": true
+  },
+  {
+   "feature": "Months Of Supply (months)",
+   "psi": 0.1824,
+   "drift": false
+  }
+ ],
+ "generative": {
+  "0.0": {
+   "accuracy": 0.7625698324022346,
+   "f1_macro": 0.7528487772390211,
+   "roc_auc": 0.830799693408278,
+   "ece": 0.022527930174692845,
+   "n_synthetic": 0,
+   "delta_auc_vs_0": 0.0,
+   "delta_f1_vs_0": 0.0
+  },
+  "0.1": {
+   "accuracy": 0.7513966480446927,
+   "f1_macro": 0.7406113892620182,
+   "roc_auc": 0.8201647930505876,
+   "ece": 0.0325603931254865,
+   "n_synthetic": 197,
+   "delta_auc_vs_0": -0.010634900357690324,
+   "delta_f1_vs_0": -0.012237387977002911
+  },
+  "0.25": {
+   "accuracy": 0.7597765363128491,
+   "f1_macro": 0.7419884687583802,
+   "roc_auc": 0.8124361267245785,
+   "ece": 0.0531224215449741,
+   "n_synthetic": 493,
+   "delta_auc_vs_0": -0.018363566683699428,
+   "delta_f1_vs_0": -0.010860308480640901
+  }
+ },
+ "classic": {
+  "logistic_regression": {
+   "accuracy": 0.7486033519553073,
+   "f1_macro": 0.722394540942928,
+   "roc_auc": 0.8098492590700052,
+   "ece": 0.05028716610928719,
+   "latency_ms_b1": 0.09337800060166046,
+   "latency_ms_b32": 0.11266600020462647,
+   "val_auc": 0.7969514908767245
+  },
+  "random_forest": {
+   "accuracy": 0.7486033519553073,
+   "f1_macro": 0.7263926630434783,
+   "roc_auc": 0.8353027593254982,
+   "ece": 0.05578860729580546,
+   "latency_ms_b1": 10.068167999852449,
+   "latency_ms_b32": 10.685566997563,
+   "val_auc": 0.7945408693072243
+  },
+  "ridge": {
+   "mae_days": 17.70141562136858,
+   "r2": 0.2911261076488788
+  },
+  "best": "logistic_regression"
+ },
+ "neural": {
+  "accuracy": 0.7625698324022346,
+  "f1_macro": 0.7528487772390211,
+  "roc_auc": 0.830799693408278,
+  "ece": 0.022527930174692845,
+  "T": 1.0140068531036377,
+  "ece_raw": 0.0270355943040479,
+  "latency_ms_b1": 0.5983009989722632,
+  "latency_ms_b32": 0.4877900003339164,
+  "mc_std": 0.06014426425099373,
+  "human_review_share": 0.27932960893854747
+ },
+ "sequential": {
+  "naive_last_value": {
+   "mae": 15.207864761352539,
+   "mape": 17.161457061767578,
+   "mase": 1.4721697568893433
+  },
+  "lstm": {
+   "mae": 15.637001991271973,
+   "mape": 19.151447296142578,
+   "mase": 1.548182487487793,
+   "interval_coverage": 0.29775280898876405,
+   "conformal_coverage": 0.8370786516853933,
+   "latency_ms_b1": 0.1276110002072528,
+   "latency_ms_b32": 0.20293099980335683,
+   "conformal_q_scaled": [
+    0.23991,
+    0.31401,
+    0.33856
+   ]
+  },
+  "transformer": {
+   "mae": 15.04380989074707,
+   "mape": 17.09019660949707,
+   "mase": 1.4427547454833984,
+   "interval_coverage": 0.48314606741573035,
+   "conformal_coverage": 0.8707865168539326,
+   "latency_ms_b1": 0.624913000210654,
+   "latency_ms_b32": 0.7537290014442988,
+   "conformal_q_scaled": [
+    0.25981,
+    0.31595,
+    0.3364
+   ]
+  }
+ },
+ "graph": {
+  "common_neighbors": {
+   "hit_at_k": 0.4495798319327731,
+   "map_at_k": 0.23182773109243696,
+   "coverage": 0.770949720670391,
+   "latency_ms_per_buyer": 0.13009079505015306
+  },
+  "jaccard": {
+   "hit_at_k": 0.46638655462184875,
+   "map_at_k": 0.22913165266106442,
+   "coverage": 0.8156424581005587,
+   "latency_ms_per_buyer": 0.33075732220876103
+  },
+  "adamic_adar": {
+   "hit_at_k": 0.46638655462184875,
+   "map_at_k": 0.2523809523809524,
+   "coverage": 0.8044692737430168,
+   "latency_ms_per_buyer": 0.1328941422444476
+  },
+  "popularity": {
+   "hit_at_k": 0.15966386554621848,
+   "map_at_k": 0.055952380952380955,
+   "coverage": 0.0670391061452514,
+   "latency_ms_per_buyer": 0.04236820087160245
+  }
+ },
+ "rl": {
+  "optimal_return": 9.200000000000001,
+  "convergence_episode": 26,
+  "avg_return_last_50": 8.97,
+  "policy": [
+   [
+    "\u2192",
+    "\u2192",
+    "\u2193",
+    "\u2192",
+    "G"
+   ],
+   [
+    "\u2191",
+    "\u2192",
+    "\u2192",
+    "\u2192",
+    "\u2191"
+   ],
+   [
+    "\u2191",
+    "\u2193",
+    "\u2191",
+    "\u2191",
+    "\u2191"
+   ],
+   [
+    "\u2192",
+    "\u2192",
+    "\u2192",
+    "\u2192",
+    "\u2191"
+   ],
+   [
+    "\u2192",
+    "\u2191",
+    "\u2191",
+    "\u2192",
+    "\u2191"
+   ]
+  ],
+  "sensitivity": [
+   {
+    "epsilon_decay": 0.95,
+    "alpha0": 0.1,
+    "convergence_episode": 271,
+    "avg_return_last_50": 8.962
+   },
+   {
+    "epsilon_decay": 0.95,
+    "alpha0": 0.5,
+    "convergence_episode": 20,
+    "avg_return_last_50": 8.646
+   },
+   {
+    "epsilon_decay": 0.95,
+    "alpha0": 0.9,
+    "convergence_episode": 14,
+    "avg_return_last_50": 8.744000000000002
+   },
+   {
+    "epsilon_decay": 0.99,
+    "alpha0": 0.1,
+    "convergence_episode": 425,
+    "avg_return_last_50": 8.222000000000001
+   },
+   {
+    "epsilon_decay": 0.99,
+    "alpha0": 0.5,
+    "convergence_episode": 26,
+    "avg_return_last_50": 8.97
+   },
+   {
+    "epsilon_decay": 0.99,
+    "alpha0": 0.9,
+    "convergence_episode": 123,
+    "avg_return_last_50": 8.246000000000002
+   },
+   {
+    "epsilon_decay": 0.995,
+    "alpha0": 0.1,
+    "convergence_episode": 478,
+    "avg_return_last_50": 8.966000000000001
+   },
+   {
+    "epsilon_decay": 0.995,
+    "alpha0": 0.5,
+    "convergence_episode": 13,
+    "avg_return_last_50": 8.738000000000001
+   },
+   {
+    "epsilon_decay": 0.995,
+    "alpha0": 0.9,
+    "convergence_episode": 12,
+    "avg_return_last_50": 9.080000000000002
+   }
+  ]
+ },
+ "timings_s": {
+  "generative": 4.18,
+  "classic": 2.99,
+  "neural": 1.35,
+  "sequential": 7.44,
+  "graph": 0.33,
+  "rl": 0.76
+ },
+ "artifacts": [
+  "outputs/artifacts/graph_hit_at_k.png",
+  "outputs/artifacts/neural_confusion_matrix.png",
+  "outputs/artifacts/neural_reliability_diagram.png",
+  "outputs/artifacts/rl_policy_heatmap.png",
+  "outputs/artifacts/rl_return_curve.png",
+  "outputs/artifacts/sequential_forecasts.png",
+  "outputs/artifacts/sequential_residuals.png"
+ ]
+}

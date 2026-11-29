@@ -1,0 +1,4 @@
+latent_dim: 6
+mix_fractions: [0.0, 0.10, 0.25]   # share of synthetic rows added to the training set
+outlier_quantile: 0.01             # KL/likelihood filter: drop samples less likely than 1% of real rows
+cap_per_class_vs_minority: 1.0     # synthetic rows per class <= minority-class count

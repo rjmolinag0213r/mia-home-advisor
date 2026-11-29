@@ -1,0 +1,23 @@
+# Global settings for the integrated MIA Market Intelligence system (ML Project 5).
+seed: 42
+quick: false            # true = tiny epochs for tests / CI smoke runs
+paths:
+  data_base: data/base
+  data_derived: data/derived
+  outputs: outputs
+  models: outputs/models
+  artifacts: outputs/artifacts
+  run_log: outputs/run_log.csv
+data:
+  redfin: data/base/redfin_zip_monthly.csv
+  graph_edges: data/base/graph_edges.csv
+  gridworld: data/base/gridworld.csv
+target:
+  fast_market_days: 75   # label 1 = median days on market <= 75 next quarter
+  horizon_months: 3
+split:                    # Period Begin months; 9-month purge gap between partitions (no leakage)
+  train_end: "2024-08-01"
+  val_start: "2025-05-01"
+  val_end: "2025-06-01"
+  test_start: "2026-03-01"
+  test_end: "2026-04-01"

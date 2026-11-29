@@ -1,0 +1,3 @@
+k: 5
+holdout_frac: 0.2          # mask 20% of each buyer's edges for testing
+scorers: [common_neighbors, jaccard, adamic_adar, popularity]
