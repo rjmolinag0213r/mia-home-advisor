@@ -29,7 +29,11 @@ KEYWORDS = [  # fallback router, checked in order
     ("neighborhood_compare", r"\bcompare\b|\bvs\.?\b|versus|which (neighborhood|area)|best (neighborhood|area)|"
                              r"which (one )?is better|\b" + AREA_NAMES + r"\b.*\bor\b.*\b" + AREA_NAMES + r"\b"),
     ("market_stats", r"median|inventory|months of supply|closed sales|days on market|mortgage rate|interest rate|"
-                     r"condo prices? be next year"),
+                     r"condo prices? be next year|"
+                     # market timing: answered from market data, not from statutes
+                     r"(good|right|best|bad) time to (buy|sell)|buy(ing)? now|now or (later|wait)|"
+                     r"\bwait (for|until|to buy)|prices? (to )?(go|going|drop|dropping|fall|falling|come|coming|rise|"
+                     r"rising) ?(down|up)?|buyer'?s market|seller'?s market|(market|housing) (crash|bubble|cool\w*)"),
     ("news", r"\bnews\b|this week"),
     ("legal", r"statute|\blaw\b|legal|disclos|broker|licen[cs]|escrow|\bhoa\b|association|fair housing|contract|"
               r"milestone|reserve study|homestead|single agent|developer|no children|family-friendly|flood"),

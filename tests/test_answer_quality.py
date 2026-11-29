@@ -95,6 +95,31 @@ class TestToolCitations(unittest.TestCase):
         self.assertNotIn("search_knowledge", out["how_to_cite"].replace("Never write the tool name", ""))
 
 
+class TestMarketTiming(unittest.TestCase):
+    """Fix 2026-11-29: "Is now a good time to buy?" cited §455.02 (military license renewal, "in good standing")."""
+
+    def setUp(self):
+        self.p = mock.patch.object(llm, "available", return_value=False)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+
+    def test_timing_questions_go_to_market_data(self):
+        for q in ("Is now a good time to buy a condo in Brickell?", "Should I buy now or wait?",
+                  "Should I wait for prices to drop in Kendall?", "Will prices go down next year?",
+                  "Is it a buyer's market?"):
+            self.assertEqual(agent.route(q), "market_stats", q)
+
+    def test_everyday_words_do_not_match_statutes(self):
+        from storage import index
+        self.assertEqual(index.tokenize("Is now a good time to wait?"), [])
+        self.assertEqual(index.tokenize("good faith estimate"), ["faith", "estimate"])
+
+    def test_inspection_timing_is_still_a_rules_question(self):
+        self.assertNotEqual(agent.route("How much time do I have to cancel a condo contract?"), "market_stats")
+
+
 class TestOffTopic(unittest.TestCase):
     """Fix 2026-11-29: off-topic questions got flood-guide or statute quotes (offline) or legal filler (AI)."""
 

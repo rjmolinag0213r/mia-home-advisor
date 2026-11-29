@@ -13,6 +13,13 @@ from storage import db
 TIER_WEIGHT = {1: 1.05, 2: 1.0, 3: 0.95}
 STOP = set("a an and are as at be by can do does for from has have how i in is it its of on or that the this to "
            "was what when where which who will with you your".split())
+# Everyday words in buyers' questions that carry no topic ("Is now a GOOD TIME to buy?"). Statutes use them in
+# unrelated senses ("in good standing", "at the time of"), so matching on them pulled in off-topic sections
+# such as §455.02 (military license renewal) for market-timing questions (fix 2026-11-29).
+STOP |= set("about again also am any anything but could did doing done good great get getting go going just "
+            "know like me mine my much myself nice no not now our ours really right should so some still tell "
+            "than then there these they think those time times too very wait want way we well were would yes "
+            "yet".split())
 TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
 
 
