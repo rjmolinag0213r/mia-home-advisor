@@ -255,18 +255,20 @@ def subgraph_for_chunks(chunks: list[dict], root=None) -> dict:
     for idx, c in enumerate(chunks, 1):
         sid = c.get("source_id", "source")
         s_info = sources_map.get(sid, {})
+        # Sources outside the manifest (e.g. the property lookup's county record) carry their name as "title".
+        s_name = s_info.get("name") or c.get("title") or sid
         src_nid = f"source:{sid}"
         add_node(
             src_nid,
             "source",
-            s_info.get("name", sid)[:42],
+            s_name[:42],
             source_id=sid,
-            sample=bool(s_info.get("sample")),
+            sample=bool(s_info.get("sample") or c.get("sample")),
             tier=c.get("tier", 1),
             category=c.get("category", "law"),
             url=c.get("url", ""),
             as_of=c.get("as_of", ""),
-            text=f"{s_info.get('name', sid)}. Open the original page for the full, current text.",
+            text=f"{s_name}. Open the original page for the full, current text.",
         )
 
         sec = c.get("section") or c.get("title") or f"Chunk {idx}"

@@ -49,30 +49,14 @@
     return "";
   }
 
-  /* ------------------------------------------------------------------ mode menu */
-  function setMenu(open) {
-    const menu = $("chat-mode-menu");
-    const btn = $("btn-chat-mode");
-    if (!menu || !btn) return;
-    menu.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      const first = menu.querySelector(".mode-item");
-      if (first) first.focus();
-    }
-  }
-
-  function onMenuKey(e) {
-    const items = Array.from($("chat-mode-menu").querySelectorAll(".mode-item"));
-    const i = items.indexOf(document.activeElement);
-    if (e.key === "Escape") { setMenu(false); $("btn-chat-mode").focus(); }
-    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-    if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  /* --------------------------------------------------------------------- tabs */
+  // The lookup lives in its own tab (the main one). app.js owns the tab switching.
+  function showTab(name) {
+    if (window.MIA_TABS) window.MIA_TABS.show(name);
   }
 
   function chooseMode(mode) {
-    setMenu(false);
-    if (mode === "ask") { $("chat-input").focus(); return; }
+    if (mode === "ask") { showTab("chat"); return; }
     if (chat() && chat().isBusy()) return;
     resetFlow();
     if (mode === "upload") {
@@ -209,30 +193,28 @@
   }
 
   /* -------------------------------------------------------------------- sheet */
+  // The flow now runs inline on the Property Lookup tab. "start" (no steps) is its home screen.
   function currentStep() {
-    return state.steps[state.steps.length - 1] || "";
+    return state.steps[state.steps.length - 1] || "start";
   }
 
   function openSheet(step, opts) {
-    const sheet = $("property-sheet");
     if (currentStep() !== step) state.steps.push(step);
-    sheet.hidden = false;
+    showTab("lookup");
     render(opts);
     const back = $("btn-property-back");
-    if (back) back.focus();
+    if (back && !back.hidden) back.focus();
   }
 
+  /** Back to the lookup home screen (the tab never closes). */
   function closeSheet() {
-    $("property-sheet").hidden = true;
     state.steps = [];
-    const btn = $("btn-chat-mode");
-    if (btn) btn.focus();
+    render();
   }
 
   function goBack() {
     state.steps.pop();
-    if (!state.steps.length) closeSheet();
-    else render();
+    render();
   }
 
   function resetFlow() {
@@ -247,6 +229,9 @@
   function render(opts) {
     const step = currentStep();
     const body = $("property-sheet-body");
+    const back = $("btn-property-back");
+    if (back) back.hidden = step === "start";
+    if (step === "start") return renderStart(body);
     if (step === "permissions") return renderPermissions(body);
     if (step === "photo") return renderPhoto(body, opts || {});
     if (step === "address") return renderAddress(body);
@@ -255,7 +240,33 @@
 
   function renderError(msg) {
     $("property-sheet-body").innerHTML = `<div class="warn-card" role="alert">${ICON.warn}<div>${esc(msg)}</div></div>`;
-    setChrome("Something went wrong", `<button type="button" class="pixel-btn ghost" data-act="close">Back to chat</button>`);
+    setChrome("Something went wrong", `<button type="button" class="pixel-btn ghost" data-act="close">Start over</button>`);
+  }
+
+  /** Home screen of the Property Lookup tab: the three ways in, plus the demo spots. */
+  function renderStart(body) {
+    const upload = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5L6 20"/></svg>';
+    const type = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"/></svg>';
+    const demo = (state.config.demo_locations || []).map((d, i) =>
+      `<button type="button" class="pixel-btn ghost" data-act="demo" data-i="${i}">📍 ${esc(d.name)}</button>`).join("");
+    body.innerHTML = `
+      <p class="sheet-lead">Standing in front of a home, or have an address? MIA finds the lot on the Miami-Dade county map,
+        pulls its public record, and answers your questions about it, with sources.</p>
+      <div class="start-options">
+        <button type="button" class="start-option" data-act="camera">
+          <span class="perm-icon" aria-hidden="true">${ICON.camera}</span>
+          <span><strong>Take a photo</strong><small>Point your camera at the building</small></span></button>
+        <button type="button" class="start-option" data-act="upload">
+          <span class="perm-icon" aria-hidden="true">${upload}</span>
+          <span><strong>Upload a photo</strong><small>From your gallery: photos often keep their GPS</small></span></button>
+        <button type="button" class="start-option" data-act="address">
+          <span class="perm-icon blue" aria-hidden="true">${type}</span>
+          <span><strong>Type an address</strong><small>Search the county record by street address</small></span></button>
+      </div>
+      ${demo ? `<div><p class="sheet-note">${esc(areaNote())} Not nearby? Try a demo spot:</p>
+        <div class="demo-spots">${demo}</div></div>` : ""}`;
+    setChrome(state.config.photo_analysis ? "Photo, location or address · photo analysis on"
+                                          : "Photo, location or address", "");
   }
 
   function renderPermissions(body) {
@@ -395,7 +406,7 @@
       ${showYou ? '<div class="lot-map-legend"><span class="you-dot" aria-hidden="true"></span>You, facing the way the camera pointed</div>' : ""}
       ${photoNote}
       <div class="lot-list" role="radiogroup" aria-label="Nearby lots">${cards}</div>`;
-    setChrome("Step 2 of 2 · Tap the property you photographed", `
+    setChrome(`Step 2 of 2 · ${state.photoUrl ? "Tap the property you photographed" : "Tap the right property"}`, `
       <button type="button" class="pixel-btn primary" data-act="use">Use lot ${state.selected + 1} and ask MIA</button>
       <button type="button" class="link-btn" data-act="address">None of these? Type the address</button>`);
   }
@@ -442,7 +453,8 @@
     const c = state.result && state.result.candidates[state.selected];
     if (!c || !chat()) return;
     const photoUrl = state.photoUrl;
-    closeSheet();
+    closeSheet();          // lookup tab goes back to its home screen…
+    showTab("chat");       // …and the answer appears in the chat tab
     chat().send(`Tell me about this property: ${c.address || c.folio}`, {
       property: { lookup_id: state.result.lookup_id, folio: c.folio },
       photoUrl,
@@ -462,6 +474,7 @@
     if (!btn) return;
     const act = btn.dataset.act;
     if (act === "close") closeSheet();
+    if (act === "camera" || act === "upload") chooseMode(act);
     if (act === "allow") {
       try { localStorage.setItem(PRIMED_KEY, "1"); } catch (_) { /* ignore */ }
       startCamera();
@@ -480,26 +493,21 @@
 
   /* -------------------------------------------------------------------- init */
   document.addEventListener("DOMContentLoaded", async () => {
-    const btn = $("btn-chat-mode");
-    const menu = $("chat-mode-menu");
-    if (!btn || !menu) return;
-    btn.addEventListener("click", () => setMenu(menu.hidden));
-    menu.addEventListener("keydown", onMenuKey);
-    menu.querySelectorAll(".mode-item").forEach((item) => item.addEventListener("click", () => chooseMode(item.dataset.mode)));
-    document.addEventListener("click", (e) => {
-      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
-    });
+    const sheet = $("property-sheet");
+    if (!sheet) return;
     $("property-camera-input").addEventListener("change", onPhotoChosen);
     $("property-upload-input").addEventListener("change", onPhotoChosen);
     $("btn-property-back").addEventListener("click", goBack);
-    const sheet = $("property-sheet");
     sheet.addEventListener("click", onSheetClick);
-    sheet.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
-    document.addEventListener("mia:chat-reset", resetFlow);
+    sheet.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.steps.length) goBack(); });
+    // "New chat" also forgets the server-side lookup, so the lookup tab starts over too.
+    document.addEventListener("mia:chat-reset", () => { resetFlow(); render(); });
+    render();                                // home screen right away
 
     try {
       state.config = Object.assign(state.config, await (chat() ? chat().get("/api/property/config") : Promise.reject()));
     } catch (_) { /* keep defaults: sample provider, no photo analysis */ }
+    if (currentStep() === "start") render(); // now with the demo spots
 
     // Home Screen shortcut "Look up a property" opens /?mode=property
     if (new URLSearchParams(location.search).get("mode") === "property") openSheet("permissions");

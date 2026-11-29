@@ -5,6 +5,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+# Values this module copied from .env into os.environ, so a reload can refresh them after .env is edited
+# without clobbering a value someone set from outside (the shell, a test, a hosting platform).
+_FROM_DOTENV: dict[str, str] = {}
+
+
 def _load_dotenv(path: Path, override: bool = False) -> None:
     if not path.exists():
         return
@@ -13,10 +18,11 @@ def _load_dotenv(path: Path, override: bool = False) -> None:
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)
             k, v = key.strip(), value.strip().strip('"').strip("'")
-            if override:
+            current = os.environ.get(k)
+            # Set it if unset; on reload, refresh it only if it still holds the value .env gave it earlier.
+            if current is None or (override and k in _FROM_DOTENV and current == _FROM_DOTENV[k]):
                 os.environ[k] = v
-            else:
-                os.environ.setdefault(k, v)
+                _FROM_DOTENV[k] = v
 
 
 _load_dotenv(ROOT / ".env")

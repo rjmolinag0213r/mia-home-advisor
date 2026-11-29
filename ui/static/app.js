@@ -537,6 +537,54 @@
     loadPublicInfo();
   });
 
+  /* ------------------------------------------------------------------- tabs */
+  // Two tabs: Property Lookup (main, opens first) and Ask MIA (chat). #chat / #lookup in the URL picks one.
+  const TAB_PANELS = { lookup: "panel-lookup", chat: "panel-chatbot" };
+
+  function showTab(name, opts) {
+    if (!TAB_PANELS[name]) name = "lookup";
+    document.querySelectorAll(".main-tabs .tab-btn").forEach((b) => {
+      const on = b.dataset.tab === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    Object.entries(TAB_PANELS).forEach(([tab, id]) => {
+      const panel = el(id);
+      if (panel) panel.classList.toggle("active", tab === name);
+    });
+    if (history.replaceState) history.replaceState(null, "", name === "lookup" ? location.pathname + location.search : "#chat");
+    if (name === "chat" && !(opts && opts.noFocus)) {
+      const input = el("chat-input");
+      if (input && !input.disabled) input.focus();
+    }
+    document.dispatchEvent(new CustomEvent("mia:tab", { detail: { tab: name } }));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const tabs = [...document.querySelectorAll(".main-tabs .tab-btn")];
+    tabs.forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+    const list = document.querySelector(".main-tabs");
+    if (list) {
+      list.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        showTab(next.dataset.tab, { noFocus: true });
+        next.focus();
+        e.preventDefault();
+      });
+    }
+    document.addEventListener("click", (e) => {
+      const go = e.target.closest && e.target.closest("[data-go-tab]");
+      if (go) showTab(go.dataset.goTab);
+    });
+    showTab(location.hash === "#chat" ? "chat" : "lookup", { noFocus: true });
+  });
+
+  window.MIA_TABS = { show: showTab };
+
   // Used by property-lookup.js (kept separate so this file barely changes).
   window.MIA_CHAT = {
     send: sendChatMessage,

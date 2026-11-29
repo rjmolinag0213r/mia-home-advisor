@@ -116,7 +116,7 @@ flowchart LR
 
 ## 📱 On your phone + 📷 Property photo lookup
 - MIA installs from the browser as a web app: **no App Store / Google Play**. iPhone: Share → Add to Home Screen; Android: tap *Install MIA*.
-- In the chat box, the **mode button** → *Look up a property*: take a photo, MIA finds the lot you're facing, pulls its county record (source [1]), checks the photo against it (source [2]) and answers in the chat.
+- The app opens on the **🏠 Property Lookup** tab (the main feature; **💬 Ask MIA** is the second tab): take or upload a photo, type an address, or tap a demo spot. MIA finds the lot you're facing, pulls its county record (source [1]), checks the photo against it (source [2]) and answers in the chat.
 - Demo data: `python run_pipeline.py --demo-parcels` downloads real county records for ~75,000 properties from MDC North Campus through Brownsville to MDC Wolfson (~5 MB, works offline afterwards). Without it, MIA uses 20 labeled **SAMPLE** lots. Photos are never stored.
 - Setup, phone tunnel and details: [`docs/PHONE_APP.md`](docs/PHONE_APP.md).
 

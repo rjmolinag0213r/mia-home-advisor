@@ -269,7 +269,7 @@ class TestInstallableApp(unittest.TestCase):
     def test_page_links_everything(self):
         html = (STATIC / "index.html").read_text(encoding="utf-8")
         for needle in ('rel="manifest"', "apple-touch-icon", "viewport-fit=cover", "/pwa.js",
-                       "/property-lookup.js", 'id="btn-chat-mode"', 'capture="environment"', 'id="property-sheet"',
+                       "/property-lookup.js", 'id="tab-lookup"', 'id="tab-chat"', 'capture="environment"', 'id="property-sheet"',
                        'id="install-sheet"'):
             self.assertIn(needle, html)
 

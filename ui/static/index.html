@@ -34,13 +34,68 @@
         </div>
       </div>
     </div>
-    <button type="button" class="pixel-btn ghost" id="btn-open-install" hidden>
-      Install app
-    </button>
+    <div class="header-actions">
+      <nav class="main-tabs" role="tablist" aria-label="MIA features">
+        <button type="button" class="tab-btn active" role="tab" id="tab-lookup" aria-selected="true" aria-controls="panel-lookup" data-tab="lookup">
+          🏠 <span>Property Lookup</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chatbot" tabindex="-1" data-tab="chat">
+          💬 <span>Ask MIA</span>
+        </button>
+      </nav>
+      <button type="button" class="pixel-btn ghost" id="btn-open-install" hidden>
+        Install app
+      </button>
+    </div>
   </header>
 
   <main class="workspace">
-    <section class="view-panel active" id="panel-chatbot" aria-label="Chat with MIA">
+    <!-- TAB 1 (main): Property Lookup. Filled by property-lookup.js -->
+    <section class="view-panel active" id="panel-lookup" role="tabpanel" aria-labelledby="tab-lookup">
+      <div class="lookup-layout">
+        <div class="pixel-panel lookup-stage" id="property-sheet">
+          <div class="sheet-header">
+            <button type="button" class="pixel-btn ghost sheet-back" id="btn-property-back" aria-label="Back" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div>
+              <h2 class="sheet-title" id="property-sheet-title">PROPERTY LOOKUP</h2>
+              <div class="sheet-sub" id="property-sheet-sub"></div>
+            </div>
+          </div>
+          <div class="sheet-body" id="property-sheet-body" aria-live="polite"></div>
+          <div class="sheet-footer" id="property-sheet-footer"></div>
+          <input type="file" id="property-camera-input" accept="image/*" capture="environment" hidden />
+          <input type="file" id="property-upload-input" accept="image/*" hidden />
+        </div>
+
+        <aside class="side-column" aria-label="How property lookup works">
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact">
+              <h2 class="panel-title-sm">🧭 HOW IT WORKS</h2>
+            </div>
+            <ol class="how-steps">
+              <li><span class="num">1</span><span><strong>Photo, location or address.</strong> Snap the building, upload a photo, or type the address.</span></li>
+              <li><span class="num">2</span><span><strong>Pick the lot.</strong> MIA shows the nearby lots from the county map. Tap the right one.</span></li>
+              <li><span class="num">3</span><span><strong>Ask MIA.</strong> You get the county record (year built, size, assessed value, last sale) and can ask follow-up questions, with sources.</span></li>
+            </ol>
+          </div>
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact">
+              <h2 class="panel-title-sm">🛡️ YOUR PRIVACY</h2>
+            </div>
+            <p class="sheet-note">Photos are shrunk on your device, checked once, then deleted. Location is read once per lookup, never tracked. MIA never shows owner names.</p>
+          </div>
+          <div class="pixel-panel compact-card">
+            <p class="sheet-note" style="margin-bottom:8px;">Have a general question about laws, costs or payments?</p>
+            <button type="button" class="pixel-btn teal" data-go-tab="chat" style="width:100%;">💬 Ask MIA</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Chat -->
+    <section class="view-panel" id="panel-chatbot" role="tabpanel" aria-labelledby="tab-chat">
       <div class="chatbot-layout">
 
         <!-- Chat -->
@@ -87,31 +142,7 @@
           <div class="chat-stream" id="chat-stream" role="log" aria-live="polite" aria-label="Conversation with MIA"></div>
 
           <form class="chat-composer" id="chat-form">
-            <!-- Mode picker: ask a question, or look up a property from a photo (property-lookup.js) -->
-            <div class="mode-picker">
-              <button type="button" class="pixel-btn ghost mode-btn" id="btn-chat-mode" aria-haspopup="menu" aria-expanded="false" aria-controls="chat-mode-menu" aria-label="Choose what to do: ask a question or look up a property">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-              </button>
-              <div class="mode-menu" id="chat-mode-menu" role="menu" aria-label="What do you want to do?" hidden>
-                <div class="mode-menu-title">WHAT DO YOU WANT TO DO?</div>
-                <button type="button" role="menuitem" class="mode-item active" data-mode="ask">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-                  <span><strong>Ask a question</strong><small>Laws, costs and payments, with sources</small></span>
-                </button>
-                <button type="button" role="menuitem" class="mode-item" data-mode="camera">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.6-2.2h7.2L17.2 7h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>
-                  <span><strong>Look up a property</strong><small>Take a photo: MIA finds the lot and pulls its county record</small></span>
-                  <span class="badge teal">NEW</span>
-                </button>
-                <button type="button" role="menuitem" class="mode-item" data-mode="upload">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5L6 20"/></svg>
-                  <span><strong>Upload a property photo</strong><small>Use one from your gallery</small></span>
-                </button>
-              </div>
-              <input type="file" id="property-camera-input" accept="image/*" capture="environment" hidden />
-              <input type="file" id="property-upload-input" accept="image/*" hidden />
-            </div>
+            <button type="button" class="pixel-btn ghost mode-btn" data-go-tab="lookup" aria-label="Look up a property instead" title="Look up a property">🏠</button>
             <label for="chat-input" class="sr-only">Your question for MIA</label>
             <input
               type="text"
@@ -245,23 +276,6 @@
 
         <div id="graph-node-detail" class="source-card" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- Property lookup sheet: permission → photo + location → pick the lot (filled by property-lookup.js) -->
-  <div id="property-sheet" class="sheet-backdrop" hidden>
-    <div class="pixel-panel sheet" role="dialog" aria-modal="true" aria-labelledby="property-sheet-title">
-      <div class="sheet-header">
-        <button type="button" class="pixel-btn ghost sheet-back" id="btn-property-back" aria-label="Back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <div>
-          <h2 class="sheet-title" id="property-sheet-title">PROPERTY LOOKUP</h2>
-          <div class="sheet-sub" id="property-sheet-sub"></div>
-        </div>
-      </div>
-      <div class="sheet-body" id="property-sheet-body" aria-live="polite"></div>
-      <div class="sheet-footer" id="property-sheet-footer"></div>
     </div>
   </div>
 

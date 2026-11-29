@@ -29,13 +29,15 @@ while it's open.
 
 ## 2. Property photo lookup
 
-In the chat box, tap the **mode button** (left of the text box):
+MIA opens on the **🏠 Property Lookup** tab (the main feature). The chat is the second tab, **💬 Ask MIA**.
+The lookup tab's start screen offers:
 
 | Choice | What happens |
 |---|---|
-| Ask a question | The normal chat |
-| Look up a property | First time: explains camera + location, then opens the camera |
-| Upload a property photo | Pick a photo from the gallery (gallery photos usually keep their GPS) |
+| Take a photo | First time: explains camera + location, then opens the camera |
+| Upload a photo | Pick a photo from the gallery (gallery photos usually keep their GPS) |
+| Type an address | Search the county record by street address |
+| Demo spots | MDC North Campus, Brownsville, MDC Wolfson: try it without being there |
 
 Then: **photo + location** → **Find this property** → **tap the right lot on the small map** → MIA answers
 with the county record as source [1] and what it saw in the photo as source [2].
@@ -101,7 +103,7 @@ Safety, same rules as the rest of MIA:
 | `ui/static/manifest.webmanifest`, `ui/static/icons/` | App name, icons, full-screen mode, Home Screen shortcut |
 | `ui/static/sw.js` | Service worker: caches the app shell only, never `/api/` or photos. Bump `CACHE_VERSION` after changing shell files |
 | `ui/static/pwa.js` | Registers the service worker, shows the install sheet (iPhone steps / Android button) |
-| `ui/static/property-lookup.js` | Mode menu, camera/gallery, EXIF GPS, shrinking, location, lot map, sends the chosen lot to chat |
+| `ui/static/property-lookup.js` | Lookup tab (start screen + steps, inline), camera/gallery, EXIF GPS, shrinking, location, lot map, sends the chosen lot to chat |
 | `ingest/demo_parcels.py` | Downloads the demo area from the county (`run_pipeline.py --demo-parcels`), 20 fields only |
 | `advisor/parcels.py` | Local (demo file, grid-indexed) / sample / live parcel lookup, ranking by distance and camera direction, address search |
 | `advisor/photo.py` | Gemini vision call, cleanup, photo-vs-record match |

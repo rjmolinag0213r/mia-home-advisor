@@ -5,7 +5,7 @@
  * and checked) and never sees photos (they go straight to /api/property/lookup and are not stored).
  * Bump CACHE_VERSION whenever a shell file changes so phones pick up the new version.
  */
-const CACHE_VERSION = "mia-shell-v1";
+const CACHE_VERSION = "mia-shell-v2";  // v2: Property Lookup + Ask MIA tabs
 const SHELL = [
   "/",
   "/styles.css",
