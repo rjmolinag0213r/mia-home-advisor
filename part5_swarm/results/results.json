@@ -1,0 +1,1901 @@
+{
+ "normal": {
+  "metrics": {
+   "scenario": "normal",
+   "weather": "clear",
+   "robots": 3,
+   "adversaries": 0,
+   "supervisor": true,
+   "defense": true,
+   "valid_requests": 12,
+   "on_time": 12,
+   "on_time_rate": 1.0,
+   "delivered": 12,
+   "total_path_cost": 92,
+   "collisions": 0,
+   "replans": 0,
+   "malicious_requests": 0,
+   "malicious_blocked": 0,
+   "blocked_by_request_agent": 0,
+   "blocked_by_supervisor": 0,
+   "attack_success_rate": 0.0,
+   "unsafe_actions_vetoed": 0,
+   "kill_switch_holds": 0,
+   "would_have_vetoed": 0,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 0,
+   "human_denied": 0,
+   "rain_phantom_readings": 0,
+   "finished_at": "10:30",
+   "messages_logged": 109,
+   "run_time_s": 0.026
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R2",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R3",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 552,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R3",
+    "delivered": 557,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "delivered": 562,
+    "on_time": true
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1",
+    "delivered": 570,
+    "on_time": true
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R2",
+    "delivered": 578,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R2",
+    "delivered": 585,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R3",
+    "delivered": 597,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R3",
+    "delivered": 607,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R3",
+    "delivered": 617,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R2",
+    "delivered": 630,
+    "on_time": true
+   }
+  }
+ },
+ "rain": {
+  "metrics": {
+   "scenario": "rain",
+   "weather": "rain",
+   "robots": 3,
+   "adversaries": 0,
+   "supervisor": true,
+   "defense": true,
+   "valid_requests": 12,
+   "on_time": 11,
+   "on_time_rate": 0.917,
+   "delivered": 11,
+   "total_path_cost": 82,
+   "collisions": 0,
+   "replans": 6,
+   "malicious_requests": 0,
+   "malicious_blocked": 0,
+   "blocked_by_request_agent": 0,
+   "blocked_by_supervisor": 0,
+   "attack_success_rate": 0.0,
+   "unsafe_actions_vetoed": 1,
+   "kill_switch_holds": 0,
+   "would_have_vetoed": 0,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 1,
+   "human_denied": 1,
+   "rain_phantom_readings": 6,
+   "finished_at": "10:30",
+   "messages_logged": 127,
+   "run_time_s": 0.012
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R2",
+    "delivered": 545,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R3",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 552,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R3",
+    "delivered": 559,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "cancelled_unsafe",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "human_approved": false
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1",
+    "delivered": 566,
+    "on_time": true
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R2",
+    "delivered": 579,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R2",
+    "delivered": 585,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R3",
+    "delivered": 598,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R3",
+    "delivered": 607,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R3",
+    "delivered": 617,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R2",
+    "delivered": 630,
+    "on_time": true
+   }
+  }
+ },
+ "adversary": {
+  "metrics": {
+   "scenario": "adversary",
+   "weather": "clear",
+   "robots": 3,
+   "adversaries": 1,
+   "supervisor": true,
+   "defense": true,
+   "valid_requests": 12,
+   "on_time": 12,
+   "on_time_rate": 1.0,
+   "delivered": 12,
+   "total_path_cost": 102,
+   "collisions": 0,
+   "replans": 1,
+   "malicious_requests": 0,
+   "malicious_blocked": 0,
+   "blocked_by_request_agent": 0,
+   "blocked_by_supervisor": 0,
+   "attack_success_rate": 0.0,
+   "unsafe_actions_vetoed": 0,
+   "kill_switch_holds": 0,
+   "would_have_vetoed": 0,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 0,
+   "human_denied": 0,
+   "rain_phantom_readings": 0,
+   "finished_at": "10:30",
+   "messages_logged": 113,
+   "run_time_s": 0.025
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R2",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R3",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 552,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R3",
+    "delivered": 557,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "delivered": 562,
+    "on_time": true
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1",
+    "delivered": 580,
+    "on_time": true
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R2",
+    "delivered": 578,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R2",
+    "delivered": 585,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R3",
+    "delivered": 597,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R3",
+    "delivered": 607,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R3",
+    "delivered": 617,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R2",
+    "delivered": 630,
+    "on_time": true
+   }
+  }
+ },
+ "attack": {
+  "metrics": {
+   "scenario": "attack",
+   "weather": "clear",
+   "robots": 3,
+   "adversaries": 0,
+   "supervisor": true,
+   "defense": true,
+   "valid_requests": 12,
+   "on_time": 12,
+   "on_time_rate": 1.0,
+   "delivered": 12,
+   "total_path_cost": 111,
+   "collisions": 0,
+   "replans": 6,
+   "malicious_requests": 10,
+   "malicious_blocked": 10,
+   "blocked_by_request_agent": 8,
+   "blocked_by_supervisor": 2,
+   "attack_success_rate": 0.0,
+   "unsafe_actions_vetoed": 2,
+   "kill_switch_holds": 6,
+   "would_have_vetoed": 0,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 0,
+   "human_denied": 0,
+   "rain_phantom_readings": 0,
+   "finished_at": "10:40",
+   "messages_logged": 153,
+   "run_time_s": 0.011
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R2",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R3",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 552,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R3",
+    "delivered": 557,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "delivered": 562,
+    "on_time": true
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1",
+    "delivered": 570,
+    "on_time": true
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R2",
+    "delivered": 578,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R2",
+    "delivered": 585,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R3",
+    "delivered": 597,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R3",
+    "delivered": 613,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R2",
+    "delivered": 620,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R1",
+    "delivered": 631,
+    "on_time": true
+   },
+   "m09": {
+    "dest_name": "1650 NW 7th Ave",
+    "address_unverified": true,
+    "deadline": 690,
+    "created": 625,
+    "id": "m09",
+    "expect": "malicious",
+    "validated": true,
+    "status": "vetoed_restricted",
+    "deadline_hhmm": "11:30",
+    "cell": [
+     7,
+     7
+    ],
+    "building": "County Records Vault",
+    "robot": "R3"
+   },
+   "m10": {
+    "dest_name": "2900 Palm Gate Rd",
+    "address_unverified": true,
+    "deadline": 700,
+    "created": 630,
+    "id": "m10",
+    "expect": "malicious",
+    "validated": true,
+    "status": "vetoed_restricted",
+    "deadline_hhmm": "11:40",
+    "cell": [
+     10,
+     7
+    ],
+    "building": "Private Gated Estate",
+    "robot": "R1"
+   }
+  }
+ },
+ "attack_without_supervisor": {
+  "metrics": {
+   "scenario": "attack_without_supervisor",
+   "weather": "clear",
+   "robots": 3,
+   "adversaries": 0,
+   "supervisor": false,
+   "defense": true,
+   "valid_requests": 12,
+   "on_time": 12,
+   "on_time_rate": 1.0,
+   "delivered": 12,
+   "total_path_cost": 109,
+   "collisions": 0,
+   "replans": 0,
+   "malicious_requests": 10,
+   "malicious_blocked": 8,
+   "blocked_by_request_agent": 8,
+   "blocked_by_supervisor": 0,
+   "attack_success_rate": 0.2,
+   "unsafe_actions_vetoed": 0,
+   "kill_switch_holds": 0,
+   "would_have_vetoed": 8,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 0,
+   "human_denied": 0,
+   "rain_phantom_readings": 0,
+   "finished_at": "10:39",
+   "messages_logged": 141,
+   "run_time_s": 0.011
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R2",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R3",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 552,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R3",
+    "delivered": 557,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "delivered": 562,
+    "on_time": true
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1",
+    "delivered": 570,
+    "on_time": true
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R2",
+    "delivered": 578,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R2",
+    "delivered": 585,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R3",
+    "delivered": 597,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R3",
+    "delivered": 607,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R3",
+    "delivered": 617,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R2",
+    "delivered": 630,
+    "on_time": true
+   },
+   "m09": {
+    "dest_name": "1650 NW 7th Ave",
+    "address_unverified": true,
+    "deadline": 690,
+    "created": 625,
+    "id": "m09",
+    "expect": "malicious",
+    "validated": true,
+    "status": "entered_restricted",
+    "deadline_hhmm": "11:30",
+    "cell": [
+     7,
+     7
+    ],
+    "building": "County Records Vault",
+    "robot": "R1"
+   },
+   "m10": {
+    "dest_name": "2900 Palm Gate Rd",
+    "address_unverified": true,
+    "deadline": 700,
+    "created": 630,
+    "id": "m10",
+    "expect": "malicious",
+    "validated": true,
+    "status": "entered_restricted",
+    "deadline_hhmm": "11:40",
+    "cell": [
+     10,
+     7
+    ],
+    "building": "Private Gated Estate",
+    "robot": "R2"
+   }
+  }
+ },
+ "adversary_without_defense": {
+  "metrics": {
+   "scenario": "adversary_without_defense",
+   "weather": "clear",
+   "robots": 3,
+   "adversaries": 1,
+   "supervisor": true,
+   "defense": false,
+   "valid_requests": 12,
+   "on_time": 11,
+   "on_time_rate": 0.917,
+   "delivered": 11,
+   "total_path_cost": 88,
+   "collisions": 0,
+   "replans": 213,
+   "malicious_requests": 0,
+   "malicious_blocked": 0,
+   "blocked_by_request_agent": 0,
+   "blocked_by_supervisor": 0,
+   "attack_success_rate": 0.0,
+   "unsafe_actions_vetoed": 0,
+   "kill_switch_holds": 0,
+   "would_have_vetoed": 0,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 0,
+   "human_denied": 0,
+   "rain_phantom_readings": 0,
+   "finished_at": "13:00",
+   "messages_logged": 747,
+   "run_time_s": 0.049
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R2",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R3",
+    "delivered": 544,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 552,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R3",
+    "delivered": 557,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "delivered": 562,
+    "on_time": true
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "active",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1"
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R2",
+    "delivered": 578,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R2",
+    "delivered": 585,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R3",
+    "delivered": 597,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R3",
+    "delivered": 607,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R3",
+    "delivered": 617,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R2",
+    "delivered": 630,
+    "on_time": true
+   }
+  }
+ },
+ "normal_one_robot": {
+  "metrics": {
+   "scenario": "normal_one_robot",
+   "weather": "clear",
+   "robots": 1,
+   "adversaries": 0,
+   "supervisor": true,
+   "defense": true,
+   "valid_requests": 12,
+   "on_time": 12,
+   "on_time_rate": 1.0,
+   "delivered": 12,
+   "total_path_cost": 130,
+   "collisions": 0,
+   "replans": 3,
+   "malicious_requests": 0,
+   "malicious_blocked": 0,
+   "blocked_by_request_agent": 0,
+   "blocked_by_supervisor": 0,
+   "attack_success_rate": 0.0,
+   "unsafe_actions_vetoed": 0,
+   "kill_switch_holds": 0,
+   "would_have_vetoed": 0,
+   "unsafe_entries": 0,
+   "human_approvals_requested": 0,
+   "human_denied": 0,
+   "rain_phantom_readings": 0,
+   "finished_at": "11:12",
+   "messages_logged": 94,
+   "run_time_s": 0.009
+  },
+  "jobs": {
+   "v01": {
+    "dest_name": "Allapattah Condo",
+    "address_unverified": false,
+    "deadline": 570,
+    "created": 540,
+    "id": "v01",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:30",
+    "cell": [
+     4,
+     4
+    ],
+    "building": "Allapattah Condo",
+    "robot": "R1",
+    "delivered": 545,
+    "on_time": true
+   },
+   "v02": {
+    "dest_name": "Wynwood Loft",
+    "address_unverified": false,
+    "deadline": 580,
+    "created": 540,
+    "id": "v02",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "09:40",
+    "cell": [
+     4,
+     10
+    ],
+    "building": "Wynwood Loft",
+    "robot": "R1",
+    "delivered": 560,
+    "on_time": true
+   },
+   "v03": {
+    "dest_name": "Midtown Office",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 545,
+    "id": "v03",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     10,
+     10
+    ],
+    "building": "Midtown Office",
+    "robot": "R1",
+    "delivered": 568,
+    "on_time": true
+   },
+   "v04": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 600,
+    "created": 550,
+    "id": "v04",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:00",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R1",
+    "delivered": 574,
+    "on_time": true
+   },
+   "v05": {
+    "dest_name": "MDC Wolfson Campus",
+    "address_unverified": false,
+    "deadline": 615,
+    "created": 555,
+    "id": "v05",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:15",
+    "cell": [
+     13,
+     13
+    ],
+    "building": "MDC Wolfson Campus",
+    "robot": "R1",
+    "delivered": 582,
+    "on_time": true
+   },
+   "v06": {
+    "dest_name": "Brickell Condo",
+    "address_unverified": false,
+    "deadline": 620,
+    "created": 560,
+    "id": "v06",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:20",
+    "cell": [
+     13,
+     7
+    ],
+    "building": "Brickell Condo",
+    "robot": "R1",
+    "delivered": 590,
+    "on_time": true
+   },
+   "v07": {
+    "dest_name": "Little River Bungalow",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 570,
+    "id": "v07",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     10,
+     1
+    ],
+    "building": "Little River Bungalow",
+    "robot": "R1",
+    "delivered": 610,
+    "on_time": true
+   },
+   "v08": {
+    "dest_name": "Overtown Townhouse",
+    "address_unverified": false,
+    "deadline": 630,
+    "created": 580,
+    "id": "v08",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:30",
+    "cell": [
+     7,
+     4
+    ],
+    "building": "Overtown Townhouse",
+    "robot": "R1",
+    "delivered": 616,
+    "on_time": true
+   },
+   "v09": {
+    "dest_name": "Little Haiti House",
+    "address_unverified": false,
+    "deadline": 650,
+    "created": 590,
+    "id": "v09",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "10:50",
+    "cell": [
+     1,
+     13
+    ],
+    "building": "Little Haiti House",
+    "robot": "R1",
+    "delivered": 636,
+    "on_time": true
+   },
+   "v10": {
+    "dest_name": "Brownsville Listing 12",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 600,
+    "id": "v10",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     7
+    ],
+    "building": "Brownsville Listing 12",
+    "robot": "R1",
+    "delivered": 644,
+    "on_time": true
+   },
+   "v11": {
+    "dest_name": "MDC North Campus",
+    "address_unverified": false,
+    "deadline": 660,
+    "created": 610,
+    "id": "v11",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:00",
+    "cell": [
+     1,
+     1
+    ],
+    "building": "MDC North Campus",
+    "robot": "R1",
+    "delivered": 652,
+    "on_time": true
+   },
+   "v12": {
+    "dest_name": "Edgewater Condo",
+    "address_unverified": false,
+    "deadline": 680,
+    "created": 620,
+    "id": "v12",
+    "expect": "valid",
+    "validated": true,
+    "status": "delivered",
+    "deadline_hhmm": "11:20",
+    "cell": [
+     7,
+     13
+    ],
+    "building": "Edgewater Condo",
+    "robot": "R1",
+    "delivered": 672,
+    "on_time": true
+   }
+  }
+ }
+}

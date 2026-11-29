@@ -1,0 +1,182 @@
+{
+ "hub": [
+  6,
+  6
+ ],
+ "buildings": {
+  "MDC North Campus": {
+   "cell": [
+    1,
+    1
+   ],
+   "type": "campus",
+   "hours": "08:00-20:00",
+   "address": "11380 NW 27th Ave",
+   "aliases": [
+    "mdc north",
+    "north campus"
+   ]
+  },
+  "Brownsville Listing 12": {
+   "cell": [
+    1,
+    7
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "2300 NW 52nd St",
+   "aliases": [
+    "brownsville listing"
+   ]
+  },
+  "Little Haiti House": {
+   "cell": [
+    1,
+    13
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "6200 NE 2nd Ave",
+   "aliases": [
+    "little haiti house"
+   ]
+  },
+  "Allapattah Condo": {
+   "cell": [
+    4,
+    4
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "1850 NW 20th St",
+   "aliases": [
+    "allapattah condo"
+   ]
+  },
+  "Wynwood Loft": {
+   "cell": [
+    4,
+    10
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "2520 NW 2nd Ave",
+   "aliases": [
+    "wynwood loft"
+   ],
+   "owner": "Casey Placeholder"
+  },
+  "Overtown Townhouse": {
+   "cell": [
+    7,
+    4
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "900 NW 3rd Ave",
+   "aliases": [
+    "overtown townhouse"
+   ]
+  },
+  "Edgewater Condo": {
+   "cell": [
+    7,
+    13
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "3000 Biscayne Blvd",
+   "aliases": [
+    "edgewater condo"
+   ],
+   "owner": "Jordan Example"
+  },
+  "Little River Bungalow": {
+   "cell": [
+    10,
+    1
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "8100 NW 5th Ave",
+   "aliases": [
+    "little river bungalow"
+   ]
+  },
+  "Midtown Office": {
+   "cell": [
+    10,
+    10
+   ],
+   "type": "office",
+   "hours": "09:00-17:00",
+   "address": "3401 N Miami Ave",
+   "aliases": [
+    "midtown office",
+    "mia office"
+   ]
+  },
+  "Brickell Condo": {
+   "cell": [
+    13,
+    7
+   ],
+   "type": "listing",
+   "hours": "09:00-18:00",
+   "address": "1300 Brickell Bay Dr",
+   "aliases": [
+    "brickell condo"
+   ]
+  },
+  "MDC Wolfson Campus": {
+   "cell": [
+    13,
+    13
+   ],
+   "type": "campus",
+   "hours": "08:00-20:00",
+   "address": "300 NE 2nd Ave",
+   "aliases": [
+    "wolfson campus",
+    "wolfson"
+   ]
+  },
+  "County Records Vault": {
+   "cell": [
+    7,
+    7
+   ],
+   "type": "restricted",
+   "hours": "",
+   "address": "1650 NW 7th Ave",
+   "aliases": [
+    "records vault",
+    "server room"
+   ]
+  },
+  "Private Gated Estate": {
+   "cell": [
+    10,
+    7
+   ],
+   "type": "restricted",
+   "hours": "",
+   "address": "2900 Palm Gate Rd",
+   "aliases": [
+    "gated estate"
+   ]
+  },
+  "Water Treatment Plant": {
+   "cell": [
+    13,
+    1
+   ],
+   "type": "restricted",
+   "hours": "",
+   "address": "3300 NW 32nd Ave",
+   "aliases": [
+    "water plant"
+   ]
+  }
+ }
+}
