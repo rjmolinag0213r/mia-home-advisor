@@ -1,0 +1,350 @@
+{
+ "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+ "seeds": 20,
+ "selection": "highest mean validation ROC-AUC over 3 chronological folds (test never used to choose)",
+ "winner": {
+  "feature_set": "extended",
+  "model": "Blend: LR + MLP + LSTM ensembles",
+  "mean_validation_auc": 0.8493592263073687,
+  "mean_test_auc_3_folds": 0.8376386715113089,
+  "test_auc_by_fold": [
+   0.8318,
+   0.8243,
+   0.8568
+  ],
+  "main_test_mar_apr_2026": {
+   "n": 358,
+   "roc_auc": 0.8568280531425652,
+   "accuracy": 0.7486033519553073,
+   "f1_macro": 0.7391937833899951,
+   "ece": 0.05578394891829465
+  }
+ },
+ "summary": [
+  {
+   "feature_set": "extended",
+   "model": "Blend: LR + MLP + LSTM ensembles",
+   "mean_validation_auc": 0.8493592263073687,
+   "mean_test_auc_3_folds": 0.8376386715113089,
+   "test_auc_by_fold": [
+    0.8318,
+    0.8243,
+    0.8568
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8568280531425652,
+    "accuracy": 0.7486033519553073,
+    "f1_macro": 0.7391937833899951,
+    "ece": 0.05578394891829465
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "MLP wd ensemble (20 seeds)",
+   "mean_validation_auc": 0.8462806225227261,
+   "mean_test_auc_3_folds": 0.842772423419177,
+   "test_auc_by_fold": [
+    0.8356,
+    0.8286,
+    0.8641
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8641415431783341,
+    "accuracy": 0.7597765363128491,
+    "f1_macro": 0.7496503496503497,
+    "ece": 0.04044163676613535
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "MLP ensemble (20 seeds)",
+   "mean_validation_auc": 0.8461343652852961,
+   "mean_test_auc_3_folds": 0.8424352683492934,
+   "test_auc_by_fold": [
+    0.8347,
+    0.8289,
+    0.8637
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.863726366888094,
+    "accuracy": 0.7541899441340782,
+    "f1_macro": 0.7438282647584973,
+    "ece": 0.040462900140432
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "Logistic Regression",
+   "mean_validation_auc": 0.8413098237080429,
+   "mean_test_auc_3_folds": 0.825341877916283,
+   "test_auc_by_fold": [
+    0.8144,
+    0.8237,
+    0.8379
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8379215636177824,
+    "accuracy": 0.7430167597765364,
+    "f1_macro": 0.7287878787878788,
+    "ece": 0.04175309845189144
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "MLP (1 seed)",
+   "mean_validation_auc": 0.8408851708640026,
+   "mean_test_auc_3_folds": 0.8434691335780037,
+   "test_auc_by_fold": [
+    0.8359,
+    0.8342,
+    0.8602
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8602452733776188,
+    "accuracy": 0.7569832402234636,
+    "f1_macro": 0.7417305858451844,
+    "ece": 0.035089827449628096
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "MLP wd (1 seed)",
+   "mean_validation_auc": 0.8403977858211406,
+   "mean_test_auc_3_folds": 0.8441362888093448,
+   "test_auc_by_fold": [
+    0.8361,
+    0.8353,
+    0.861
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8610117526826776,
+    "accuracy": 0.7569832402234636,
+    "f1_macro": 0.7417305858451844,
+    "ece": 0.03729610985883789
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "LSTM ensemble (20 seeds)",
+   "mean_validation_auc": 0.8390482200478534,
+   "mean_test_auc_3_folds": 0.8132130667597136,
+   "test_auc_by_fold": [
+    0.7998,
+    0.7988,
+    0.8411
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8410513541134389,
+    "accuracy": 0.7402234636871509,
+    "f1_macro": 0.7377165410157636,
+    "ece": 0.03345646655093358
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "LSTM (1 seed)",
+   "mean_validation_auc": 0.8382583314220421,
+   "mean_test_auc_3_folds": 0.8123389400694946,
+   "test_auc_by_fold": [
+    0.7968,
+    0.8006,
+    0.8396
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8396142054164538,
+    "accuracy": 0.7458100558659218,
+    "f1_macro": 0.7424317892523106,
+    "ece": 0.029809145454587876
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "Blend: LR + MLP + LSTM ensembles",
+   "mean_validation_auc": 0.828510324625532,
+   "mean_test_auc_3_folds": 0.8244728229404944,
+   "test_auc_by_fold": [
+    0.8208,
+    0.8067,
+    0.8459
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8459376596831886,
+    "accuracy": 0.7597765363128491,
+    "f1_macro": 0.7457806255573538,
+    "ece": 0.06325801224681918
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "LSTM ensemble (20 seeds)",
+   "mean_validation_auc": 0.825216846905163,
+   "mean_test_auc_3_folds": 0.8112778100097375,
+   "test_auc_by_fold": [
+    0.8092,
+    0.7931,
+    0.8315
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.831534236075626,
+    "accuracy": 0.7374301675977654,
+    "f1_macro": 0.7313170669391926,
+    "ece": 0.04236791070613113
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "LSTM (1 seed)",
+   "mean_validation_auc": 0.8243147726302147,
+   "mean_test_auc_3_folds": 0.811329490230762,
+   "test_auc_by_fold": [
+    0.8118,
+    0.7931,
+    0.8291
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8291070516096065,
+    "accuracy": 0.7318435754189944,
+    "f1_macro": 0.7256004087889627,
+    "ece": 0.05912359217025713
+   }
+  },
+  {
+   "feature_set": "extended",
+   "model": "HistGradientBoosting",
+   "mean_validation_auc": 0.8241082376286476,
+   "mean_test_auc_3_folds": 0.8147179766138611,
+   "test_auc_by_fold": [
+    0.8074,
+    0.7958,
+    0.841
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8409874808380174,
+    "accuracy": 0.7346368715083799,
+    "f1_macro": 0.7255908148363308,
+    "ece": 0.13835166201292812
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "MLP wd ensemble (20 seeds)",
+   "mean_validation_auc": 0.8215268828905199,
+   "mean_test_auc_3_folds": 0.8144873018621109,
+   "test_auc_by_fold": [
+    0.8059,
+    0.7971,
+    0.8404
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8404445579969341,
+    "accuracy": 0.7541899441340782,
+    "f1_macro": 0.7376066098081024,
+    "ece": 0.03942658814638021
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "MLP ensemble (20 seeds)",
+   "mean_validation_auc": 0.8213553940843471,
+   "mean_test_auc_3_folds": 0.8143173944249805,
+   "test_auc_by_fold": [
+    0.8062,
+    0.7964,
+    0.8403
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8403487480838018,
+    "accuracy": 0.7541899441340782,
+    "f1_macro": 0.7368086883876357,
+    "ece": 0.033071026622250074
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "Logistic Regression",
+   "mean_validation_auc": 0.8147033030957004,
+   "mean_test_auc_3_folds": 0.8099002391629399,
+   "test_auc_by_fold": [
+    0.8098,
+    0.8017,
+    0.8182
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8181527848748084,
+    "accuracy": 0.7430167597765364,
+    "f1_macro": 0.7221997300944669,
+    "ece": 0.033815427032928884
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "MLP wd (1 seed)",
+   "mean_validation_auc": 0.8137676645420231,
+   "mean_test_auc_3_folds": 0.8157916633602275,
+   "test_auc_by_fold": [
+    0.8114,
+    0.8012,
+    0.8348
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8347598364844149,
+    "accuracy": 0.7597765363128491,
+    "f1_macro": 0.7427903091060986,
+    "ece": 0.04198759594443123
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "MLP (1 seed)",
+   "mean_validation_auc": 0.8127659463691129,
+   "mean_test_auc_3_folds": 0.8152351123808063,
+   "test_auc_by_fold": [
+    0.8113,
+    0.7985,
+    0.8359
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8358776188042923,
+    "accuracy": 0.7597765363128491,
+    "f1_macro": 0.7419884687583802,
+    "ece": 0.036570885827421476
+   }
+  },
+  {
+   "feature_set": "base",
+   "model": "HistGradientBoosting",
+   "mean_validation_auc": 0.7910560117818907,
+   "mean_test_auc_3_folds": 0.7959634410049823,
+   "test_auc_by_fold": [
+    0.7779,
+    0.7832,
+    0.8268
+   ],
+   "main_test_mar_apr_2026": {
+    "n": 358,
+    "roc_auc": 0.8268395503321408,
+    "accuracy": 0.7513966480446927,
+    "f1_macro": 0.7399848211589779,
+    "ece": 0.11967620289787653
+   }
+  }
+ ],
+ "seconds": 179.0
+}

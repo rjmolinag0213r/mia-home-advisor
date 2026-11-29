@@ -538,8 +538,8 @@
   });
 
   /* ------------------------------------------------------------------- tabs */
-  // Two tabs: Property Lookup (main, opens first) and Ask MIA (chat). #chat / #lookup in the URL picks one.
-  const TAB_PANELS = { lookup: "panel-lookup", chat: "panel-chatbot" };
+  // Three tabs: Property Lookup (main, opens first), Market Speed and Ask MIA. #speed / #chat in the URL picks one.
+  const TAB_PANELS = { lookup: "panel-lookup", speed: "panel-speed", chat: "panel-chatbot" };
 
   function showTab(name, opts) {
     if (!TAB_PANELS[name]) name = "lookup";
@@ -553,7 +553,7 @@
       const panel = el(id);
       if (panel) panel.classList.toggle("active", tab === name);
     });
-    if (history.replaceState) history.replaceState(null, "", name === "lookup" ? location.pathname + location.search : "#chat");
+    if (history.replaceState) history.replaceState(null, "", name === "lookup" ? location.pathname + location.search : "#" + name);
     if (name === "chat" && !(opts && opts.noFocus)) {
       const input = el("chat-input");
       if (input && !input.disabled) input.focus();
@@ -580,7 +580,9 @@
       const go = e.target.closest && e.target.closest("[data-go-tab]");
       if (go) showTab(go.dataset.goTab);
     });
-    showTab(location.hash === "#chat" ? "chat" : "lookup", { noFocus: true });
+    const tabFromHash = () => ({ "#chat": "chat", "#speed": "speed" })[location.hash] || "lookup";
+    showTab(tabFromHash(), { noFocus: true });
+    window.addEventListener("hashchange", () => showTab(tabFromHash(), { noFocus: true }));
   });
 
   window.MIA_TABS = { show: showTab };

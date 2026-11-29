@@ -39,6 +39,9 @@
         <button type="button" class="tab-btn active" role="tab" id="tab-lookup" aria-selected="true" aria-controls="panel-lookup" data-tab="lookup">
           🏠 <span>Property Lookup</span>
         </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-speed" aria-selected="false" aria-controls="panel-speed" tabindex="-1" data-tab="speed">
+          📈 <span>Market Speed</span>
+        </button>
         <button type="button" class="tab-btn" role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chatbot" tabindex="-1" data-tab="chat">
           💬 <span>Ask MIA</span>
         </button>
@@ -94,7 +97,65 @@
       </div>
     </section>
 
-    <!-- TAB 2: Chat -->
+    <!-- TAB 2: Market Speed (ZIP forecast from ml/market_speed). Filled by market-speed.js -->
+    <section class="view-panel" id="panel-speed" role="tabpanel" aria-labelledby="tab-speed">
+      <div class="lookup-layout">
+        <div class="pixel-panel speed-stage">
+          <div class="speed-head">
+            <div>
+              <h2 class="sheet-title">MARKET SPEED</h2>
+              <p class="sheet-sub" id="speed-sub">Will homes in a ZIP code sell in 75 days or less next quarter?</p>
+            </div>
+            <form class="speed-search" id="speed-form" role="search" autocomplete="off">
+              <label for="speed-zip" class="sr-only">ZIP code</label>
+              <input id="speed-zip" class="pixel-input" inputmode="numeric" maxlength="5" pattern="33[0-4][0-9]{2}" placeholder="ZIP, e.g. 33127" aria-describedby="speed-sub" />
+              <button type="submit" class="pixel-btn teal">Check</button>
+            </form>
+          </div>
+          <div id="speed-result" aria-live="polite"></div>
+          <div class="speed-list-head">
+            <h3 class="panel-title-sm">ALL ZIP CODES</h3>
+            <div class="speed-filters">
+              <label for="speed-county" class="sr-only">County</label>
+              <select id="speed-county" class="pixel-input">
+                <option value="Miami-Dade">Miami-Dade</option>
+                <option value="Broward">Broward</option>
+                <option value="Palm Beach">Palm Beach</option>
+                <option value="">All counties</option>
+              </select>
+              <label for="speed-sort" class="sr-only">Sort</label>
+              <select id="speed-sort" class="pixel-input">
+                <option value="fast">Fastest first</option>
+                <option value="slow">Slowest first</option>
+                <option value="zip">By ZIP code</option>
+              </select>
+            </div>
+          </div>
+          <div class="speed-list" id="speed-list" role="list" aria-label="ZIP codes by market speed"></div>
+        </div>
+
+        <aside class="side-column" aria-label="How Market Speed works">
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact"><h2 class="panel-title-sm">🧠 HOW IT WORKS</h2></div>
+            <ol class="how-steps">
+              <li><span class="num">1</span><span><strong>Redfin data.</strong> Monthly ZIP-level numbers for single-family homes in Miami-Dade, Broward and Palm Beach.</span></li>
+              <li><span class="num">2</span><span><strong>Machine learning.</strong> Neural networks trained on a GPU learn which signals come before a fast or slow quarter.</span></li>
+              <li><span class="num">3</span><span><strong>Forecast.</strong> A chance from 0 to 100% that the median home sells in 75 days or less next quarter.</span></li>
+            </ol>
+          </div>
+          <div class="pixel-panel compact-card" id="speed-model-card">
+            <div class="panel-header-compact"><h2 class="panel-title-sm">📊 THE MODEL</h2></div>
+            <p class="sheet-note" id="speed-model">Loading…</p>
+          </div>
+          <div class="pixel-panel compact-card">
+            <div class="panel-header-compact"><h2 class="panel-title-sm">⚠️ KEEP IN MIND</h2></div>
+            <p class="sheet-note">This rates a whole ZIP code, not one house. Condition, price and timing still decide how fast a specific home sells. It is a screening aid, not investment advice.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: Chat -->
     <section class="view-panel" id="panel-chatbot" role="tabpanel" aria-labelledby="tab-chat">
       <div class="chatbot-layout">
 
@@ -309,5 +370,6 @@
   <script src="/app.js"></script>
   <script src="/pwa.js"></script>
   <script src="/property-lookup.js"></script>
+  <script src="/market-speed.js"></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+{
+  "per_county": [
+    {
+      "county": "Broward",
+      "rows": 1887,
+      "zip_codes": 58,
+      "periods": 34,
+      "earliest_begin": "2023-10-01",
+      "latest_end": "2026-09-30",
+      "missing_target": 48,
+      "duplicates_zip_period": 0
+    },
+    {
+      "county": "Miami-Dade",
+      "rows": 2760,
+      "zip_codes": 86,
+      "periods": 34,
+      "earliest_begin": "2023-10-01",
+      "latest_end": "2026-09-30",
+      "missing_target": 151,
+      "duplicates_zip_period": 0
+    },
+    {
+      "county": "Palm Beach",
+      "rows": 1878,
+      "zip_codes": 60,
+      "periods": 34,
+      "earliest_begin": "2023-10-01",
+      "latest_end": "2026-09-30",
+      "missing_target": 76,
+      "duplicates_zip_period": 0
+    }
+  ],
+  "combined": {
+    "rows": 6525,
+    "zip_codes": 204,
+    "periods": 34,
+    "columns": 45,
+    "missing_price": 275,
+    "duplicate_zip_period": 0
+  }
+}

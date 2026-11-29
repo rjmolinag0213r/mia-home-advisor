@@ -18,6 +18,15 @@ def search_knowledge(query: str, intent: str = "") -> list[dict]:
             for i, c in enumerate(retrieval.search_knowledge(query, intent), 1)]
 
 
+def get_market_speed(zip: str) -> dict:  # noqa: A002 - the tool's argument name the model sees
+    """Market Speed tool: one ZIP code's forecast (see advisor/market_speed.py)."""
+    from advisor import market_speed
+    res = market_speed.lookup(zip)
+    if res.get("found"):
+        res.pop("history", None)  # keep the tool result short; the tab shows the history
+    return res
+
+
 def get_market_stats(metric: str, geo: str = "miami_dade", property_type: str = "all", period: str = "latest",
                      root=None) -> dict:
     row = db.query_stat(geo, property_type, metric, period, root)
@@ -76,11 +85,14 @@ TOOLS = [
     _fn("compare_neighborhoods", "Compare two neighborhoods on objective metrics.",
         {"a": STR, "b": STR, "metrics": {"type": "array", "items": STR}}, ["a", "b"]),
     _fn("pct_change", "Percent change from old to new.", {"old": NUM, "new": NUM}, ["old", "new"]),
+    _fn("get_market_speed", "How fast homes sell in a South Florida ZIP code: the latest Redfin days on market "
+        "and MIA's machine-learning forecast of whether the median will be 75 days or less next quarter.",
+        {"zip": {"type": "string", "description": "5-digit ZIP code, e.g. 33127"}}, ["zip"]),
     _fn("update_profile", "Save buyer details the user shared.", {f: STR for f in PROFILE_FIELDS}, []),
 ]
 FUNCTIONS = {"search_knowledge": search_knowledge, "get_market_stats": get_market_stats, "pct_change": pct_change,
              "mortgage_payment": mortgage_payment, "affordability": affordability,
-             "compare_neighborhoods": compare_neighborhoods}
+             "compare_neighborhoods": compare_neighborhoods, "get_market_speed": get_market_speed}
 
 
 def call_tool(name: str, args: dict, profile: dict):

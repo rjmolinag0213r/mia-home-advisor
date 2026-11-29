@@ -1454,3 +1454,77 @@ body {
   .main-tabs { flex: 1; }
   .main-tabs .tab-btn { flex: 1; justify-content: center; }
 }
+
+/* ==========================================================================
+   Market Speed tab (ZIP forecast) — added 2026-11-29
+   ========================================================================== */
+
+.speed-stage { display: flex; flex-direction: column; gap: 16px; min-height: 560px; }
+.speed-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.speed-head .sheet-sub { margin-top: 4px; max-width: 520px; }
+.speed-search { display: flex; gap: 8px; }
+.speed-search .pixel-input { width: 170px; font-family: var(--font-mono); }
+
+.speed-card {
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--bg-surface-2); border: 1px solid var(--px-border); border-radius: var(--radius-md); padding: 18px;
+}
+.speed-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.speed-zip { font-family: var(--font-pixel); font-size: 22px; color: var(--text-primary); margin-bottom: 8px; }
+.speed-county { font-family: var(--font-body); font-size: 14px; color: var(--text-muted); }
+.speed-gauge { display: flex; flex-direction: column; align-items: flex-end; text-align: right; max-width: 300px; }
+.speed-gauge-num { font-family: var(--font-pixel); font-size: 44px; line-height: 1; }
+.speed-gauge-label { font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4; }
+.speed-gauge-num.teal { color: var(--accent-teal-soft); }
+.speed-gauge-num.amber { color: var(--accent-amber); }
+.speed-gauge-num.rose { color: var(--accent-rose); }
+
+.speed-meter, .speed-bar {
+  position: relative; display: block; height: 10px; border-radius: 999px;
+  background: var(--bg-inset); box-shadow: var(--shadow-pixel-inset); overflow: hidden;
+}
+.speed-bar { height: 8px; }
+.speed-bar-fill { display: block; height: 100%; border-radius: 999px; }
+.speed-bar-fill.teal { background: var(--accent-teal-soft); }
+.speed-bar-fill.amber { background: var(--accent-amber); }
+.speed-bar-fill.rose { background: var(--accent-rose); }
+
+.speed-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.speed-metrics > div {
+  display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
+  background: var(--bg-surface-1); border: 1px solid var(--px-border); border-radius: var(--radius-sm);
+}
+.speed-metrics span { font-size: 11.5px; color: var(--text-muted); }
+.speed-metrics strong { font-family: var(--font-mono); font-size: 15px; color: var(--text-primary); }
+
+.speed-history { margin: 0; }
+.speed-history figcaption { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.speed-history svg { display: block; background: var(--bg-inset); border-radius: var(--radius-sm); }
+.speed-history-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.speed-card .pixel-btn { align-self: flex-start; }
+
+.speed-list-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--px-border); }
+.speed-filters { display: flex; gap: 8px; }
+.speed-filters .pixel-input { width: auto; padding-right: 28px; }
+.speed-list { display: flex; flex-direction: column; gap: 4px; max-height: 420px; overflow-y: auto; padding-right: 4px; }
+.speed-row {
+  appearance: none; display: grid; grid-template-columns: 64px 96px minmax(60px, 1fr) 44px 104px; align-items: center; gap: 10px;
+  padding: 8px 10px; text-align: left; color: var(--text-primary); background: transparent;
+  border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-body);
+}
+.speed-row:hover { background: var(--bg-surface-2); border-color: var(--px-border); }
+.speed-row.active { background: rgba(45, 212, 191, 0.08); border-color: var(--px-border-teal); }
+.speed-row:focus-visible { outline: 2px solid var(--accent-teal-soft); outline-offset: 1px; }
+.speed-row-zip { font-family: var(--font-mono); font-weight: 600; }
+.speed-row-county { font-size: 12.5px; color: var(--text-muted); }
+.speed-row-pct { font-family: var(--font-mono); font-size: 13px; text-align: right; }
+.speed-row .badge { justify-self: start; }
+
+@media (max-width: 640px) {
+  .speed-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .speed-gauge { align-items: flex-start; text-align: left; }
+  .speed-row { grid-template-columns: 56px minmax(40px, 1fr) 40px 96px; }
+  .speed-row-county { display: none; }
+  .speed-search { width: 100%; }
+  .speed-search .pixel-input { flex: 1; width: auto; }
+}

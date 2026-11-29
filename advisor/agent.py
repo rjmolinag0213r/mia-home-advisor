@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import llm
-from advisor import guardrails, retrieval, tools
+from advisor import guardrails, market_speed, retrieval, tools
 from audit import gates, golden, llm_assist
 
 SYSTEM_PROMPT = Path(__file__).with_name("system_prompt.md").read_text(encoding="utf-8")
@@ -219,6 +219,10 @@ class Advisor:
                           "off_topic": True}
             self.history += [{"role": "user", "content": message}, {"role": "assistant", "content": OFF_TOPIC_REPLY}]
             return OFF_TOPIC_REPLY
+        # Market Speed: "How fast do homes sell in 33127?" → the ZIP forecast becomes source [1].
+        speed_zip = market_speed.find_zip(message) if market_speed.QUESTION.search(message) else None
+        if speed_zip and not extra_sources and (speed_src := market_speed.source_for_zip(speed_zip)):
+            extra_sources, intent = [speed_src], "market_stats"
         if intent == "process" and self._last_intent in ("neighborhood_compare", "affordability_math"):
             intent = self._last_intent
         elif intent == "process" and search_query != message and self._last_intent == "legal":
@@ -373,6 +377,13 @@ class Advisor:
         if guardrails.fair_housing_query(message):
             self.trace["steps"].append({"state": "composing", "label": "Fair Housing guardrail redirect"})
             return f"{guardrails.FH_REDIRECT} {DISCLAIMER_TEXT}"
+
+        # 1b. Market Speed forecast for a ZIP code (source [1], added in ask()).
+        if sources and sources[0].get("source_id") == market_speed.SOURCE_ID:
+            entry = market_speed.lookup(sources[0].get("section", "").replace("ZIP ", ""))
+            if entry.get("found"):
+                self.trace["steps"].append({"state": "composing", "label": "Reading the Market Speed forecast"})
+                return market_speed.offline_answer(entry, 1, DISCLAIMER_TEXT)
 
         # 2. MLS members-only data (other off-topic questions never reach this point; see _off_topic)
         if "mls" in low or "listing history" in low or (intent == "out_of_scope" and ON_TOPIC.search(message)):

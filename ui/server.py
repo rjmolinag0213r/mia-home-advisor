@@ -25,7 +25,7 @@ from pathlib import Path
 import config
 import llm
 from advisor import agent as advisor_agent
-from advisor import guardrails, parcels, photo, property_lookup, retrieval, tools
+from advisor import guardrails, market_speed, parcels, photo, property_lookup, retrieval, tools
 from audit import gates, golden, llm_assist, pipeline, review_cli
 from ingest import discover
 from manifest.validate import load_sources, validate
@@ -120,6 +120,7 @@ def source_names() -> dict[str, str]:
     """Readable names for source ids (e.g. freddie_pmms → "Freddie Mac PMMS …"), shown to buyers."""
     names = {s["id"]: s.get("name") or s["id"] for s in load_sources()}
     names.update(parcels.SOURCE_NAMES)  # property lookup: county record / sample lot / buyer's photo
+    names.update(market_speed.SOURCE_NAMES)  # Market Speed tab: Redfin data + our ZIP forecast model
     return names
 
 
@@ -296,6 +297,15 @@ def handle_api_get(path: str, query: dict[str, list[str]], root: Path | None = N
     if path == "/api/public":
         return 200, build_public_info(root)
 
+    if path == "/api/market-speed":
+        # ?zip=33127 → one ZIP code's forecast; no zip → every ZIP code plus the model card.
+        zip_code = (query.get("zip") or [""])[0].strip()
+        if zip_code:
+            if not market_speed.ZIP_RE.fullmatch(zip_code):
+                return 400, {"error": "Type a 5-digit South Florida ZIP code, like 33127."}
+            return 200, market_speed.lookup(zip_code)
+        return 200, market_speed.overview()
+
     if path == "/api/overview":
         return 200, build_overview(root)
 
@@ -432,10 +442,17 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
                             if not gates.INJECTION.search(c["text"])]
             if len(prop_sources) < 2:
                 observed = None  # photo notes dropped (e.g. text in the photo tried to give instructions)
+            # The lot's ZIP code adds the Market Speed forecast as one more source (when we have it).
+            speed = market_speed.lookup((cand.get("record") or {}).get("zip") or "")
+            if speed.get("found"):
+                prop_sources.append(market_speed.source(speed))
             extra_sources = prop_sources + (extra_sources or [])
             if not llm.available():
                 answer = property_lookup.offline_answer(cand, observed, advisor_agent.DISCLAIMER_TEXT,
                                                         advisor_agent.SAMPLE_NOTE)
+                if speed.get("found"):
+                    answer = market_speed.add_property_note(answer, speed, len(prop_sources),
+                                                            advisor_agent.DISCLAIMER_TEXT)
                 adv.trace = {"intent": "property_lookup", "sources": prop_sources, "tools": [],
                              "evidence": [message] + [c["text"] for c in prop_sources],
                              "steps": [{"state": "searching", "label": "Reading the county record"},

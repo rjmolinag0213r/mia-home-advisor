@@ -8,6 +8,10 @@ data/*
 !data/eval_baseline.json
 # Property photo lookup: real county records for the demo area (python run_pipeline.py --demo-parcels)
 !data/demo_parcels.geojson.gz
+!data/market_speed.json
+# Market Speed model: keep results JSON + figures, not empty scratch folders
+ml/market_speed/results/diagnostics/
+ml/market_speed/results/training_logs/
 *.db-journal
 
 # sources_local/ holds the 22 hand-made SAMPLE files (marked "sample": true in the manifest) — committed on purpose.

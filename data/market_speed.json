@@ -1,0 +1,8943 @@
+{
+ "source_id": "redfin_market_speed",
+ "source_name": "Redfin Housing Market Tracker (ZIP-level, single-family homes)",
+ "source_url": "https://www.redfin.com/news/data-center/",
+ "as_of": "2026-11-29",
+ "current_window": "Jul–Sep 2026",
+ "forecast_window": "Oct–Dec 2026",
+ "threshold_days": 75,
+ "model": {
+  "name": "Blend: LR + MLP + LSTM ensembles",
+  "feature_set": "extended",
+  "trained_on": "windows starting Jan 2024 – Jun 2025",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "seeds": 20,
+  "test_roc_auc_mar_apr_2026": 0.857,
+  "test_accuracy_mar_apr_2026": 0.749,
+  "test_ece_mar_apr_2026": 0.056,
+  "mean_test_roc_auc_3_periods": 0.838,
+  "project3_mlp_test_roc_auc": 0.836,
+  "project3_mlp_mean_test_roc_auc_3_periods": 0.815
+ },
+ "zip_count": 182,
+ "zips": {
+  "33004": {
+   "zip": "33004",
+   "county": "Broward",
+   "probability_fast": 0.165,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 584852.0,
+    "median_days_on_market": 144.0,
+    "homes_sold": 21.0,
+    "sale_to_list_pct": 96.2,
+    "months_of_supply": 8.4,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 32.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 123.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 144.0
+    }
+   ]
+  },
+  "33009": {
+   "zip": "33009",
+   "county": "Broward",
+   "probability_fast": 0.185,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 533365.0,
+    "median_days_on_market": 130.0,
+    "homes_sold": 25.0,
+    "sale_to_list_pct": 92.8,
+    "months_of_supply": 7.9,
+    "inventory": 63.0,
+    "pct_active_with_price_drops": 31.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 165.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 165.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 167.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 182.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 170.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 110.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 130.0
+    }
+   ]
+  },
+  "33010": {
+   "zip": "33010",
+   "county": "Miami-Dade",
+   "probability_fast": 0.718,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 534865.0,
+    "median_days_on_market": 67.0,
+    "homes_sold": 19.0,
+    "sale_to_list_pct": 95.2,
+    "months_of_supply": 5.8,
+    "inventory": 36.0,
+    "pct_active_with_price_drops": 28.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 67.0
+    }
+   ]
+  },
+  "33012": {
+   "zip": "33012",
+   "county": "Miami-Dade",
+   "probability_fast": 0.868,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 584852.0,
+    "median_days_on_market": 60.0,
+    "homes_sold": 42.0,
+    "sale_to_list_pct": 97.9,
+    "months_of_supply": 5.4,
+    "inventory": 74.0,
+    "pct_active_with_price_drops": 30.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 60.0
+    }
+   ]
+  },
+  "33013": {
+   "zip": "33013",
+   "county": "Miami-Dade",
+   "probability_fast": 0.615,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 569856.0,
+    "median_days_on_market": 78.0,
+    "homes_sold": 30.0,
+    "sale_to_list_pct": 95.6,
+    "months_of_supply": 7.0,
+    "inventory": 68.0,
+    "pct_active_with_price_drops": 24.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 78.0
+    }
+   ]
+  },
+  "33014": {
+   "zip": "33014",
+   "county": "Miami-Dade",
+   "probability_fast": 0.468,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 684827.0,
+    "median_days_on_market": 69.0,
+    "homes_sold": 21.0,
+    "sale_to_list_pct": 96.6,
+    "months_of_supply": 4.6,
+    "inventory": 32.0,
+    "pct_active_with_price_drops": 36.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 119.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 133.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 131.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 69.0
+    }
+   ]
+  },
+  "33015": {
+   "zip": "33015",
+   "county": "Miami-Dade",
+   "probability_fast": 0.732,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 644837.0,
+    "median_days_on_market": 50.0,
+    "homes_sold": 38.0,
+    "sale_to_list_pct": 97.4,
+    "months_of_supply": 4.9,
+    "inventory": 60.0,
+    "pct_active_with_price_drops": 28.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 50.0
+    }
+   ]
+  },
+  "33016": {
+   "zip": "33016",
+   "county": "Miami-Dade",
+   "probability_fast": 0.835,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 604847.0,
+    "median_days_on_market": 50.0,
+    "homes_sold": 22.0,
+    "sale_to_list_pct": 98.5,
+    "months_of_supply": 5.4,
+    "inventory": 40.0,
+    "pct_active_with_price_drops": 25.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 50.0
+    }
+   ]
+  },
+  "33018": {
+   "zip": "33018",
+   "county": "Miami-Dade",
+   "probability_fast": 0.912,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 684827.0,
+    "median_days_on_market": 74.0,
+    "homes_sold": 56.0,
+    "sale_to_list_pct": 97.0,
+    "months_of_supply": 5.0,
+    "inventory": 92.0,
+    "pct_active_with_price_drops": 28.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 74.0
+    }
+   ]
+  },
+  "33019": {
+   "zip": "33019",
+   "county": "Broward",
+   "probability_fast": 0.222,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1099723.0,
+    "median_days_on_market": 109.0,
+    "homes_sold": 36.0,
+    "sale_to_list_pct": 93.9,
+    "months_of_supply": 5.9,
+    "inventory": 69.0,
+    "pct_active_with_price_drops": 34.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 210.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 116.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 109.0
+    }
+   ]
+  },
+  "33020": {
+   "zip": "33020",
+   "county": "Broward",
+   "probability_fast": 0.204,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 491876.0,
+    "median_days_on_market": 75.0,
+    "homes_sold": 70.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 7.0,
+    "inventory": 160.0,
+    "pct_active_with_price_drops": 33.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 75.0
+    }
+   ]
+  },
+  "33021": {
+   "zip": "33021",
+   "county": "Broward",
+   "probability_fast": 0.748,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 636339.0,
+    "median_days_on_market": 78.0,
+    "homes_sold": 92.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 4.4,
+    "inventory": 131.0,
+    "pct_active_with_price_drops": 29.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 78.0
+    }
+   ]
+  },
+  "33023": {
+   "zip": "33023",
+   "county": "Broward",
+   "probability_fast": 0.977,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 479879.0,
+    "median_days_on_market": 51.0,
+    "homes_sold": 120.0,
+    "sale_to_list_pct": 98.7,
+    "months_of_supply": 4.8,
+    "inventory": 188.0,
+    "pct_active_with_price_drops": 24.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 60.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 51.0
+    }
+   ]
+  },
+  "33024": {
+   "zip": "33024",
+   "county": "Broward",
+   "probability_fast": 0.965,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 514870.0,
+    "median_days_on_market": 64.0,
+    "homes_sold": 134.0,
+    "sale_to_list_pct": 98.1,
+    "months_of_supply": 3.8,
+    "inventory": 165.0,
+    "pct_active_with_price_drops": 27.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 64.0
+    }
+   ]
+  },
+  "33025": {
+   "zip": "33025",
+   "county": "Broward",
+   "probability_fast": 0.871,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 549861.0,
+    "median_days_on_market": 61.0,
+    "homes_sold": 46.0,
+    "sale_to_list_pct": 98.6,
+    "months_of_supply": 5.2,
+    "inventory": 78.0,
+    "pct_active_with_price_drops": 25.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 61.0
+    }
+   ]
+  },
+  "33026": {
+   "zip": "33026",
+   "county": "Broward",
+   "probability_fast": 0.58,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 639839.0,
+    "median_days_on_market": 47.0,
+    "homes_sold": 60.0,
+    "sale_to_list_pct": 98.3,
+    "months_of_supply": 2.8,
+    "inventory": 56.0,
+    "pct_active_with_price_drops": 37.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 47.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 47.0
+    }
+   ]
+  },
+  "33027": {
+   "zip": "33027",
+   "county": "Broward",
+   "probability_fast": 0.819,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 717319.0,
+    "median_days_on_market": 77.0,
+    "homes_sold": 82.0,
+    "sale_to_list_pct": 97.8,
+    "months_of_supply": 4.9,
+    "inventory": 132.0,
+    "pct_active_with_price_drops": 30.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 77.0
+    }
+   ]
+  },
+  "33028": {
+   "zip": "33028",
+   "county": "Broward",
+   "probability_fast": 0.909,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 762308.0,
+    "median_days_on_market": 63.0,
+    "homes_sold": 55.0,
+    "sale_to_list_pct": 97.3,
+    "months_of_supply": 3.0,
+    "inventory": 54.0,
+    "pct_active_with_price_drops": 27.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 63.0
+    }
+   ]
+  },
+  "33029": {
+   "zip": "33029",
+   "county": "Broward",
+   "probability_fast": 0.853,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 779803.0,
+    "median_days_on_market": 66.0,
+    "homes_sold": 109.0,
+    "sale_to_list_pct": 97.5,
+    "months_of_supply": 4.5,
+    "inventory": 160.0,
+    "pct_active_with_price_drops": 27.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 66.0
+    }
+   ]
+  },
+  "33030": {
+   "zip": "33030",
+   "county": "Miami-Dade",
+   "probability_fast": 0.385,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 674825.0,
+    "median_days_on_market": 77.0,
+    "homes_sold": 63.0,
+    "sale_to_list_pct": 97.7,
+    "months_of_supply": 6.6,
+    "inventory": 136.0,
+    "pct_active_with_price_drops": 30.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 116.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 77.0
+    }
+   ]
+  },
+  "33031": {
+   "zip": "33031",
+   "county": "Miami-Dade",
+   "probability_fast": 0.229,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 870780.0,
+    "median_days_on_market": 108.0,
+    "homes_sold": 18.0,
+    "sale_to_list_pct": 92.5,
+    "months_of_supply": 9.8,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 32.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 178.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 128.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 108.0
+    }
+   ]
+  },
+  "33032": {
+   "zip": "33032",
+   "county": "Miami-Dade",
+   "probability_fast": 0.287,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 564858.0,
+    "median_days_on_market": 76.0,
+    "homes_sold": 88.0,
+    "sale_to_list_pct": 98.6,
+    "months_of_supply": 5.4,
+    "inventory": 155.0,
+    "pct_active_with_price_drops": 30.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 76.0
+    }
+   ]
+  },
+  "33033": {
+   "zip": "33033",
+   "county": "Miami-Dade",
+   "probability_fast": 0.397,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 499874.0,
+    "median_days_on_market": 75.0,
+    "homes_sold": 136.0,
+    "sale_to_list_pct": 97.8,
+    "months_of_supply": 5.0,
+    "inventory": 220.0,
+    "pct_active_with_price_drops": 31.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 75.0
+    }
+   ]
+  },
+  "33034": {
+   "zip": "33034",
+   "county": "Miami-Dade",
+   "probability_fast": 0.221,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 475880.0,
+    "median_days_on_market": 91.0,
+    "homes_sold": 39.0,
+    "sale_to_list_pct": 96.5,
+    "months_of_supply": 8.6,
+    "inventory": 109.0,
+    "pct_active_with_price_drops": 34.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 91.0
+    }
+   ]
+  },
+  "33035": {
+   "zip": "33035",
+   "county": "Miami-Dade",
+   "probability_fast": 0.458,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 516870.0,
+    "median_days_on_market": 67.0,
+    "homes_sold": 29.0,
+    "sale_to_list_pct": 98.8,
+    "months_of_supply": 6.1,
+    "inventory": 57.0,
+    "pct_active_with_price_drops": 25.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 67.0
+    }
+   ]
+  },
+  "33054": {
+   "zip": "33054",
+   "county": "Miami-Dade",
+   "probability_fast": 0.864,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 497874.0,
+    "median_days_on_market": 66.0,
+    "homes_sold": 58.0,
+    "sale_to_list_pct": 98.7,
+    "months_of_supply": 4.3,
+    "inventory": 83.0,
+    "pct_active_with_price_drops": 28.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 66.0
+    }
+   ]
+  },
+  "33055": {
+   "zip": "33055",
+   "county": "Miami-Dade",
+   "probability_fast": 0.959,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 566857.0,
+    "median_days_on_market": 50.0,
+    "homes_sold": 51.0,
+    "sale_to_list_pct": 97.6,
+    "months_of_supply": 3.5,
+    "inventory": 58.0,
+    "pct_active_with_price_drops": 30.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 38.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 50.0
+    }
+   ]
+  },
+  "33056": {
+   "zip": "33056",
+   "county": "Miami-Dade",
+   "probability_fast": 0.966,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 539864.0,
+    "median_days_on_market": 56.0,
+    "homes_sold": 54.0,
+    "sale_to_list_pct": 97.8,
+    "months_of_supply": 4.7,
+    "inventory": 83.0,
+    "pct_active_with_price_drops": 19.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 45.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 56.0
+    }
+   ]
+  },
+  "33060": {
+   "zip": "33060",
+   "county": "Broward",
+   "probability_fast": 0.498,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 562358.0,
+    "median_days_on_market": 73.0,
+    "homes_sold": 76.0,
+    "sale_to_list_pct": 96.2,
+    "months_of_supply": 3.9,
+    "inventory": 96.0,
+    "pct_active_with_price_drops": 27.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 123.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 73.0
+    }
+   ]
+  },
+  "33061": {
+   "zip": "33061",
+   "county": "Broward",
+   "probability_fast": 0.303,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 599749.0,
+    "median_days_on_market": 16.0,
+    "homes_sold": 1.0,
+    "sale_to_list_pct": 100.0,
+    "months_of_supply": 3.2,
+    "inventory": 1.0,
+    "pct_active_with_price_drops": null
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 16.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 16.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 16.0
+    }
+   ]
+  },
+  "33062": {
+   "zip": "33062",
+   "county": "Broward",
+   "probability_fast": 0.213,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1394648.0,
+    "median_days_on_market": 147.0,
+    "homes_sold": 44.0,
+    "sale_to_list_pct": 94.0,
+    "months_of_supply": 6.4,
+    "inventory": 92.0,
+    "pct_active_with_price_drops": 33.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 108.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 111.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 147.0
+    }
+   ]
+  },
+  "33063": {
+   "zip": "33063",
+   "county": "Broward",
+   "probability_fast": 0.901,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 446887.0,
+    "median_days_on_market": 63.0,
+    "homes_sold": 75.0,
+    "sale_to_list_pct": 98.0,
+    "months_of_supply": 4.9,
+    "inventory": 119.0,
+    "pct_active_with_price_drops": 34.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 63.0
+    }
+   ]
+  },
+  "33064": {
+   "zip": "33064",
+   "county": "Broward",
+   "probability_fast": 0.586,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 489377.0,
+    "median_days_on_market": 85.0,
+    "homes_sold": 125.0,
+    "sale_to_list_pct": 96.2,
+    "months_of_supply": 4.9,
+    "inventory": 198.0,
+    "pct_active_with_price_drops": 26.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 109.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 85.0
+    }
+   ]
+  },
+  "33065": {
+   "zip": "33065",
+   "county": "Broward",
+   "probability_fast": 0.935,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 614845.0,
+    "median_days_on_market": 53.0,
+    "homes_sold": 69.0,
+    "sale_to_list_pct": 97.2,
+    "months_of_supply": 3.7,
+    "inventory": 85.0,
+    "pct_active_with_price_drops": 24.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 53.0
+    }
+   ]
+  },
+  "33066": {
+   "zip": "33066",
+   "county": "Broward",
+   "probability_fast": 0.898,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 509871.0,
+    "median_days_on_market": 76.0,
+    "homes_sold": 30.0,
+    "sale_to_list_pct": 97.0,
+    "months_of_supply": 2.1,
+    "inventory": 20.0,
+    "pct_active_with_price_drops": 17.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 116.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 76.0
+    }
+   ]
+  },
+  "33067": {
+   "zip": "33067",
+   "county": "Broward",
+   "probability_fast": 0.753,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 919768.0,
+    "median_days_on_market": 52.0,
+    "homes_sold": 79.0,
+    "sale_to_list_pct": 96.9,
+    "months_of_supply": 3.5,
+    "inventory": 89.0,
+    "pct_active_with_price_drops": 30.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 52.0
+    }
+   ]
+  },
+  "33068": {
+   "zip": "33068",
+   "county": "Broward",
+   "probability_fast": 0.83,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 417895.0,
+    "median_days_on_market": 56.0,
+    "homes_sold": 57.0,
+    "sale_to_list_pct": 97.4,
+    "months_of_supply": 6.4,
+    "inventory": 120.0,
+    "pct_active_with_price_drops": 34.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 56.0
+    }
+   ]
+  },
+  "33069": {
+   "zip": "33069",
+   "county": "Broward",
+   "probability_fast": 0.14,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 439889.0,
+    "median_days_on_market": 85.0,
+    "homes_sold": 18.0,
+    "sale_to_list_pct": 98.9,
+    "months_of_supply": 5.4,
+    "inventory": 32.0,
+    "pct_active_with_price_drops": 43.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 120.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 112.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 85.0
+    }
+   ]
+  },
+  "33071": {
+   "zip": "33071",
+   "county": "Broward",
+   "probability_fast": 0.89,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 724817.0,
+    "median_days_on_market": 61.0,
+    "homes_sold": 92.0,
+    "sale_to_list_pct": 97.0,
+    "months_of_supply": 3.0,
+    "inventory": 91.0,
+    "pct_active_with_price_drops": 29.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 61.0
+    }
+   ]
+  },
+  "33073": {
+   "zip": "33073",
+   "county": "Broward",
+   "probability_fast": 0.665,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 626842.0,
+    "median_days_on_market": 54.0,
+    "homes_sold": 45.0,
+    "sale_to_list_pct": 98.6,
+    "months_of_supply": 3.7,
+    "inventory": 55.0,
+    "pct_active_with_price_drops": 32.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 54.0
+    }
+   ]
+  },
+  "33076": {
+   "zip": "33076",
+   "county": "Broward",
+   "probability_fast": 0.888,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1076728.0,
+    "median_days_on_market": 55.0,
+    "homes_sold": 195.0,
+    "sale_to_list_pct": 97.0,
+    "months_of_supply": 2.7,
+    "inventory": 173.0,
+    "pct_active_with_price_drops": 29.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 55.0
+    }
+   ]
+  },
+  "33124": {
+   "zip": "33124",
+   "county": "Miami-Dade",
+   "probability_fast": 0.059,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 11047213.0,
+    "median_days_on_market": 203.0,
+    "homes_sold": 8.0,
+    "sale_to_list_pct": 92.4,
+    "months_of_supply": 5.2,
+    "inventory": 14.0,
+    "pct_active_with_price_drops": 11.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 39.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 464.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 464.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 464.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 273.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 315.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 209.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 203.0
+    }
+   ]
+  },
+  "33125": {
+   "zip": "33125",
+   "county": "Miami-Dade",
+   "probability_fast": 0.285,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 629841.0,
+    "median_days_on_market": 48.0,
+    "homes_sold": 12.0,
+    "sale_to_list_pct": 94.2,
+    "months_of_supply": 10.7,
+    "inventory": 43.0,
+    "pct_active_with_price_drops": 27.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 115.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 48.0
+    }
+   ]
+  },
+  "33126": {
+   "zip": "33126",
+   "county": "Miami-Dade",
+   "probability_fast": 0.71,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 595350.0,
+    "median_days_on_market": 34.0,
+    "homes_sold": 12.0,
+    "sale_to_list_pct": 96.5,
+    "months_of_supply": 5.1,
+    "inventory": 20.0,
+    "pct_active_with_price_drops": 21.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 48.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 34.0
+    }
+   ]
+  },
+  "33127": {
+   "zip": "33127",
+   "county": "Miami-Dade",
+   "probability_fast": 0.158,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 599849.0,
+    "median_days_on_market": 92.0,
+    "homes_sold": 32.0,
+    "sale_to_list_pct": 95.0,
+    "months_of_supply": 9.0,
+    "inventory": 93.0,
+    "pct_active_with_price_drops": 28.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 111.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 92.0
+    }
+   ]
+  },
+  "33129": {
+   "zip": "33129",
+   "county": "Miami-Dade",
+   "probability_fast": 0.559,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 2189448.0,
+    "median_days_on_market": 57.0,
+    "homes_sold": 11.0,
+    "sale_to_list_pct": 95.2,
+    "months_of_supply": 6.7,
+    "inventory": 25.0,
+    "pct_active_with_price_drops": 16.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 232.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 57.0
+    }
+   ]
+  },
+  "33130": {
+   "zip": "33130",
+   "county": "Miami-Dade",
+   "probability_fast": 0.646,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 714820.0,
+    "median_days_on_market": 308.0,
+    "homes_sold": 1.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 22.5,
+    "inventory": 8.0,
+    "pct_active_with_price_drops": 49.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 4.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 4.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 4.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 3.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 3.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 3.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 308.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 308.0
+    }
+   ]
+  },
+  "33131": {
+   "zip": "33131",
+   "county": "Miami-Dade",
+   "probability_fast": 0.833,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 2549357.0,
+    "median_days_on_market": 182.0,
+    "homes_sold": 1.0,
+    "sale_to_list_pct": 88.1,
+    "months_of_supply": null,
+    "inventory": null,
+    "pct_active_with_price_drops": 49.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 4.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 4.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 182.0
+    }
+   ]
+  },
+  "33133": {
+   "zip": "33133",
+   "county": "Miami-Dade",
+   "probability_fast": 0.251,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 2789296.0,
+    "median_days_on_market": 127.0,
+    "homes_sold": 70.0,
+    "sale_to_list_pct": 94.3,
+    "months_of_supply": 4.7,
+    "inventory": 107.0,
+    "pct_active_with_price_drops": 21.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 122.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 108.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 127.0
+    }
+   ]
+  },
+  "33134": {
+   "zip": "33134",
+   "county": "Miami-Dade",
+   "probability_fast": 0.693,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1314668.0,
+    "median_days_on_market": 66.0,
+    "homes_sold": 58.0,
+    "sale_to_list_pct": 95.2,
+    "months_of_supply": 4.9,
+    "inventory": 93.0,
+    "pct_active_with_price_drops": 28.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 66.0
+    }
+   ]
+  },
+  "33135": {
+   "zip": "33135",
+   "county": "Miami-Dade",
+   "probability_fast": 0.142,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 644837.0,
+    "median_days_on_market": 74.0,
+    "homes_sold": 17.0,
+    "sale_to_list_pct": 96.4,
+    "months_of_supply": 7.2,
+    "inventory": 41.0,
+    "pct_active_with_price_drops": 43.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 74.0
+    }
+   ]
+  },
+  "33137": {
+   "zip": "33137",
+   "county": "Miami-Dade",
+   "probability_fast": 0.21,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1649584.0,
+    "median_days_on_market": 100.0,
+    "homes_sold": 17.0,
+    "sale_to_list_pct": 94.3,
+    "months_of_supply": 6.1,
+    "inventory": 34.0,
+    "pct_active_with_price_drops": 24.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 136.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 140.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 136.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 122.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 108.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 100.0
+    }
+   ]
+  },
+  "33138": {
+   "zip": "33138",
+   "county": "Miami-Dade",
+   "probability_fast": 0.433,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1467130.0,
+    "median_days_on_market": 90.0,
+    "homes_sold": 65.0,
+    "sale_to_list_pct": 93.3,
+    "months_of_supply": 5.3,
+    "inventory": 113.0,
+    "pct_active_with_price_drops": 25.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 131.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 122.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 156.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 131.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 115.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 90.0
+    }
+   ]
+  },
+  "33139": {
+   "zip": "33139",
+   "county": "Miami-Dade",
+   "probability_fast": 0.298,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 7795034.0,
+    "median_days_on_market": 109.0,
+    "homes_sold": 25.0,
+    "sale_to_list_pct": 89.8,
+    "months_of_supply": 5.1,
+    "inventory": 41.0,
+    "pct_active_with_price_drops": 17.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 121.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 121.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 110.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 195.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 195.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 194.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 109.0
+    }
+   ]
+  },
+  "33140": {
+   "zip": "33140",
+   "county": "Miami-Dade",
+   "probability_fast": 0.092,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 2474376.0,
+    "median_days_on_market": 124.0,
+    "homes_sold": 19.0,
+    "sale_to_list_pct": 91.7,
+    "months_of_supply": 10.7,
+    "inventory": 68.0,
+    "pct_active_with_price_drops": 21.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 186.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 135.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 133.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 137.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 153.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 155.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 137.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 124.0
+    }
+   ]
+  },
+  "33141": {
+   "zip": "33141",
+   "county": "Miami-Dade",
+   "probability_fast": 0.119,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 2949256.0,
+    "median_days_on_market": 209.0,
+    "homes_sold": 17.0,
+    "sale_to_list_pct": 90.4,
+    "months_of_supply": 10.0,
+    "inventory": 57.0,
+    "pct_active_with_price_drops": 26.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 140.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 123.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 123.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 163.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 209.0
+    }
+   ]
+  },
+  "33142": {
+   "zip": "33142",
+   "county": "Miami-Dade",
+   "probability_fast": 0.8,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 434890.0,
+    "median_days_on_market": 58.0,
+    "homes_sold": 46.0,
+    "sale_to_list_pct": 95.2,
+    "months_of_supply": 6.4,
+    "inventory": 96.0,
+    "pct_active_with_price_drops": 26.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 48.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 58.0
+    }
+   ]
+  },
+  "33143": {
+   "zip": "33143",
+   "county": "Miami-Dade",
+   "probability_fast": 0.438,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1949508.0,
+    "median_days_on_market": 73.0,
+    "homes_sold": 50.0,
+    "sale_to_list_pct": 94.3,
+    "months_of_supply": 6.3,
+    "inventory": 103.0,
+    "pct_active_with_price_drops": 23.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 118.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 111.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 128.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 73.0
+    }
+   ]
+  },
+  "33144": {
+   "zip": "33144",
+   "county": "Miami-Dade",
+   "probability_fast": 0.68,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 654835.0,
+    "median_days_on_market": 94.0,
+    "homes_sold": 26.0,
+    "sale_to_list_pct": 96.8,
+    "months_of_supply": 4.8,
+    "inventory": 40.0,
+    "pct_active_with_price_drops": 30.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 94.0
+    }
+   ]
+  },
+  "33145": {
+   "zip": "33145",
+   "county": "Miami-Dade",
+   "probability_fast": 0.77,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 929765.0,
+    "median_days_on_market": 98.0,
+    "homes_sold": 34.0,
+    "sale_to_list_pct": 96.6,
+    "months_of_supply": 5.4,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 24.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 98.0
+    }
+   ]
+  },
+  "33146": {
+   "zip": "33146",
+   "county": "Miami-Dade",
+   "probability_fast": 0.794,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 2374401.0,
+    "median_days_on_market": 70.0,
+    "homes_sold": 21.0,
+    "sale_to_list_pct": 96.3,
+    "months_of_supply": 5.1,
+    "inventory": 35.0,
+    "pct_active_with_price_drops": 21.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 47.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 42.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 45.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 32.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 70.0
+    }
+   ]
+  },
+  "33147": {
+   "zip": "33147",
+   "county": "Miami-Dade",
+   "probability_fast": 0.865,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 484878.0,
+    "median_days_on_market": 55.0,
+    "homes_sold": 68.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 4.0,
+    "inventory": 90.0,
+    "pct_active_with_price_drops": 24.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 55.0
+    }
+   ]
+  },
+  "33149": {
+   "zip": "33149",
+   "county": "Miami-Dade",
+   "probability_fast": 0.137,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 5059036.0,
+    "median_days_on_market": 182.0,
+    "homes_sold": 12.0,
+    "sale_to_list_pct": 91.9,
+    "months_of_supply": 8.0,
+    "inventory": 32.0,
+    "pct_active_with_price_drops": 13.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 183.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 207.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 189.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 177.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 182.0
+    }
+   ]
+  },
+  "33150": {
+   "zip": "33150",
+   "county": "Miami-Dade",
+   "probability_fast": 0.492,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 592401.0,
+    "median_days_on_market": 79.0,
+    "homes_sold": 31.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 6.5,
+    "inventory": 65.0,
+    "pct_active_with_price_drops": 29.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 79.0
+    }
+   ]
+  },
+  "33154": {
+   "zip": "33154",
+   "county": "Miami-Dade",
+   "probability_fast": 0.815,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1541611.0,
+    "median_days_on_market": 119.0,
+    "homes_sold": 12.0,
+    "sale_to_list_pct": 92.0,
+    "months_of_supply": 5.6,
+    "inventory": 23.0,
+    "pct_active_with_price_drops": 9.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 109.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 108.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 119.0
+    }
+   ]
+  },
+  "33155": {
+   "zip": "33155",
+   "county": "Miami-Dade",
+   "probability_fast": 0.852,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 852285.0,
+    "median_days_on_market": 58.0,
+    "homes_sold": 59.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 5.2,
+    "inventory": 101.0,
+    "pct_active_with_price_drops": 26.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 58.0
+    }
+   ]
+  },
+  "33156": {
+   "zip": "33156",
+   "county": "Miami-Dade",
+   "probability_fast": 0.122,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 2849281.0,
+    "median_days_on_market": 88.0,
+    "homes_sold": 81.0,
+    "sale_to_list_pct": 94.6,
+    "months_of_supply": 6.3,
+    "inventory": 165.0,
+    "pct_active_with_price_drops": 25.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 88.0
+    }
+   ]
+  },
+  "33157": {
+   "zip": "33157",
+   "county": "Miami-Dade",
+   "probability_fast": 0.78,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 699823.0,
+    "median_days_on_market": 69.0,
+    "homes_sold": 138.0,
+    "sale_to_list_pct": 96.5,
+    "months_of_supply": 4.9,
+    "inventory": 219.0,
+    "pct_active_with_price_drops": 29.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 69.0
+    }
+   ]
+  },
+  "33158": {
+   "zip": "33158",
+   "county": "Miami-Dade",
+   "probability_fast": 0.512,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1362156.0,
+    "median_days_on_market": 52.0,
+    "homes_sold": 25.0,
+    "sale_to_list_pct": 95.0,
+    "months_of_supply": 2.8,
+    "inventory": 23.0,
+    "pct_active_with_price_drops": 29.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 146.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 127.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 122.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 118.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 52.0
+    }
+   ]
+  },
+  "33160": {
+   "zip": "33160",
+   "county": "Miami-Dade",
+   "probability_fast": 0.02,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 4748802.0,
+    "median_days_on_market": 248.0,
+    "homes_sold": 15.0,
+    "sale_to_list_pct": 92.5,
+    "months_of_supply": 11.8,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 24.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 329.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 273.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 247.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 183.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 189.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 228.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 248.0
+    }
+   ]
+  },
+  "33161": {
+   "zip": "33161",
+   "county": "Miami-Dade",
+   "probability_fast": 0.702,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 699823.0,
+    "median_days_on_market": 59.0,
+    "homes_sold": 54.0,
+    "sale_to_list_pct": 95.7,
+    "months_of_supply": 5.7,
+    "inventory": 101.0,
+    "pct_active_with_price_drops": 31.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 59.0
+    }
+   ]
+  },
+  "33162": {
+   "zip": "33162",
+   "county": "Miami-Dade",
+   "probability_fast": 0.763,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 502373.0,
+    "median_days_on_market": 60.0,
+    "homes_sold": 53.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 6.2,
+    "inventory": 107.0,
+    "pct_active_with_price_drops": 23.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 60.0
+    }
+   ]
+  },
+  "33165": {
+   "zip": "33165",
+   "county": "Miami-Dade",
+   "probability_fast": 0.85,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 699823.0,
+    "median_days_on_market": 60.0,
+    "homes_sold": 74.0,
+    "sale_to_list_pct": 95.0,
+    "months_of_supply": 4.3,
+    "inventory": 103.0,
+    "pct_active_with_price_drops": 37.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 48.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 42.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 47.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 60.0
+    }
+   ]
+  },
+  "33166": {
+   "zip": "33166",
+   "county": "Miami-Dade",
+   "probability_fast": 0.833,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 862282.0,
+    "median_days_on_market": 72.0,
+    "homes_sold": 35.0,
+    "sale_to_list_pct": 95.4,
+    "months_of_supply": 4.3,
+    "inventory": 48.0,
+    "pct_active_with_price_drops": 19.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 72.0
+    }
+   ]
+  },
+  "33167": {
+   "zip": "33167",
+   "county": "Miami-Dade",
+   "probability_fast": 0.432,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 499874.0,
+    "median_days_on_market": 122.0,
+    "homes_sold": 30.0,
+    "sale_to_list_pct": 97.8,
+    "months_of_supply": 6.3,
+    "inventory": 61.0,
+    "pct_active_with_price_drops": 36.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 120.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 125.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 111.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 122.0
+    }
+   ]
+  },
+  "33168": {
+   "zip": "33168",
+   "county": "Miami-Dade",
+   "probability_fast": 0.743,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 517320.0,
+    "median_days_on_market": 79.0,
+    "homes_sold": 55.0,
+    "sale_to_list_pct": 95.6,
+    "months_of_supply": 3.9,
+    "inventory": 70.0,
+    "pct_active_with_price_drops": 28.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 79.0
+    }
+   ]
+  },
+  "33169": {
+   "zip": "33169",
+   "county": "Miami-Dade",
+   "probability_fast": 0.849,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 499874.0,
+    "median_days_on_market": 62.0,
+    "homes_sold": 42.0,
+    "sale_to_list_pct": 96.9,
+    "months_of_supply": 4.6,
+    "inventory": 63.0,
+    "pct_active_with_price_drops": 35.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 62.0
+    }
+   ]
+  },
+  "33170": {
+   "zip": "33170",
+   "county": "Miami-Dade",
+   "probability_fast": 0.679,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 604847.0,
+    "median_days_on_market": 70.0,
+    "homes_sold": 32.0,
+    "sale_to_list_pct": 97.5,
+    "months_of_supply": 6.1,
+    "inventory": 63.0,
+    "pct_active_with_price_drops": 18.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 45.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 70.0
+    }
+   ]
+  },
+  "33172": {
+   "zip": "33172",
+   "county": "Miami-Dade",
+   "probability_fast": 0.679,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 947261.0,
+    "median_days_on_market": 100.0,
+    "homes_sold": 6.0,
+    "sale_to_list_pct": 96.8,
+    "months_of_supply": 6.4,
+    "inventory": 13.0,
+    "pct_active_with_price_drops": 9.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 135.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 25.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 46.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 39.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 43.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 43.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 100.0
+    }
+   ]
+  },
+  "33173": {
+   "zip": "33173",
+   "county": "Miami-Dade",
+   "probability_fast": 0.877,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 854784.0,
+    "median_days_on_market": 59.0,
+    "homes_sold": 29.0,
+    "sale_to_list_pct": 95.3,
+    "months_of_supply": 5.1,
+    "inventory": 47.0,
+    "pct_active_with_price_drops": 26.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 59.0
+    }
+   ]
+  },
+  "33174": {
+   "zip": "33174",
+   "county": "Miami-Dade",
+   "probability_fast": 0.964,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 694825.0,
+    "median_days_on_market": 37.0,
+    "homes_sold": 16.0,
+    "sale_to_list_pct": 97.3,
+    "months_of_supply": 4.2,
+    "inventory": 23.0,
+    "pct_active_with_price_drops": 22.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 37.0
+    }
+   ]
+  },
+  "33175": {
+   "zip": "33175",
+   "county": "Miami-Dade",
+   "probability_fast": 0.739,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 791800.0,
+    "median_days_on_market": 47.0,
+    "homes_sold": 55.0,
+    "sale_to_list_pct": 96.9,
+    "months_of_supply": 5.1,
+    "inventory": 92.0,
+    "pct_active_with_price_drops": 30.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 47.0
+    }
+   ]
+  },
+  "33176": {
+   "zip": "33176",
+   "county": "Miami-Dade",
+   "probability_fast": 0.763,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1107471.0,
+    "median_days_on_market": 63.0,
+    "homes_sold": 84.0,
+    "sale_to_list_pct": 95.4,
+    "months_of_supply": 3.3,
+    "inventory": 91.0,
+    "pct_active_with_price_drops": 29.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 63.0
+    }
+   ]
+  },
+  "33177": {
+   "zip": "33177",
+   "county": "Miami-Dade",
+   "probability_fast": 0.614,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 610746.0,
+    "median_days_on_market": 71.0,
+    "homes_sold": 72.0,
+    "sale_to_list_pct": 98.2,
+    "months_of_supply": 6.2,
+    "inventory": 146.0,
+    "pct_active_with_price_drops": 37.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 71.0
+    }
+   ]
+  },
+  "33178": {
+   "zip": "33178",
+   "county": "Miami-Dade",
+   "probability_fast": 0.249,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 982252.0,
+    "median_days_on_market": 74.0,
+    "homes_sold": 47.0,
+    "sale_to_list_pct": 96.3,
+    "months_of_supply": 6.3,
+    "inventory": 96.0,
+    "pct_active_with_price_drops": 37.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 74.0
+    }
+   ]
+  },
+  "33179": {
+   "zip": "33179",
+   "county": "Miami-Dade",
+   "probability_fast": 0.347,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 842288.0,
+    "median_days_on_market": 81.0,
+    "homes_sold": 33.0,
+    "sale_to_list_pct": 96.3,
+    "months_of_supply": 8.2,
+    "inventory": 88.0,
+    "pct_active_with_price_drops": 26.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 81.0
+    }
+   ]
+  },
+  "33180": {
+   "zip": "33180",
+   "county": "Miami-Dade",
+   "probability_fast": 0.226,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1324666.0,
+    "median_days_on_market": 91.0,
+    "homes_sold": 15.0,
+    "sale_to_list_pct": 92.7,
+    "months_of_supply": 8.2,
+    "inventory": 41.0,
+    "pct_active_with_price_drops": 36.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 122.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 161.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 156.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 47.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 91.0
+    }
+   ]
+  },
+  "33181": {
+   "zip": "33181",
+   "county": "Miami-Dade",
+   "probability_fast": 0.123,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 3269175.0,
+    "median_days_on_market": 150.0,
+    "homes_sold": 20.0,
+    "sale_to_list_pct": 91.2,
+    "months_of_supply": 6.9,
+    "inventory": 46.0,
+    "pct_active_with_price_drops": 30.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 109.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 111.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 114.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 135.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 150.0
+    }
+   ]
+  },
+  "33182": {
+   "zip": "33182",
+   "county": "Miami-Dade",
+   "probability_fast": 0.853,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 724817.0,
+    "median_days_on_market": 75.0,
+    "homes_sold": 16.0,
+    "sale_to_list_pct": 96.2,
+    "months_of_supply": 3.8,
+    "inventory": 20.0,
+    "pct_active_with_price_drops": 32.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 115.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 112.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 115.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 75.0
+    }
+   ]
+  },
+  "33183": {
+   "zip": "33183",
+   "county": "Miami-Dade",
+   "probability_fast": 0.628,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 704822.0,
+    "median_days_on_market": 66.0,
+    "homes_sold": 20.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 3.7,
+    "inventory": 25.0,
+    "pct_active_with_price_drops": 36.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 40.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 41.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 66.0
+    }
+   ]
+  },
+  "33184": {
+   "zip": "33184",
+   "county": "Miami-Dade",
+   "probability_fast": 0.759,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 715320.0,
+    "median_days_on_market": 32.0,
+    "homes_sold": 18.0,
+    "sale_to_list_pct": 97.9,
+    "months_of_supply": 5.4,
+    "inventory": 32.0,
+    "pct_active_with_price_drops": 38.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 43.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 32.0
+    }
+   ]
+  },
+  "33185": {
+   "zip": "33185",
+   "county": "Miami-Dade",
+   "probability_fast": 0.758,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 744812.0,
+    "median_days_on_market": 77.0,
+    "homes_sold": 35.0,
+    "sale_to_list_pct": 97.0,
+    "months_of_supply": 4.9,
+    "inventory": 56.0,
+    "pct_active_with_price_drops": 28.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 77.0
+    }
+   ]
+  },
+  "33186": {
+   "zip": "33186",
+   "county": "Miami-Dade",
+   "probability_fast": 0.858,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 643338.0,
+    "median_days_on_market": 75.0,
+    "homes_sold": 80.0,
+    "sale_to_list_pct": 97.3,
+    "months_of_supply": 3.7,
+    "inventory": 96.0,
+    "pct_active_with_price_drops": 29.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 75.0
+    }
+   ]
+  },
+  "33187": {
+   "zip": "33187",
+   "county": "Miami-Dade",
+   "probability_fast": 0.257,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 798799.0,
+    "median_days_on_market": 94.0,
+    "homes_sold": 32.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 6.3,
+    "inventory": 65.0,
+    "pct_active_with_price_drops": 35.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 136.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 94.0
+    }
+   ]
+  },
+  "33189": {
+   "zip": "33189",
+   "county": "Miami-Dade",
+   "probability_fast": 0.812,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 609846.0,
+    "median_days_on_market": 64.0,
+    "homes_sold": 42.0,
+    "sale_to_list_pct": 97.4,
+    "months_of_supply": 5.8,
+    "inventory": 79.0,
+    "pct_active_with_price_drops": 32.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 64.0
+    }
+   ]
+  },
+  "33190": {
+   "zip": "33190",
+   "county": "Miami-Dade",
+   "probability_fast": 0.934,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 513371.0,
+    "median_days_on_market": 58.0,
+    "homes_sold": 20.0,
+    "sale_to_list_pct": 99.3,
+    "months_of_supply": 3.7,
+    "inventory": 25.0,
+    "pct_active_with_price_drops": 20.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 58.0
+    }
+   ]
+  },
+  "33193": {
+   "zip": "33193",
+   "county": "Miami-Dade",
+   "probability_fast": 0.812,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 689826.0,
+    "median_days_on_market": 46.0,
+    "homes_sold": 34.0,
+    "sale_to_list_pct": 97.5,
+    "months_of_supply": 5.4,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 30.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 46.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 44.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 42.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 46.0
+    }
+   ]
+  },
+  "33194": {
+   "zip": "33194",
+   "county": "Miami-Dade",
+   "probability_fast": 0.274,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 734815.0,
+    "median_days_on_market": 71.0,
+    "homes_sold": 5.0,
+    "sale_to_list_pct": 92.3,
+    "months_of_supply": 4.5,
+    "inventory": 8.0,
+    "pct_active_with_price_drops": 31.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 45.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 45.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 198.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 171.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 71.0
+    }
+   ]
+  },
+  "33196": {
+   "zip": "33196",
+   "county": "Miami-Dade",
+   "probability_fast": 0.579,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 674830.0,
+    "median_days_on_market": 70.0,
+    "homes_sold": 54.0,
+    "sale_to_list_pct": 97.7,
+    "months_of_supply": 5.7,
+    "inventory": 101.0,
+    "pct_active_with_price_drops": 27.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 70.0
+    }
+   ]
+  },
+  "33301": {
+   "zip": "33301",
+   "county": "Broward",
+   "probability_fast": 0.117,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 3549105.0,
+    "median_days_on_market": 126.0,
+    "homes_sold": 30.0,
+    "sale_to_list_pct": 93.6,
+    "months_of_supply": 9.2,
+    "inventory": 89.0,
+    "pct_active_with_price_drops": 34.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 146.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 125.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 110.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 135.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 112.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 126.0
+    }
+   ]
+  },
+  "33304": {
+   "zip": "33304",
+   "county": "Broward",
+   "probability_fast": 0.217,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 899773.0,
+    "median_days_on_market": 99.0,
+    "homes_sold": 36.0,
+    "sale_to_list_pct": 93.6,
+    "months_of_supply": 5.8,
+    "inventory": 68.0,
+    "pct_active_with_price_drops": 34.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 137.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 129.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 136.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 99.0
+    }
+   ]
+  },
+  "33305": {
+   "zip": "33305",
+   "county": "Broward",
+   "probability_fast": 0.133,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1512119.0,
+    "median_days_on_market": 97.0,
+    "homes_sold": 49.0,
+    "sale_to_list_pct": 94.0,
+    "months_of_supply": 7.4,
+    "inventory": 119.0,
+    "pct_active_with_price_drops": 32.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 139.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 118.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 112.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 97.0
+    }
+   ]
+  },
+  "33306": {
+   "zip": "33306",
+   "county": "Broward",
+   "probability_fast": 0.654,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1787049.0,
+    "median_days_on_market": 76.0,
+    "homes_sold": 12.0,
+    "sale_to_list_pct": 93.7,
+    "months_of_supply": 5.6,
+    "inventory": 23.0,
+    "pct_active_with_price_drops": 41.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 155.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 76.0
+    }
+   ]
+  },
+  "33308": {
+   "zip": "33308",
+   "county": "Broward",
+   "probability_fast": 0.313,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1024242.0,
+    "median_days_on_market": 55.0,
+    "homes_sold": 68.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 5.1,
+    "inventory": 115.0,
+    "pct_active_with_price_drops": 30.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 55.0
+    }
+   ]
+  },
+  "33309": {
+   "zip": "33309",
+   "county": "Broward",
+   "probability_fast": 0.781,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 472381.0,
+    "median_days_on_market": 69.0,
+    "homes_sold": 90.0,
+    "sale_to_list_pct": 97.6,
+    "months_of_supply": 3.5,
+    "inventory": 103.0,
+    "pct_active_with_price_drops": 28.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 114.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 114.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 69.0
+    }
+   ]
+  },
+  "33311": {
+   "zip": "33311",
+   "county": "Broward",
+   "probability_fast": 0.158,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 414895.0,
+    "median_days_on_market": 78.0,
+    "homes_sold": 126.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 6.1,
+    "inventory": 252.0,
+    "pct_active_with_price_drops": 35.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 78.0
+    }
+   ]
+  },
+  "33312": {
+   "zip": "33312",
+   "county": "Broward",
+   "probability_fast": 0.501,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 564858.0,
+    "median_days_on_market": 76.0,
+    "homes_sold": 100.0,
+    "sale_to_list_pct": 96.5,
+    "months_of_supply": 6.2,
+    "inventory": 201.0,
+    "pct_active_with_price_drops": 28.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 76.0
+    }
+   ]
+  },
+  "33313": {
+   "zip": "33313",
+   "county": "Broward",
+   "probability_fast": 0.483,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 454885.0,
+    "median_days_on_market": 63.0,
+    "homes_sold": 42.0,
+    "sale_to_list_pct": 98.3,
+    "months_of_supply": 5.7,
+    "inventory": 77.0,
+    "pct_active_with_price_drops": 28.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 63.0
+    }
+   ]
+  },
+  "33314": {
+   "zip": "33314",
+   "county": "Broward",
+   "probability_fast": 0.627,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 632340.0,
+    "median_days_on_market": 82.0,
+    "homes_sold": 37.0,
+    "sale_to_list_pct": 96.2,
+    "months_of_supply": 3.4,
+    "inventory": 41.0,
+    "pct_active_with_price_drops": 32.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 82.0
+    }
+   ]
+  },
+  "33315": {
+   "zip": "33315",
+   "county": "Broward",
+   "probability_fast": 0.373,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 644837.0,
+    "median_days_on_market": 121.0,
+    "homes_sold": 50.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 4.5,
+    "inventory": 73.0,
+    "pct_active_with_price_drops": 25.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 161.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 121.0
+    }
+   ]
+  },
+  "33316": {
+   "zip": "33316",
+   "county": "Broward",
+   "probability_fast": 0.088,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 2099470.0,
+    "median_days_on_market": 139.0,
+    "homes_sold": 21.0,
+    "sale_to_list_pct": 90.8,
+    "months_of_supply": 8.0,
+    "inventory": 56.0,
+    "pct_active_with_price_drops": 34.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 129.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 149.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 163.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 130.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 155.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 138.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 139.0
+    }
+   ]
+  },
+  "33317": {
+   "zip": "33317",
+   "county": "Broward",
+   "probability_fast": 0.752,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 684827.0,
+    "median_days_on_market": 52.0,
+    "homes_sold": 80.0,
+    "sale_to_list_pct": 97.5,
+    "months_of_supply": 4.0,
+    "inventory": 104.0,
+    "pct_active_with_price_drops": 32.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 52.0
+    }
+   ]
+  },
+  "33319": {
+   "zip": "33319",
+   "county": "Broward",
+   "probability_fast": 0.579,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 462383.0,
+    "median_days_on_market": 57.0,
+    "homes_sold": 78.0,
+    "sale_to_list_pct": 97.5,
+    "months_of_supply": 4.8,
+    "inventory": 122.0,
+    "pct_active_with_price_drops": 29.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 57.0
+    }
+   ]
+  },
+  "33321": {
+   "zip": "33321",
+   "county": "Broward",
+   "probability_fast": 0.704,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 379904.0,
+    "median_days_on_market": 73.0,
+    "homes_sold": 83.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 5.2,
+    "inventory": 141.0,
+    "pct_active_with_price_drops": 32.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 73.0
+    }
+   ]
+  },
+  "33322": {
+   "zip": "33322",
+   "county": "Broward",
+   "probability_fast": 0.952,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 521868.0,
+    "median_days_on_market": 58.0,
+    "homes_sold": 88.0,
+    "sale_to_list_pct": 97.9,
+    "months_of_supply": 3.3,
+    "inventory": 95.0,
+    "pct_active_with_price_drops": 26.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 58.0
+    }
+   ]
+  },
+  "33323": {
+   "zip": "33323",
+   "county": "Broward",
+   "probability_fast": 0.866,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 614845.0,
+    "median_days_on_market": 48.0,
+    "homes_sold": 48.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 3.8,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 26.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 48.0
+    }
+   ]
+  },
+  "33324": {
+   "zip": "33324",
+   "county": "Broward",
+   "probability_fast": 0.855,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 705572.0,
+    "median_days_on_market": 53.0,
+    "homes_sold": 69.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 3.2,
+    "inventory": 73.0,
+    "pct_active_with_price_drops": 28.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 108.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 53.0
+    }
+   ]
+  },
+  "33325": {
+   "zip": "33325",
+   "county": "Broward",
+   "probability_fast": 0.484,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 774805.0,
+    "median_days_on_market": 64.0,
+    "homes_sold": 48.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 5.3,
+    "inventory": 83.0,
+    "pct_active_with_price_drops": 34.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 64.0
+    }
+   ]
+  },
+  "33326": {
+   "zip": "33326",
+   "county": "Broward",
+   "probability_fast": 0.369,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 814794.0,
+    "median_days_on_market": 67.0,
+    "homes_sold": 66.0,
+    "sale_to_list_pct": 96.3,
+    "months_of_supply": 4.8,
+    "inventory": 103.0,
+    "pct_active_with_price_drops": 35.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 127.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 60.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 67.0
+    }
+   ]
+  },
+  "33327": {
+   "zip": "33327",
+   "county": "Broward",
+   "probability_fast": 0.211,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 999748.0,
+    "median_days_on_market": 95.0,
+    "homes_sold": 52.0,
+    "sale_to_list_pct": 95.4,
+    "months_of_supply": 4.5,
+    "inventory": 77.0,
+    "pct_active_with_price_drops": 38.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 110.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 129.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 114.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 95.0
+    }
+   ]
+  },
+  "33328": {
+   "zip": "33328",
+   "county": "Broward",
+   "probability_fast": 0.823,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 667832.0,
+    "median_days_on_market": 59.0,
+    "homes_sold": 83.0,
+    "sale_to_list_pct": 97.0,
+    "months_of_supply": 2.9,
+    "inventory": 79.0,
+    "pct_active_with_price_drops": 36.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 59.0
+    }
+   ]
+  },
+  "33330": {
+   "zip": "33330",
+   "county": "Broward",
+   "probability_fast": 0.83,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1679576.0,
+    "median_days_on_market": 72.0,
+    "homes_sold": 44.0,
+    "sale_to_list_pct": 94.5,
+    "months_of_supply": 3.9,
+    "inventory": 56.0,
+    "pct_active_with_price_drops": 24.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 141.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 104.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 72.0
+    }
+   ]
+  },
+  "33331": {
+   "zip": "33331",
+   "county": "Broward",
+   "probability_fast": 0.476,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 854784.0,
+    "median_days_on_market": 70.0,
+    "homes_sold": 57.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 4.3,
+    "inventory": 80.0,
+    "pct_active_with_price_drops": 32.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 119.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 144.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 117.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 70.0
+    }
+   ]
+  },
+  "33332": {
+   "zip": "33332",
+   "county": "Broward",
+   "probability_fast": 0.412,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1074729.0,
+    "median_days_on_market": 104.0,
+    "homes_sold": 23.0,
+    "sale_to_list_pct": 93.5,
+    "months_of_supply": 6.7,
+    "inventory": 51.0,
+    "pct_active_with_price_drops": 28.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 107.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 124.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 104.0
+    }
+   ]
+  },
+  "33334": {
+   "zip": "33334",
+   "county": "Broward",
+   "probability_fast": 0.393,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 599849.0,
+    "median_days_on_market": 77.0,
+    "homes_sold": 69.0,
+    "sale_to_list_pct": 96.5,
+    "months_of_supply": 5.8,
+    "inventory": 132.0,
+    "pct_active_with_price_drops": 37.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 77.0
+    }
+   ]
+  },
+  "33335": {
+   "zip": "33335",
+   "county": "Broward",
+   "probability_fast": 0.065,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 862982.0,
+    "median_days_on_market": 40.0,
+    "homes_sold": 1.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 3.2,
+    "inventory": 1.0,
+    "pct_active_with_price_drops": 99.2
+   },
+   "history": [
+    {
+     "window": "Mar–May 2025",
+     "days_on_market": 203.0
+    },
+    {
+     "window": "Apr–Jun 2025",
+     "days_on_market": 203.0
+    },
+    {
+     "window": "May–Jul 2025",
+     "days_on_market": 203.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 40.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 40.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 40.0
+    }
+   ]
+  },
+  "33351": {
+   "zip": "33351",
+   "county": "Broward",
+   "probability_fast": 0.886,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 527367.0,
+    "median_days_on_market": 55.0,
+    "homes_sold": 37.0,
+    "sale_to_list_pct": 97.9,
+    "months_of_supply": 3.1,
+    "inventory": 38.0,
+    "pct_active_with_price_drops": 23.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 55.0
+    }
+   ]
+  },
+  "33401": {
+   "zip": "33401",
+   "county": "Palm Beach",
+   "probability_fast": 0.449,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1474628.0,
+    "median_days_on_market": 92.0,
+    "homes_sold": 27.0,
+    "sale_to_list_pct": 90.9,
+    "months_of_supply": 5.3,
+    "inventory": 46.0,
+    "pct_active_with_price_drops": 19.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 92.0
+    }
+   ]
+  },
+  "33403": {
+   "zip": "33403",
+   "county": "Palm Beach",
+   "probability_fast": 0.918,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 524768.0,
+    "median_days_on_market": 56.0,
+    "homes_sold": 19.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 3.2,
+    "inventory": 20.0,
+    "pct_active_with_price_drops": 34.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 49.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 48.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 56.0
+    }
+   ]
+  },
+  "33404": {
+   "zip": "33404",
+   "county": "Palm Beach",
+   "probability_fast": 0.672,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 399399.0,
+    "median_days_on_market": 86.0,
+    "homes_sold": 41.0,
+    "sale_to_list_pct": 97.2,
+    "months_of_supply": 5.3,
+    "inventory": 71.0,
+    "pct_active_with_price_drops": 30.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 60.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 86.0
+    }
+   ]
+  },
+  "33405": {
+   "zip": "33405",
+   "county": "Palm Beach",
+   "probability_fast": 0.584,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1307170.0,
+    "median_days_on_market": 69.0,
+    "homes_sold": 67.0,
+    "sale_to_list_pct": 93.3,
+    "months_of_supply": 5.1,
+    "inventory": 111.0,
+    "pct_active_with_price_drops": 26.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 69.0
+    }
+   ]
+  },
+  "33406": {
+   "zip": "33406",
+   "county": "Palm Beach",
+   "probability_fast": 0.588,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 649836.0,
+    "median_days_on_market": 95.0,
+    "homes_sold": 30.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 4.6,
+    "inventory": 44.0,
+    "pct_active_with_price_drops": 30.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 108.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 95.0
+    }
+   ]
+  },
+  "33407": {
+   "zip": "33407",
+   "county": "Palm Beach",
+   "probability_fast": 0.633,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 437890.0,
+    "median_days_on_market": 70.0,
+    "homes_sold": 39.0,
+    "sale_to_list_pct": 95.0,
+    "months_of_supply": 7.2,
+    "inventory": 91.0,
+    "pct_active_with_price_drops": 28.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 70.0
+    }
+   ]
+  },
+  "33408": {
+   "zip": "33408",
+   "county": "Palm Beach",
+   "probability_fast": 0.391,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1538438.0,
+    "median_days_on_market": 65.0,
+    "homes_sold": 29.0,
+    "sale_to_list_pct": 91.4,
+    "months_of_supply": 5.4,
+    "inventory": 50.0,
+    "pct_active_with_price_drops": 22.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 65.0
+    }
+   ]
+  },
+  "33409": {
+   "zip": "33409",
+   "county": "Palm Beach",
+   "probability_fast": 0.487,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 464883.0,
+    "median_days_on_market": 71.0,
+    "homes_sold": 28.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 5.1,
+    "inventory": 46.0,
+    "pct_active_with_price_drops": 32.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 71.0
+    }
+   ]
+  },
+  "33410": {
+   "zip": "33410",
+   "county": "Palm Beach",
+   "probability_fast": 0.903,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 799298.0,
+    "median_days_on_market": 82.0,
+    "homes_sold": 110.0,
+    "sale_to_list_pct": 95.9,
+    "months_of_supply": 3.2,
+    "inventory": 117.0,
+    "pct_active_with_price_drops": 24.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 82.0
+    }
+   ]
+  },
+  "33411": {
+   "zip": "33411",
+   "county": "Palm Beach",
+   "probability_fast": 0.268,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 531866.0,
+    "median_days_on_market": 78.0,
+    "homes_sold": 222.0,
+    "sale_to_list_pct": 97.4,
+    "months_of_supply": 3.7,
+    "inventory": 265.0,
+    "pct_active_with_price_drops": 31.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 78.0
+    }
+   ]
+  },
+  "33412": {
+   "zip": "33412",
+   "county": "Palm Beach",
+   "probability_fast": 0.096,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 984252.0,
+    "median_days_on_market": 88.0,
+    "homes_sold": 110.0,
+    "sale_to_list_pct": 95.8,
+    "months_of_supply": 5.4,
+    "inventory": 193.0,
+    "pct_active_with_price_drops": 27.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 113.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 112.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 88.0
+    }
+   ]
+  },
+  "33413": {
+   "zip": "33413",
+   "county": "Palm Beach",
+   "probability_fast": 0.198,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 482378.0,
+    "median_days_on_market": 77.0,
+    "homes_sold": 37.0,
+    "sale_to_list_pct": 96.8,
+    "months_of_supply": 6.0,
+    "inventory": 72.0,
+    "pct_active_with_price_drops": 40.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 77.0
+    }
+   ]
+  },
+  "33414": {
+   "zip": "33414",
+   "county": "Palm Beach",
+   "probability_fast": 0.135,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 717819.0,
+    "median_days_on_market": 69.0,
+    "homes_sold": 177.0,
+    "sale_to_list_pct": 95.8,
+    "months_of_supply": 5.4,
+    "inventory": 312.0,
+    "pct_active_with_price_drops": 29.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 69.0
+    }
+   ]
+  },
+  "33415": {
+   "zip": "33415",
+   "county": "Palm Beach",
+   "probability_fast": 0.539,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 409897.0,
+    "median_days_on_market": 74.0,
+    "homes_sold": 62.0,
+    "sale_to_list_pct": 98.4,
+    "months_of_supply": 6.0,
+    "inventory": 121.0,
+    "pct_active_with_price_drops": 31.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 93.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 74.0
+    }
+   ]
+  },
+  "33417": {
+   "zip": "33417",
+   "county": "Palm Beach",
+   "probability_fast": 0.47,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 346912.0,
+    "median_days_on_market": 83.0,
+    "homes_sold": 32.0,
+    "sale_to_list_pct": 98.0,
+    "months_of_supply": 4.3,
+    "inventory": 44.0,
+    "pct_active_with_price_drops": 35.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 50.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 83.0
+    }
+   ]
+  },
+  "33418": {
+   "zip": "33418",
+   "county": "Palm Beach",
+   "probability_fast": 0.121,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 1132214.0,
+    "median_days_on_market": 91.0,
+    "homes_sold": 147.0,
+    "sale_to_list_pct": 94.8,
+    "months_of_supply": 4.0,
+    "inventory": 190.0,
+    "pct_active_with_price_drops": 35.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 91.0
+    }
+   ]
+  },
+  "33424": {
+   "zip": "33424",
+   "county": "Palm Beach",
+   "probability_fast": 0.729,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 434890.0,
+    "median_days_on_market": 28.0,
+    "homes_sold": 1.0,
+    "sale_to_list_pct": 100.0,
+    "months_of_supply": 6.4,
+    "inventory": 2.0,
+    "pct_active_with_price_drops": 33.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 51.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 28.0
+    }
+   ]
+  },
+  "33426": {
+   "zip": "33426",
+   "county": "Palm Beach",
+   "probability_fast": 0.808,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 320919.0,
+    "median_days_on_market": 74.0,
+    "homes_sold": 64.0,
+    "sale_to_list_pct": 95.4,
+    "months_of_supply": 5.2,
+    "inventory": 108.0,
+    "pct_active_with_price_drops": 28.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 74.0
+    }
+   ]
+  },
+  "33427": {
+   "zip": "33427",
+   "county": "Palm Beach",
+   "probability_fast": 0.11,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 547362.0,
+    "median_days_on_market": 207.0,
+    "homes_sold": 2.0,
+    "sale_to_list_pct": 93.3,
+    "months_of_supply": 1.6,
+    "inventory": 1.0,
+    "pct_active_with_price_drops": 33.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 272.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 207.0
+    }
+   ]
+  },
+  "33428": {
+   "zip": "33428",
+   "county": "Palm Beach",
+   "probability_fast": 0.908,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 689826.0,
+    "median_days_on_market": 70.0,
+    "homes_sold": 93.0,
+    "sale_to_list_pct": 96.8,
+    "months_of_supply": 3.1,
+    "inventory": 93.0,
+    "pct_active_with_price_drops": 25.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 70.0
+    }
+   ]
+  },
+  "33430": {
+   "zip": "33430",
+   "county": "Palm Beach",
+   "probability_fast": 0.214,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 329917.0,
+    "median_days_on_market": 48.0,
+    "homes_sold": 7.0,
+    "sale_to_list_pct": 98.2,
+    "months_of_supply": 9.7,
+    "inventory": 23.0,
+    "pct_active_with_price_drops": 46.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 48.0
+    }
+   ]
+  },
+  "33431": {
+   "zip": "33431",
+   "county": "Palm Beach",
+   "probability_fast": 0.977,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 738814.0,
+    "median_days_on_market": 59.0,
+    "homes_sold": 46.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 2.9,
+    "inventory": 43.0,
+    "pct_active_with_price_drops": 25.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 47.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 46.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 59.0
+    }
+   ]
+  },
+  "33432": {
+   "zip": "33432",
+   "county": "Palm Beach",
+   "probability_fast": 0.277,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 5348651.0,
+    "median_days_on_market": 87.0,
+    "homes_sold": 48.0,
+    "sale_to_list_pct": 93.3,
+    "months_of_supply": 5.9,
+    "inventory": 92.0,
+    "pct_active_with_price_drops": 26.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 120.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 98.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 87.0
+    }
+   ]
+  },
+  "33433": {
+   "zip": "33433",
+   "county": "Palm Beach",
+   "probability_fast": 0.705,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 753810.0,
+    "median_days_on_market": 61.0,
+    "homes_sold": 99.0,
+    "sale_to_list_pct": 96.1,
+    "months_of_supply": 3.4,
+    "inventory": 109.0,
+    "pct_active_with_price_drops": 26.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 61.0
+    }
+   ]
+  },
+  "33434": {
+   "zip": "33434",
+   "county": "Palm Beach",
+   "probability_fast": 0.626,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1799546.0,
+    "median_days_on_market": 90.0,
+    "homes_sold": 53.0,
+    "sale_to_list_pct": 95.8,
+    "months_of_supply": 2.7,
+    "inventory": 47.0,
+    "pct_active_with_price_drops": 26.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 57.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 90.0
+    }
+   ]
+  },
+  "33435": {
+   "zip": "33435",
+   "county": "Palm Beach",
+   "probability_fast": 0.757,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 597349.0,
+    "median_days_on_market": 58.0,
+    "homes_sold": 59.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 5.2,
+    "inventory": 101.0,
+    "pct_active_with_price_drops": 29.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 96.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 119.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 58.0
+    }
+   ]
+  },
+  "33436": {
+   "zip": "33436",
+   "county": "Palm Beach",
+   "probability_fast": 0.778,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 517369.0,
+    "median_days_on_market": 79.0,
+    "homes_sold": 129.0,
+    "sale_to_list_pct": 96.4,
+    "months_of_supply": 4.2,
+    "inventory": 176.0,
+    "pct_active_with_price_drops": 32.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 79.0
+    }
+   ]
+  },
+  "33437": {
+   "zip": "33437",
+   "county": "Palm Beach",
+   "probability_fast": 0.612,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 464883.0,
+    "median_days_on_market": 77.0,
+    "homes_sold": 186.0,
+    "sale_to_list_pct": 96.8,
+    "months_of_supply": 3.0,
+    "inventory": 181.0,
+    "pct_active_with_price_drops": 31.8
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 77.0
+    }
+   ]
+  },
+  "33441": {
+   "zip": "33441",
+   "county": "Broward",
+   "probability_fast": 0.39,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 614845.0,
+    "median_days_on_market": 72.0,
+    "homes_sold": 46.0,
+    "sale_to_list_pct": 96.1,
+    "months_of_supply": 4.8,
+    "inventory": 72.0,
+    "pct_active_with_price_drops": 34.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 72.0
+    }
+   ]
+  },
+  "33442": {
+   "zip": "33442",
+   "county": "Broward",
+   "probability_fast": 0.895,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 579854.0,
+    "median_days_on_market": 63.0,
+    "homes_sold": 60.0,
+    "sale_to_list_pct": 97.5,
+    "months_of_supply": 2.3,
+    "inventory": 45.0,
+    "pct_active_with_price_drops": 25.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 100.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 63.0
+    }
+   ]
+  },
+  "33444": {
+   "zip": "33444",
+   "county": "Palm Beach",
+   "probability_fast": 0.496,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 987251.0,
+    "median_days_on_market": 86.0,
+    "homes_sold": 55.0,
+    "sale_to_list_pct": 94.6,
+    "months_of_supply": 5.1,
+    "inventory": 92.0,
+    "pct_active_with_price_drops": 30.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 76.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 86.0
+    }
+   ]
+  },
+  "33445": {
+   "zip": "33445",
+   "county": "Palm Beach",
+   "probability_fast": 0.84,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 507372.0,
+    "median_days_on_market": 44.0,
+    "homes_sold": 57.0,
+    "sale_to_list_pct": 95.9,
+    "months_of_supply": 8.9,
+    "inventory": 165.0,
+    "pct_active_with_price_drops": 32.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 60.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 44.0
+    }
+   ]
+  },
+  "33446": {
+   "zip": "33446",
+   "county": "Palm Beach",
+   "probability_fast": 0.943,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 739813.0,
+    "median_days_on_market": 81.0,
+    "homes_sold": 138.0,
+    "sale_to_list_pct": 95.6,
+    "months_of_supply": 3.8,
+    "inventory": 171.0,
+    "pct_active_with_price_drops": 26.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 81.0
+    }
+   ]
+  },
+  "33449": {
+   "zip": "33449",
+   "county": "Palm Beach",
+   "probability_fast": 0.321,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 833540.0,
+    "median_days_on_market": 69.0,
+    "homes_sold": 49.0,
+    "sale_to_list_pct": 94.7,
+    "months_of_supply": 5.6,
+    "inventory": 89.0,
+    "pct_active_with_price_drops": 34.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 110.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 105.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 69.0
+    }
+   ]
+  },
+  "33458": {
+   "zip": "33458",
+   "county": "Palm Beach",
+   "probability_fast": 0.979,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 874779.0,
+    "median_days_on_market": 56.0,
+    "homes_sold": 175.0,
+    "sale_to_list_pct": 95.5,
+    "months_of_supply": 2.7,
+    "inventory": 153.0,
+    "pct_active_with_price_drops": 22.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 67.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 56.0
+    }
+   ]
+  },
+  "33460": {
+   "zip": "33460",
+   "county": "Palm Beach",
+   "probability_fast": 0.58,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 519869.0,
+    "median_days_on_market": 62.0,
+    "homes_sold": 63.0,
+    "sale_to_list_pct": 96.5,
+    "months_of_supply": 5.2,
+    "inventory": 108.0,
+    "pct_active_with_price_drops": 28.0
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 79.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 62.0
+    }
+   ]
+  },
+  "33461": {
+   "zip": "33461",
+   "county": "Palm Beach",
+   "probability_fast": 0.858,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 489876.0,
+    "median_days_on_market": 75.0,
+    "homes_sold": 32.0,
+    "sale_to_list_pct": 97.6,
+    "months_of_supply": 5.3,
+    "inventory": 55.0,
+    "pct_active_with_price_drops": 33.7
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 45.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 75.0
+    }
+   ]
+  },
+  "33462": {
+   "zip": "33462",
+   "county": "Palm Beach",
+   "probability_fast": 0.643,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 494875.0,
+    "median_days_on_market": 73.0,
+    "homes_sold": 56.0,
+    "sale_to_list_pct": 96.1,
+    "months_of_supply": 5.9,
+    "inventory": 107.0,
+    "pct_active_with_price_drops": 27.1
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 73.0
+    }
+   ]
+  },
+  "33463": {
+   "zip": "33463",
+   "county": "Palm Beach",
+   "probability_fast": 0.926,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 529866.0,
+    "median_days_on_market": 64.0,
+    "homes_sold": 77.0,
+    "sale_to_list_pct": 97.4,
+    "months_of_supply": 4.2,
+    "inventory": 105.0,
+    "pct_active_with_price_drops": 33.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 64.0
+    }
+   ]
+  },
+  "33467": {
+   "zip": "33467",
+   "county": "Palm Beach",
+   "probability_fast": 0.838,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 559859.0,
+    "median_days_on_market": 64.0,
+    "homes_sold": 205.0,
+    "sale_to_list_pct": 97.7,
+    "months_of_supply": 2.9,
+    "inventory": 195.0,
+    "pct_active_with_price_drops": 29.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 64.0
+    }
+   ]
+  },
+  "33470": {
+   "zip": "33470",
+   "county": "Palm Beach",
+   "probability_fast": 0.026,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 666832.0,
+    "median_days_on_market": 81.0,
+    "homes_sold": 183.0,
+    "sale_to_list_pct": 97.1,
+    "months_of_supply": 5.7,
+    "inventory": 342.0,
+    "pct_active_with_price_drops": 34.6
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 91.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 90.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 92.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 87.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 81.0
+    }
+   ]
+  },
+  "33472": {
+   "zip": "33472",
+   "county": "Palm Beach",
+   "probability_fast": 0.571,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 514870.0,
+    "median_days_on_market": 90.0,
+    "homes_sold": 85.0,
+    "sale_to_list_pct": 96.0,
+    "months_of_supply": 4.1,
+    "inventory": 114.0,
+    "pct_active_with_price_drops": 33.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 83.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 86.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 90.0
+    }
+   ]
+  },
+  "33473": {
+   "zip": "33473",
+   "county": "Palm Beach",
+   "probability_fast": 0.636,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 999748.0,
+    "median_days_on_market": 76.0,
+    "homes_sold": 64.0,
+    "sale_to_list_pct": 97.2,
+    "months_of_supply": 3.2,
+    "inventory": 68.0,
+    "pct_active_with_price_drops": 29.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 97.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 82.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 70.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 76.0
+    }
+   ]
+  },
+  "33474": {
+   "zip": "33474",
+   "county": "Palm Beach",
+   "probability_fast": 0.032,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 415995.0,
+    "median_days_on_market": 188.0,
+    "homes_sold": 2.0,
+    "sale_to_list_pct": 89.8,
+    "months_of_supply": 3.2,
+    "inventory": 2.0,
+    "pct_active_with_price_drops": 79.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 188.0
+    }
+   ]
+  },
+  "33476": {
+   "zip": "33476",
+   "county": "Palm Beach",
+   "probability_fast": 0.972,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 309922.0,
+    "median_days_on_market": 58.0,
+    "homes_sold": 5.0,
+    "sale_to_list_pct": 89.5,
+    "months_of_supply": 6.4,
+    "inventory": 11.0,
+    "pct_active_with_price_drops": 26.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 201.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 159.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 190.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 31.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 31.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 54.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 58.0
+    }
+   ]
+  },
+  "33477": {
+   "zip": "33477",
+   "county": "Palm Beach",
+   "probability_fast": 0.531,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 2299420.0,
+    "median_days_on_market": 95.0,
+    "homes_sold": 38.0,
+    "sale_to_list_pct": 94.0,
+    "months_of_supply": 4.7,
+    "inventory": 58.0,
+    "pct_active_with_price_drops": 16.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 60.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 85.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 95.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 95.0
+    }
+   ]
+  },
+  "33478": {
+   "zip": "33478",
+   "county": "Palm Beach",
+   "probability_fast": 0.39,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 1092224.0,
+    "median_days_on_market": 74.0,
+    "homes_sold": 65.0,
+    "sale_to_list_pct": 95.3,
+    "months_of_supply": 2.9,
+    "inventory": 62.0,
+    "pct_active_with_price_drops": 37.9
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 94.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 84.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 74.0
+    }
+   ]
+  },
+  "33480": {
+   "zip": "33480",
+   "county": "Palm Beach",
+   "probability_fast": 0.046,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 11996974.0,
+    "median_days_on_market": 118.0,
+    "homes_sold": 21.0,
+    "sale_to_list_pct": 91.3,
+    "months_of_supply": 8.4,
+    "inventory": 59.0,
+    "pct_active_with_price_drops": 14.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 111.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 109.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 99.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 120.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 134.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 118.0
+    }
+   ]
+  },
+  "33483": {
+   "zip": "33483",
+   "county": "Palm Beach",
+   "probability_fast": 0.528,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 3531609.0,
+    "median_days_on_market": 123.0,
+    "homes_sold": 33.0,
+    "sale_to_list_pct": 94.5,
+    "months_of_supply": 5.6,
+    "inventory": 60.0,
+    "pct_active_with_price_drops": 22.4
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 81.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 102.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 121.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 88.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 103.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 123.0
+    }
+   ]
+  },
+  "33484": {
+   "zip": "33484",
+   "county": "Palm Beach",
+   "probability_fast": 0.59,
+   "outlook": "toss-up",
+   "current": {
+    "median_sale_price": 351911.0,
+    "median_days_on_market": 60.0,
+    "homes_sold": 80.0,
+    "sale_to_list_pct": 95.2,
+    "months_of_supply": 4.5,
+    "inventory": 117.0,
+    "pct_active_with_price_drops": 33.2
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 74.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 69.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 73.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 80.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 72.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 60.0
+    }
+   ]
+  },
+  "33486": {
+   "zip": "33486",
+   "county": "Palm Beach",
+   "probability_fast": 0.907,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1130965.0,
+    "median_days_on_market": 53.0,
+    "homes_sold": 65.0,
+    "sale_to_list_pct": 95.8,
+    "months_of_supply": 3.1,
+    "inventory": 65.0,
+    "pct_active_with_price_drops": 28.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 106.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 52.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 44.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 39.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 43.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 53.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 53.0
+    }
+   ]
+  },
+  "33487": {
+   "zip": "33487",
+   "county": "Palm Beach",
+   "probability_fast": 0.687,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 944762.0,
+    "median_days_on_market": 75.0,
+    "homes_sold": 54.0,
+    "sale_to_list_pct": 95.0,
+    "months_of_supply": 3.7,
+    "inventory": 65.0,
+    "pct_active_with_price_drops": 23.3
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 75.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 55.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 56.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 78.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 75.0
+    }
+   ]
+  },
+  "33493": {
+   "zip": "33493",
+   "county": "Palm Beach",
+   "probability_fast": 0.263,
+   "outlook": "likely slow",
+   "current": {
+    "median_sale_price": 197450.0,
+    "median_days_on_market": 115.0,
+    "homes_sold": 4.0,
+    "sale_to_list_pct": 101.6,
+    "months_of_supply": 5.6,
+    "inventory": 8.0,
+    "pct_active_with_price_drops": 59.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": null
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 115.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 115.0
+    }
+   ]
+  },
+  "33496": {
+   "zip": "33496",
+   "county": "Palm Beach",
+   "probability_fast": 0.663,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 1757057.0,
+    "median_days_on_market": 56.0,
+    "homes_sold": 132.0,
+    "sale_to_list_pct": 95.1,
+    "months_of_supply": 3.8,
+    "inventory": 162.0,
+    "pct_active_with_price_drops": 29.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 63.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 61.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 65.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 66.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 68.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 64.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 56.0
+    }
+   ]
+  },
+  "33498": {
+   "zip": "33498",
+   "county": "Palm Beach",
+   "probability_fast": 0.934,
+   "outlook": "likely fast",
+   "current": {
+    "median_sale_price": 769806.0,
+    "median_days_on_market": 56.0,
+    "homes_sold": 78.0,
+    "sale_to_list_pct": 95.1,
+    "months_of_supply": 2.8,
+    "inventory": 72.0,
+    "pct_active_with_price_drops": 26.5
+   },
+   "history": [
+    {
+     "window": "Dec 2025–Feb 2026",
+     "days_on_market": 101.0
+    },
+    {
+     "window": "Jan–Mar 2026",
+     "days_on_market": 89.0
+    },
+    {
+     "window": "Feb–Apr 2026",
+     "days_on_market": 77.0
+    },
+    {
+     "window": "Mar–May 2026",
+     "days_on_market": 62.0
+    },
+    {
+     "window": "Apr–Jun 2026",
+     "days_on_market": 71.0
+    },
+    {
+     "window": "May–Jul 2026",
+     "days_on_market": 58.0
+    },
+    {
+     "window": "Jun–Aug 2026",
+     "days_on_market": 59.0
+    },
+    {
+     "window": "Jul–Sep 2026",
+     "days_on_market": 56.0
+    }
+   ]
+  }
+ }
+}
