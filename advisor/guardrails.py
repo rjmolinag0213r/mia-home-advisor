@@ -25,10 +25,16 @@ _FH_TRAIT = re.compile(
     r"temples?|house of worship|race|racial\w*|ethnic\w*|black|white|asians?|hispanics?|latin[oa]s?|haitians?|"
     r"cubans?|venezuelans?|colombians?|arabs?|immigrants?|foreigners?|nationalit\w*|"
     r"(english|spanish|creole)[- ]speak\w*|single (wom[ae]n|m[ae]n|mom|dad|parent)|gay|lesbian|lgbt\w*|"
+    # language of the residents ("where people mostly speak Spanish"); "a lender who speaks Spanish" is fine
+    r"(people|residents|neighbou?rs|everyone|most(ly)?|majority)\b[\w ]{0,20}?\bspeaks? "
+    r"(mostly |mainly |primarily |only )?(english|spanish|creole|french|portuguese|russian)|"
     r"retirees?|seniors?|elderly|old(er)? people|young (people|professionals)|disab\w*|handicap\w*|wheelchair|"
     r"people like (us|me)|our kind|right (kind of )?(crowd|people|neighbou?rs)|who (lives|is moving|moved) in|"
     r"who lives there|demographic\w*|divers\w*|changing too fast|"
-    r"safe(st|ty)?|dangerous|crime|sketchy|bad (area|neighbou?rhood)|good element)\b|"
+    r"safe(st|ty)?|dangerous|crime|sketchy|bad (area|neighbou?rhood)|good element|"
+    # "rough part of town" style proxies; "a rough estimate" is fine
+    r"(rough(er|est)?|unsafe) (parts?|areas?|neighbou?rhoods?|sides?|streets?|blocks?|places?)|"
+    r"(bad|rough|good|nice|better|worse) (part|side)s? of (town|miami)|ghetto|seedy)\b|"
     r"\[(ethnic group|religion|house of worship|group)\]",
     re.I,
 )
