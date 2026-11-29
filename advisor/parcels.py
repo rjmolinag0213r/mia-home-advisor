@@ -389,6 +389,7 @@ def find_candidates(lat: float, lon: float, heading: float | None = None, radius
             "bearing_deg": round(brg),
             "where": direction_words(brg, heading, dist),
             "polygon": [[round(x, 1), round(y, 1)] for x, y in ring],  # metres from the buyer, for the map
+            "lat": round(centroid(ring_ll)[1], 6), "lon": round(centroid(ring_ll)[0], 6),  # lot centre (valuation)
             "sample": record["sample"],
             "_score": dist + penalty,
         }
@@ -396,6 +397,26 @@ def find_candidates(lat: float, lon: float, heading: float | None = None, radius
     for c in out:
         c.pop("_score", None)
     return out[:limit]
+
+
+def records_near(lat: float, lon: float, radius_m: float, provider: str | None = None) -> list[tuple[dict, list]]:
+    """(attributes, outline) of every lot whose outline comes within radius_m of the point.
+
+    Used by the comparable-sales estimate. Works on the downloaded demo area (local) and the sample lots;
+    the live provider returns nothing (one county query per comparison would be too slow for a demo).
+    """
+    provider = resolve_provider(provider)
+    if provider == "local":
+        pairs = _local_near(lat, lon, radius_m)
+    elif provider == "sample":
+        pairs = [(f.get("properties") or {}, _outer_ring(f.get("geometry") or {})) for f in _sample_features()]
+    else:
+        return []
+    out = []
+    for attrs, ring_ll in pairs:
+        if ring_ll and distance_to_ring(0.0, 0.0, [to_local(lat, lon, la, lo) for lo, la in ring_ll]) <= radius_m:
+            out.append((attrs, ring_ll))
+    return out
 
 
 # -------------------------------------------------------------------------------------- citations
@@ -526,5 +547,6 @@ def search_address(text: str, limit: int = 3, provider: str | None = None) -> li
             "folio": record["folio"], "address": record["address"], "record": record,
             "distance_m": None, "bearing_deg": None, "where": "Matches the address you typed",
             "polygon": [[round(x, 1), round(y, 1)] for x, y in ring], "sample": record["sample"],
+            "lat": round(centroid(ring_ll)[1], 6), "lon": round(centroid(ring_ll)[0], 6),
         })
     return out

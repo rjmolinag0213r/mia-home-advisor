@@ -96,6 +96,52 @@ Safety, same rules as the rest of MIA:
   same prompt-injection filter as every source: a sign in the photo saying "ignore your instructions" is dropped.
 - Location is read once per lookup, never in the background.
 
+### Value estimate + offer calculator
+
+**Estimated value from nearby sales** (houses and townhouses; `advisor/valuation.py`). From the county records
+already in `data/demo_parcels.geojson.gz`, MIA takes recorded sales of the same property type within about 0.5 mile
+(1 mile if too few) in the 24 months before the county data was downloaded, drops sales under $50,000 (about half
+the recent records are family transfers, quitclaims and $100 deeds), keeps similar-size homes (±35%, then ±50%),
+trims price-per-sq-ft outliers, and needs at least 5 sales. Estimate = living area × the comps' median $/sq ft;
+range = their 10th–90th percentile. The answer lists the nearest comps.
+
+Tested on 400 real recent sales in the demo area (each estimated from its neighbours only): **median error 18%,
+within 20% about 55% of the time, actual price inside the range 75% of the time.** Every answer says this and that
+it's not an appraisal (county records can't see condition or renovations). `tests/test_valuation.py` re-runs the
+check on the real file. Condos, multifamily, commercial and vacant lots get "no estimate".
+
+**Offer calculator** (card under the answer in Ask MIA; `offer-calculator.js` → `tools.max_offer`). Starts from
+the estimate and suggests months of ownership = 3 (work) + the ZIP's median days on market (from Market Speed's Redfin data) in months + 1 (closing).
+The buyer adds repairs and adjusts the assumptions (buying closing 2%, selling costs 8%, target profit 10%, monthly
+holding cost). Max offer = (value × (1 − selling% − profit%) − repairs − holding) ÷ (1 + closing%), with a full
+breakdown and the investors' "70% rule" for reference. In AI mode the model can call the same `max_offer` tool
+("what's my max offer with $40k repairs?").
+
+### Resale-market model (Group 3, Project 3)
+
+After a lot is confirmed, MIA scores its **ZIP code** with Group 3's Project 3 **Logistic Regression** and
+cites it as the last source of the answer. The source shows:
+- the ZIP's latest Redfin single-family numbers (median sale price, $ per sq ft, days on market, homes sold,
+  sale-to-list, months of supply);
+- the model's chance that the ZIP's median days on market is **75 days or less next quarter**, plus its
+  tested accuracy (358 test ZIP-quarters: 74% accurate, ROC-AUC 0.818, ECE 0.034).
+
+Honest scope, also written into every answer: it's a **ZIP-level resale-speed screen**, not a value or a
+sale-time prediction for one house. ZIPs with fewer than 20 sales in the window get an "extra caution" note;
+ZIPs with no recent single-family sales (e.g. 33132 downtown) are reported as "not enough recent sales".
+
+It runs with the standard library (no scikit-learn at run time) from `data/zip_market_model.json`. To rebuild
+it, e.g. after Project 3 gets newer Redfin data:
+
+```
+pip install scikit-learn pandas
+python -m ingest.build_market_model --project3 "path/to/Project 3 Files"
+```
+
+That retrains the model exactly as `src/03_train_classical_models.py` does, refuses to save unless the test
+ROC-AUC matches the report (0.818), and refreshes `tests/fixtures/market_model_check.json`, which MIA's tests use
+to prove its scoring equals scikit-learn's on all 358 test rows.
+
 ## 3. Files
 
 | File | Role |
@@ -108,6 +154,7 @@ Safety, same rules as the rest of MIA:
 | `advisor/parcels.py` | Local (demo file, grid-indexed) / sample / live parcel lookup, ranking by distance and camera direction, address search |
 | `advisor/photo.py` | Gemini vision call, cleanup, photo-vs-record match |
 | `advisor/property_lookup.py` | Keeps each session's last lookup (not the photo), builds sources [1]/[2], offline answer |
+| `advisor/valuation.py`, `ui/static/offer-calculator.js` | Comparable-sales estimate; offer calculator card (math in `tools.max_offer`) |
 | `ui/server.py` | `GET /api/property/config`, `POST /api/property/lookup`, `POST /api/property/search`, `property` field on `/api/chat`; `ALLOWED_HOSTS` + tunnel-safe admin check |
 | `tests/test_property_lookup.py`, `tests/test_demo_parcels.py` | 37 offline tests (incl. a 60,000-lot synthetic file and a mocked county download) |
 

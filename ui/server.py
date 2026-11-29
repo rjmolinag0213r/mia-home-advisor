@@ -25,7 +25,7 @@ from pathlib import Path
 import config
 import llm
 from advisor import agent as advisor_agent
-from advisor import guardrails, market_speed, parcels, photo, property_lookup, retrieval, tools
+from advisor import guardrails, market_speed, parcels, photo, property_lookup, retrieval, tools, valuation
 from audit import gates, golden, llm_assist, pipeline, review_cli
 from ingest import discover
 from manifest.validate import load_sources, validate
@@ -121,6 +121,7 @@ def source_names() -> dict[str, str]:
     names = {s["id"]: s.get("name") or s["id"] for s in load_sources()}
     names.update(parcels.SOURCE_NAMES)  # property lookup: county record / sample lot / buyer's photo
     names.update(market_speed.SOURCE_NAMES)  # Market Speed tab: Redfin data + our ZIP forecast model
+    names[valuation.SOURCE_ID] = valuation.SOURCE_NAME  # property lookup: comparable-sales estimate
     return names
 
 
@@ -431,7 +432,7 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
 
         # Property photo lookup: the lot the buyer picked becomes source [1] (and their photo notes [2]).
         prop = body.get("property") if isinstance(body.get("property"), dict) else None
-        answer = None
+        answer, offer = None, None
         if prop:
             lookup_id = str(prop.get("lookup_id") or "")
             selected = property_lookup.get_selected(session_id, lookup_id, str(prop.get("folio") or ""))
@@ -440,16 +441,21 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
             cand, observed = selected
             prop_sources = [c for c in property_lookup.sources_for(cand, observed, lookup_id)
                             if not gates.INJECTION.search(c["text"])]
-            if len(prop_sources) < 2:
+            if not any(c["source_id"] == parcels.PHOTO_SOURCE for c in prop_sources):
                 observed = None  # photo notes dropped (e.g. text in the photo tried to give instructions)
+            # Comparable-sales estimate (already a source when there is one) + offer calculator starting values.
+            estimate = property_lookup.valuation_for(cand)
+            if estimate["status"] == "ok" and not any(c["source_id"] == valuation.SOURCE_ID for c in prop_sources):
+                estimate = {**estimate, "status": "unavailable"}
             # The lot's ZIP code adds the Market Speed forecast as one more source (when we have it).
             speed = market_speed.lookup((cand.get("record") or {}).get("zip") or "")
+            offer = property_lookup.offer_inputs(cand, estimate, speed if speed.get("found") else None)
             if speed.get("found"):
                 prop_sources.append(market_speed.source(speed))
             extra_sources = prop_sources + (extra_sources or [])
             if not llm.available():
                 answer = property_lookup.offline_answer(cand, observed, advisor_agent.DISCLAIMER_TEXT,
-                                                        advisor_agent.SAMPLE_NOTE)
+                                                        advisor_agent.SAMPLE_NOTE, estimate=estimate)
                 if speed.get("found"):
                     answer = market_speed.add_property_note(answer, speed, len(prop_sources),
                                                             advisor_agent.DISCLAIMER_TEXT)
@@ -496,6 +502,7 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
                 for i, c in enumerate(trace.get("sources", []), 1)
             ],
             "tools_called": trace.get("tools", []),
+            "offer_inputs": offer,  # property lookup: starting values for the phone's offer calculator
             "guardrails_passed": len(check_issues) == 0,
             "guardrail_notes": check_issues,
             "profile": adv.profile,
@@ -524,6 +531,17 @@ def handle_api_post(path: str, body: dict, root: Path | None = None) -> tuple[in
                 rate=float(args.get("rate", 6.5)),
                 dti_max=float(args.get("dti_max", 36)),
             )
+            return 200, {"tool": tool_name, "result": res}
+        if tool_name == "max_offer":  # property lookup: offer calculator card
+            try:
+                res = tools.max_offer(
+                    value=float(args.get("value") or 0), repairs=float(args.get("repairs") or 0),
+                    buy_closing_pct=float(args.get("buy_closing_pct", 2)), sell_cost_pct=float(args.get("sell_cost_pct", 8)),
+                    holding_months=float(args.get("holding_months", 6)),
+                    monthly_holding=float(args.get("monthly_holding") or 0), profit_pct=float(args.get("profit_pct", 10)),
+                )
+            except (TypeError, ValueError) as exc:
+                return 400, {"error": str(exc)}
             return 200, {"tool": tool_name, "result": res}
         if tool_name == "pct_change":
             res = tools.pct_change(float(args.get("old", 400000)), float(args.get("new", 455000)))

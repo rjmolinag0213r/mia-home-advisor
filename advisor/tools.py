@@ -61,6 +61,40 @@ def affordability(income, debts, down, rate, dti_max=36, term_yrs=30, taxes_ins_
     return {"max_monthly_housing": round(budget, 2), "max_price": round(max(price, 0.0), 2)}
 
 
+def max_offer(value, repairs, buy_closing_pct=2.0, sell_cost_pct=8.0, holding_months=6, monthly_holding=0.0,
+              profit_pct=10.0) -> dict:
+    """Highest purchase price that still leaves the target profit after repairs, costs and holding.
+
+    value: expected resale value after repairs ($). repairs: repair estimate ($). buy_closing_pct: buyer's closing
+    costs as % of the purchase price. sell_cost_pct: selling costs (agent fees, seller closing) as % of resale.
+    holding_months x monthly_holding: taxes, insurance, utilities, loan interest while you own it ($/month).
+    profit_pct: target profit as % of resale value.
+        offer + offer*closing + repairs + holding + value*selling + value*profit = value
+        => offer = (value*(1 - selling - profit) - repairs - holding) / (1 + closing)
+    """
+    value, repairs = float(value), float(repairs)
+    c, sc, pr = float(buy_closing_pct) / 100, float(sell_cost_pct) / 100, float(profit_pct) / 100
+    months, monthly = float(holding_months), float(monthly_holding)
+    if value <= 0:
+        raise ValueError("value must be more than 0")
+    if repairs < 0 or monthly < 0 or not 0 <= months <= 60:
+        raise ValueError("repairs and holding costs can't be negative; holding months must be 0-60")
+    if not (0 <= c <= 0.2 and 0 <= sc <= 0.3 and 0 <= pr <= 0.5):
+        raise ValueError("percentages out of range (closing 0-20, selling 0-30, profit 0-50)")
+    holding = months * monthly
+    selling, profit = value * sc, value * pr
+    offer = (value - selling - profit - repairs - holding) / (1 + c)
+    works = offer > 0
+    offer = max(offer, 0.0)
+    return {
+        "max_offer": round(offer, 2), "deal_works": works,
+        "buy_closing_costs": round(offer * c, 2), "repairs": round(repairs, 2), "holding_costs": round(holding, 2),
+        "selling_costs": round(selling, 2), "target_profit": round(profit, 2),
+        "total_cash_in": round(offer * (1 + c) + repairs + holding, 2),
+        "rule_of_70": round(max(0.70 * value - repairs, 0.0), 2),  # common flipper rule of thumb, for reference
+    }
+
+
 def compare_neighborhoods(a: str, b: str, metrics: list[str] | None = None) -> dict:
     return {"found": False, "reason": "Neighborhood-level data source not decided yet (plan v2 §14)."}
 
@@ -88,11 +122,15 @@ TOOLS = [
     _fn("get_market_speed", "How fast homes sell in a South Florida ZIP code: the latest Redfin days on market "
         "and MIA's machine-learning forecast of whether the median will be 75 days or less next quarter.",
         {"zip": {"type": "string", "description": "5-digit ZIP code, e.g. 33127"}}, ["zip"]),
+    _fn("max_offer", "Maximum purchase offer for a fix-and-resell: resale value after repairs, repair estimate, "
+        "buyer closing %, selling costs %, months held, monthly holding cost, target profit % of resale.",
+        {"value": NUM, "repairs": NUM, "buy_closing_pct": NUM, "sell_cost_pct": NUM, "holding_months": NUM,
+         "monthly_holding": NUM, "profit_pct": NUM}, ["value", "repairs"]),
     _fn("update_profile", "Save buyer details the user shared.", {f: STR for f in PROFILE_FIELDS}, []),
 ]
 FUNCTIONS = {"search_knowledge": search_knowledge, "get_market_stats": get_market_stats, "pct_change": pct_change,
              "mortgage_payment": mortgage_payment, "affordability": affordability,
-             "compare_neighborhoods": compare_neighborhoods, "get_market_speed": get_market_speed}
+             "compare_neighborhoods": compare_neighborhoods, "get_market_speed": get_market_speed, "max_offer": max_offer}
 
 
 def call_tool(name: str, args: dict, profile: dict):
