@@ -34,7 +34,7 @@ About 2 minutes. This is how we validate the data before the chatbot can use it.
 
 ## Slide 9: results
 
-About 1 minute. Four numbers. 180 unit tests run in about 10 seconds and cover security, routing, citations, the property lookup, Market Speed and off-topic questions. The red team is 31 tricky prompts, like asking which area is best for a certain religion or hiding instructions inside a document; MIA handles all 31. The 23 scripted conversation turns check memory, like remembering the budget. Recall at 5 of 1.00 means our search always puts the right source in the top 5 for the 24 golden questions. Last point: every bug we fixed got a test, so it stays fixed. Hand over to Rodrigo.
+About 1 minute. Four numbers. 185 unit tests run in about 10 seconds and cover security, routing, citations, the property lookup, Market Speed and off-topic questions. The red team is 31 tricky prompts, like asking which area is best for a certain religion or hiding instructions inside a document; MIA handles all 31. The 23 scripted conversation turns check memory, like remembering the budget. Recall at 5 of 1.00 means our search always puts the right source in the top 5 for the 24 golden questions. Last point: every bug we fixed got a test, so it stays fixed. Hand over to Rodrigo.
 
 ## Slide 10: close
 
