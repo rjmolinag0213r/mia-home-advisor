@@ -1,7 +1,7 @@
 <img width="100" height="100" alt="MIA Logo" src="docs/mia-logo.svg" />
 
 # MIA — Miami-Dade Home & Condo Buyer Advisor
-# Team: Group 4 — Deemond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, Rodrigo Betancourt
+# Team: Group 4 — Demond Allbritton, Diana Gomez, Ricardo Molina Gonzalez, Rodrigo Betancourt
 ## [Github] [Linkedin]
 [Linkedin]: https://www.linkedin.com/in/molina1312/
 [Github]: https://github.com/rjmolinag0213r
