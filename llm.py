@@ -124,7 +124,11 @@ def chat(messages: list[dict], tools: list[dict] | None = None, max_tokens: int 
         # Gemini otherwise spends hidden "thinking" tokens out of max_completion_tokens, which leaves short
         # calls (intent router, JSON helpers) with an empty reply. "low" keeps answers and tool calls working.
         body["reasoning_effort"] = config.GEMINI_REASONING_EFFORT
-    return _post("/chat/completions", body)["choices"][0]["message"]
+    choice = _post("/chat/completions", body)["choices"][0]
+    msg = dict(choice["message"])
+    if choice.get("finish_reason"):
+        msg["finish_reason"] = choice["finish_reason"]  # "length" = the reply was cut off at max_tokens
+    return msg
 
 
 def chat_json(system: str, user: str, max_tokens: int = 800):

@@ -125,6 +125,17 @@ def _sample_ids() -> set[str]:
 SAMPLE_NOTE = ("_Note: this comes from a **sample file** made for this class demo, not the real published "
                "document — don't rely on it for a real purchase._")
 DISCLAIMER_TEXT = "I'm not a licensed real estate agent, lender, or attorney; please verify with licensed professionals."
+# Reply budget for answers. Gemini takes its hidden "thinking" (reasoning_effort "low") out of this same budget,
+# so 900 left too little room: property answers with the value estimate (~450 words) were sometimes cut off
+# mid-sentence before the disclaimer (2026-11-30).
+ANSWER_MAX_TOKENS = 2400
+_SENTENCE_END = re.compile(r"[.!?](?:\*+|_+|\))*(?:\s*\[\d+\])*(?=\s|$)")
+
+
+def trim_cut_off(text: str) -> str:
+    """A reply that hit the length limit: keep it up to its last finished sentence (never show half a sentence)."""
+    ends = list(_SENTENCE_END.finditer(text or ""))
+    return text[:ends[-1].end()].rstrip() if ends else (text or "").strip()
 
 
 def route(message: str) -> str:
@@ -285,15 +296,17 @@ class Advisor:
                                                                    llm_assist.classify_fair_housing)):
                 self.trace["guardrail_issues"].append("Fair Housing: revision still failed, replaced with redirect")
                 answer = f"{guardrails.FH_REDIRECT} {DISCLAIMER_TEXT}"
+        if intent in guardrails.NEEDS_DISCLAIMER and not guardrails.DISCLAIMER.search(answer):
+            answer = f"{answer.rstrip()}\n\n{DISCLAIMER_TEXT}"  # e.g. a revision that ran out of room
         self.history += [{"role": "user", "content": message}, {"role": "assistant", "content": answer}]
         return answer
 
     def _complete(self, messages: list[dict], evidence: list[str]) -> str:
         for _ in range(MAX_TOOL_ROUNDS):
-            reply = llm.chat(messages, tools=tools.TOOLS, max_tokens=900)
+            reply = llm.chat(messages, tools=tools.TOOLS, max_tokens=ANSWER_MAX_TOKENS)
             calls = reply.get("tool_calls") or []
             if not calls:
-                return reply.get("content") or ""
+                return self._reply_text(reply)
             messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": calls})
             for call in calls:
                 try:
@@ -309,8 +322,15 @@ class Advisor:
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
         # Out of tool rounds: ask for the answer with what it already has (it used to give up here).
         final = llm.chat(messages + [{"role": "user", "content": "Answer the buyer now using only the tool results "
-                                      "and sources above. Do not call any more tools."}], max_tokens=900)
-        return final.get("content") or "I couldn't finish that. Could you narrow the question?"
+                                      "and sources above. Do not call any more tools."}], max_tokens=ANSWER_MAX_TOKENS)
+        return self._reply_text(final) or "I couldn't finish that. Could you narrow the question?"
+
+    def _reply_text(self, reply: dict) -> str:
+        text = reply.get("content") or ""
+        if reply.get("finish_reason") == "length":  # still ran out of room: end on the last finished sentence
+            self.trace["cut_off"] = True
+            text = trim_cut_off(text)
+        return text
 
     def _search_tool(self, args: dict) -> dict:
         """search_knowledge called by the model mid-answer.

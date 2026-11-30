@@ -202,3 +202,8 @@ Guide: `docs/PHONE_APP.md`. Tests: `tests/test_property_lookup.py` (24, offline)
 - `property-lookup.js`: `satelliteImage()` + see-through outlines, Hide/Show toggle (`data-act="satellite"`), and an image `error` listener that sets `state.satFailed` (plain map, no toggle, no retries until the next lookup). The service worker ignores cross-origin requests, so nothing is cached. No CSP in `server.py` to update.
 - `ingest/demo_parcels.py`: a second pass downloads every lot in `DEMO_AREA["full_zips"]` (`where TRUE_SITE_ZIP_CODE LIKE '33142%' OR ...`, no geometry filter), deduped against the box by (folio, outline). Live counts 2026-11-30: box 75,120 rows; the three ZIPs 34,643 (33142: 13,119, 33147: 12,997, 33169: 8,527), 23,307 of them already inside the box, so about +11,300 lots. Each pass must reach 95% or nothing is saved. Metadata adds `zip_count`. The committed `data/demo_parcels.geojson.gz` still has the box only until someone re-runs the download.
 - Tests: `tests/test_satellite.py` (6), +1 in `tests/test_demo_parcels.py`. Suite: 203.
+
+## Long answers never cut off (2026-11-30)
+- Gemini takes its hidden "thinking" (`reasoning_effort` "low") out of the same reply budget. With the value estimate, property answers (~450 words) sometimes ran out of the old 900-token budget and stopped mid-sentence, before the disclaimer (seen live on 2300 NW 52 ST).
+- `advisor/agent.py`: answers get `ANSWER_MAX_TOKENS = 2400`; `llm.chat` now passes on the API's `finish_reason`, and a reply that still hits the limit is trimmed to its last finished sentence (`trim_cut_off`, `trace["cut_off"]`). The disclaimer is re-added after a guardrail revision too.
+- Tests: `tests/test_answer_length.py`.
