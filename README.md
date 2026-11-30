@@ -36,7 +36,7 @@ Agencies and advocates who care about consumer protection, privacy and Fair Hous
 
 ## 🎯 SMART Goals
 - **Specific:** (1) Identify a Miami-Dade property from a photo, location or address and return its county record; (2) forecast whether each of 182 South Florida ZIP codes will be a fast market (median days on market ≤ 75) next quarter; (3) answer buyer questions on that property, its market and on condo law, HOA rights, disclosures, homestead, market rates and monthly payments using 38 manifest sources, with inline citations.
-- **Measurable:** 203 unit tests (incl. property lookup, satellite view, Market Speed, the value estimate, off-topic and photo checks); Market Speed model test ROC-AUC 0.857 on Mar–Apr 2026 (vs. 0.836 for the original Project 3 MLP) and 0.838 averaged over 3 time periods (vs. 0.815); golden retrieval eval recall@5 = 1.00 (24 questions); red-team 31/31 (Fair Housing, legal controls, prompt injection); 23/23 scripted conversation turns; 17/17 poisoned audit fixtures; lot lookups across 74,718 county properties answer instantly offline.
+- **Measurable:** 203 unit tests (incl. property lookup, satellite view, Market Speed, the value estimate, off-topic, photo checks and chat formatting); Market Speed model test ROC-AUC 0.857 on Mar–Apr 2026 (vs. 0.836 for the original Project 3 MLP) and 0.838 averaged over 3 time periods (vs. 0.815); golden retrieval eval recall@5 = 1.00 (24 questions); red-team 31/31 (Fair Housing, legal controls, prompt injection); 23/23 scripted conversation turns; 17/17 poisoned audit fixtures; lot lookups across 74,718 county properties answer instantly offline.
 - **Achievable:** Built on the Python standard library + `numpy` and the free Gemini API tier; installs on phones from the browser (no app store); an offline "grounded rules" mode and offline county data work with no API key at all.
 - **Relevant:** Addresses real, current risks for Miami-Dade buyers (post-Surfside condo rules, flood disclosure, rising insurance, unclear property facts) and the known risks of AI in housing (hallucinated numbers, steering, privacy).
 - **Time-bound:** Delivered as the CAI 4505C (Artificial Intelligence) final project at Miami Dade College, Fall 2026, through planned ingestion, audit, advisor, UI, property-lookup and evaluation phases.
@@ -171,6 +171,12 @@ Project 3 rows are our GPU re-runs of the same models on the same time splits (t
 ## Video Demo
 [▶ Watch the demo (2:25)](presentation/MIA_demo.mp4) — recorded on the live Railway site: Property Lookup by address, the photo check, Market Speed for ZIP 33127, a cited condo-law answer, and the Fair Housing and off-topic guardrails. Waits for the AI answers are sped up; everything else is real time.
 
+## Presentation
+Our 11-slide class presentation (problem, solution, walkthrough, tech stack, how MIA answers, the Market Speed model, the data audit, test results, next steps and the live-demo plan):
+- [📄 MIA_Presentation.pdf](presentation/MIA_Presentation.pdf): opens right on GitHub.
+- [📊 MIA_Presentation.pptx](presentation/MIA_Presentation.pptx): PowerPoint with the speaker notes for each slide.
+- [🗒️ SPEAKER_NOTES.md](presentation/SPEAKER_NOTES.md): what each presenter says, slide by slide.
+
 # Folder Organization 
 ---
 
@@ -198,7 +204,7 @@ Project 3 rows are our GPU re-runs of the same models on the same time splits (t
     * `static/admin.html`: Developer and grader tools.
 * **`data/`**: `advisor.db` (audited chunks and market stats), `demo_parcels.geojson.gz` (demo-area county parcels), `market_speed.json` (ZIP forecasts) and the eval baseline.
 * **`sources_local/`**: Hand-made sample source files and sample lots (labeled as sample).
-* **`presentation/`**: Presentation outline, Archify diagrams and sample AI-mode answers for the demo.
+* **`presentation/`**: The slide deck (PDF, PowerPoint and speaker notes), the demo video, presentation outline, Archify diagrams and sample AI-mode answers for the demo.
 * **`docs/`**: Logo, `PHONE_APP.md` (phone setup and property lookup) and documentation assets.
 * **`tests/`**: Unit tests (run offline).
 * `AGENTS.md`: Full design notes and change log.
