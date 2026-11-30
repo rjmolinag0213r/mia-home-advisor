@@ -183,3 +183,9 @@ Guide: `docs/PHONE_APP.md`. Tests: `tests/test_property_lookup.py` (24, offline)
 - **App:** `advisor/market_speed.py` (cached loader, `lookup`, `overview`, cite-able `source()`, offline answer, property note). `GET /api/market-speed` (all ZIPs + model card) and `?zip=33127` (one ZIP; 400 for a bad ZIP). Chat tool `get_market_speed(zip)`; "How fast do homes sell in 33127?" adds the forecast as source [1] and routes to `market_stats` (offline answer cites it). Property Lookup adds the picked lot's ZIP forecast as one more source. Tab: `#panel-speed` in `index.html`, `ui/static/market-speed.js`, styles at the end of `styles.css`; `#speed` URL hash (hashchange now switches tabs); `sw.js` → `mia-shell-v3`.
 - **GPU env (not in the repo):** `%USERPROFILE%\.venvs\mia-ml-gpu` with `torch` from `https://download.pytorch.org/whl/cu130` + scikit-learn, pandas, matplotlib. The system Python's torch is CPU-only.
 - Tests: `tests/test_market_speed.py` (10). Suite: 180.
+
+## Clean answer formatting (2026-11-29)
+- `ui/static/chat-format.js` (`window.MIAFormat.render`) turns the model's light markdown into HTML: `#` headings, `*`/`-`/`1.` lists (nested), `**bold**`, `*italics*`, `---` dividers, `>` quotes and http(s) links. Everything is HTML-escaped first; `javascript:` links and raw tags never render. Gemini answers used to show raw `###`, `*` and `---` because `app.js` only handled `**bold**` and `- ` lists.
+- `app.js` `formatChatBody` keeps the disclaimer split and the citation chips (passed as the `cite` callback). Styles at `.msg-content` in `styles.css`.
+- Asset tags `?v=5`, `sw.js` → `mia-shell-v5` (adds `/chat-format.js`), so phones load the new script with the new page.
+- Tests: `tests/test_chat_format.py` (4, run the formatter in Node with two real live answers; skipped if Node is missing). Suite: 185.

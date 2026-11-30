@@ -266,32 +266,21 @@
     const srcByRef = {};
     (sources || []).forEach((s) => { srcByRef[String(s.ref)] = s; });
 
-    const formatInline = (line) => {
-      let safe = escapeHtml(line);
-      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-      safe = safe.replace(/`([^`]+)`/g, '<code class="mono" style="color:var(--accent-teal-soft);">$1</code>');
-      safe = safe.replace(/(^|\s)_(.+?)_(?=\s|$|[.,;:!?])/g, "$1<em>$2</em>");
-      safe = safe.replace(/\[(\d+)\]/g, (_, num) => {
-        const s = srcByRef[num];
-        if (!s) return "";
-        const sample = s.sample || sampleSources.has(s.source_id);
-        return `<button type="button" class="cite-node-chip${sample ? " is-sample" : ""}" data-cite-node="cite:${escapeHtml(num)}" ` +
-          `title="${escapeHtml(sample ? SAMPLE_TITLE : "Read the official text of this source")}">` +
-          `${sample ? "🧪" : "📄"} ${escapeHtml(citeLabel(num, s))}${sample ? " · sample" : ""}</button>`;
-      });
-      return safe;
+    const cite = (num) => {
+      const s = srcByRef[num];
+      if (!s) return "";
+      const sample = s.sample || sampleSources.has(s.source_id);
+      return `<button type="button" class="cite-node-chip${sample ? " is-sample" : ""}" data-cite-node="cite:${escapeHtml(num)}" ` +
+        `title="${escapeHtml(sample ? SAMPLE_TITLE : "Read the official text of this source")}">` +
+        `${sample ? "🧪" : "📄"} ${escapeHtml(citeLabel(num, s))}${sample ? " · sample" : ""}</button>`;
     };
 
-    const htmlBlocks = raw.split(/\n{2,}/).map((block) => {
-      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-      if (lines.length && lines.every((l) => l.startsWith("- ") || l.startsWith("• "))) {
-        return `<ul>${lines.map((l) => `<li>${formatInline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`;
-      }
-      return `<p>${lines.map(formatInline).join("<br/>")}</p>`;
-    });
-
-    if (disclaimer) htmlBlocks.push(`<div class="msg-disclaimer">${escapeHtml(disclaimer)}</div>`);
-    return `<div class="msg-content">${htmlBlocks.join("")}</div>`;
+    // chat-format.js turns the model's markdown (### headings, * lists, **bold**, ---) into clean, escaped HTML.
+    let body = window.MIAFormat
+      ? window.MIAFormat.render(raw, cite)
+      : `<p>${escapeHtml(raw).replace(/\n/g, "<br/>")}</p>`;
+    if (disclaimer) body += `<div class="msg-disclaimer">${escapeHtml(disclaimer)}</div>`;
+    return `<div class="msg-content">${body}</div>`;
   }
 
   function appendChatMessage(role, text, meta) {
