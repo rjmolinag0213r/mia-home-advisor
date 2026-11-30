@@ -18,6 +18,7 @@ import datetime as _dt
 import gzip
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -34,6 +35,9 @@ DEMO_AREA = {
     "name": "MDC North Campus to Brownsville and MDC Wolfson (demo area)",
     # west, south, east, north (WGS84). West = North Campus; north = 3 mi above it; south/east cover Wolfson.
     "bbox": [-80.2500, 25.7700, -80.1850, 25.9206],
+    # Plus every lot in these ZIP codes, even outside the box (the satellite-view demo ZIPs; 33169 is mostly
+    # north-east of the box).
+    "full_zips": ["33142", "33147", "33169"],
 }
 # "Use demo spot" buttons when the real demo file is in use: the campuses + Brownsville (county parcel centers).
 DEMO_SPOTS = [
@@ -44,10 +48,20 @@ DEMO_SPOTS = [
 
 
 def _query_url(layer: str, **params) -> str:
+    """Query inside the demo box (default) or, with where=..., anywhere the where clause matches."""
     west, south, east, north = DEMO_AREA["bbox"]
-    base = {"geometry": f"{west},{south},{east},{north}", "geometryType": "esriGeometryEnvelope", "inSR": "4326",
-            "spatialRel": "esriSpatialRelIntersects", "where": "1=1"}
+    if "where" in params:
+        base = {}
+    else:
+        base = {"geometry": f"{west},{south},{east},{north}", "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+                "spatialRel": "esriSpatialRelIntersects", "where": "1=1"}
     return f"{layer}/query?{urllib.parse.urlencode({**base, **params})}"
+
+
+def _zip_where(zips: list[str]) -> str:
+    """County ZIP field looks like "33147-0000"; ZIP codes are checked to be 5 digits (nothing else reaches the URL)."""
+    clean = [z for z in zips if re.fullmatch(r"\d{5}", z)]
+    return " OR ".join(f"TRUE_SITE_ZIP_CODE LIKE '{z}%'" for z in clean)
 
 
 def _get(url: str, tries: int = 4) -> dict:
@@ -70,39 +84,57 @@ def resolve_layer() -> str:
         return KNOWN_LAYER_URL
 
 
-def download(out_file=OUT_FILE, layer: str | None = None, log=print) -> dict:
-    """Page through the demo area and write the compressed file. Returns a summary dict."""
-    layer = layer or resolve_layer()
-    total = int(_get(_query_url(layer, returnCountOnly="true", f="json")).get("count") or 0)
-    if not total:
-        raise parcels.ParcelLookupError("The county service returned 0 properties for the demo area")
-    log(f"Demo area: {DEMO_AREA['name']} — {total:,} properties to download from the county")
-
-    features, seen, offset = [], set(), 0
-    fields = set(parcels.FIELDS)
-    while True:
+def _page_through(layer: str, what: str, log, **where) -> tuple[list[dict], int]:
+    """Download one query (the demo box, or a where clause) page by page. Returns (features, county count)."""
+    total = int(_get(_query_url(layer, returnCountOnly="true", f="json", **where)).get("count") or 0)
+    log(f"{what}: {total:,} properties to download from the county")
+    feats, offset = [], 0
+    while total:
         page = _get(_query_url(layer, outFields=",".join(parcels.FIELDS), returnGeometry="true", outSR="4326",
                                geometryPrecision="6", orderByFields="OBJECTID ASC", resultOffset=str(offset),
-                               resultRecordCount=str(PAGE), f="geojson"))
+                               resultRecordCount=str(PAGE), f="geojson", **where))
         batch = page.get("features") or []
-        for f in batch:
-            props = {k: v for k, v in (f.get("properties") or {}).items() if k in fields}  # belt and braces
-            folio = str(props.get("FOLIO") or "").strip()
-            # Some properties have more than one outline under the same folio: keep each outline once.
-            key = (folio, json.dumps((f.get("geometry") or {}).get("coordinates"))[:80])
-            if not f.get("geometry") or not folio or key in seen:
-                continue
-            seen.add(key)
-            features.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
+        feats += batch
         offset += len(batch)
         log(f"  {min(offset, total):,} / {total:,}")
         more = (page.get("properties") or {}).get("exceededTransferLimit") or page.get("exceededTransferLimit")
         if not batch or (len(batch) < PAGE and not more):
             break
+    return feats, total
 
-    if len(features) < total * 0.95:
-        raise parcels.ParcelLookupError(f"Only {len(features):,} of {total:,} properties arrived; nothing was saved. "
-                                        "Please run it again.")
+
+def download(out_file=OUT_FILE, layer: str | None = None, log=print) -> dict:
+    """Page through the demo box, then every lot in DEMO_AREA["full_zips"], and write one compressed file."""
+    layer = layer or resolve_layer()
+    passes = [("Demo area: " + DEMO_AREA["name"], {})]
+    zip_where = _zip_where(DEMO_AREA.get("full_zips") or [])
+    if zip_where:
+        passes.append(("Whole ZIP codes " + ", ".join(DEMO_AREA["full_zips"]), {"where": zip_where}))
+
+    features, seen, fields, counts = [], set(), set(parcels.FIELDS), []
+    for what, where in passes:
+        raw, total = _page_through(layer, what, log, **where)
+        if not total and not where:
+            raise parcels.ParcelLookupError("The county service returned 0 properties for the demo area")
+        kept = set()
+        for f in raw:
+            props = {k: v for k, v in (f.get("properties") or {}).items() if k in fields}  # belt and braces
+            folio = str(props.get("FOLIO") or "").strip()
+            # Some properties have more than one outline under the same folio: keep each outline once
+            # (also drops lots already downloaded with the box when the ZIP pass returns them again).
+            key = (folio, json.dumps((f.get("geometry") or {}).get("coordinates"))[:80])
+            if not f.get("geometry") or not folio:
+                continue
+            kept.add(key)
+            if key in seen:
+                continue
+            seen.add(key)
+            features.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
+        if len(kept) < total * 0.95:
+            raise parcels.ParcelLookupError(f"Only {len(kept):,} of {total:,} properties arrived ({what}); "
+                                            "nothing was saved. Please run it again.")
+        counts.append(total)
+    total = counts[0]
     doc = {
         "type": "FeatureCollection",
         "metadata": {
@@ -113,6 +145,7 @@ def download(out_file=OUT_FILE, layer: str | None = None, log=print) -> dict:
             "demo_spots": DEMO_SPOTS,
             "downloaded": _dt.date.today().isoformat(),
             "county_count": total,
+            "zip_count": counts[1] if len(counts) > 1 else 0,
             "fields": parcels.FIELDS,
         },
         "features": features,
@@ -124,7 +157,8 @@ def download(out_file=OUT_FILE, layer: str | None = None, log=print) -> dict:
     os.replace(tmp, out_file)  # never leave a half-written file behind
     size_mb = out_file.stat().st_size / 1e6
     log(f"Saved {len(features):,} properties to {out_file} ({size_mb:.1f} MB). Restart run_ui.py to use them.")
-    return {"count": len(features), "county_count": total, "path": str(out_file), "mb": round(size_mb, 1)}
+    return {"count": len(features), "county_count": total, "zip_count": counts[1] if len(counts) > 1 else 0,
+            "path": str(out_file), "mb": round(size_mb, 1)}
 
 
 def main() -> int:

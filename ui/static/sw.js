@@ -5,7 +5,7 @@
  * and checked) and never sees photos (they go straight to /api/property/lookup and are not stored).
  * Bump CACHE_VERSION whenever a shell file changes so phones pick up the new version.
  */
-const CACHE_VERSION = "mia-shell-v5";  // v5: chat-format.js (clean answer formatting); v4: network-first shell
+const CACHE_VERSION = "mia-shell-v6";  // v6: offer calculator + satellite lot picker; v5: chat-format.js (clean answer formatting); v4: network-first shell
 const SHELL = [
   "/",
   "/styles.css",
@@ -15,6 +15,7 @@ const SHELL = [
   "/graph-modal.js",
   "/pwa.js",
   "/property-lookup.js",
+  "/offer-calculator.js",
   "/market-speed.js",
   "/manifest.webmanifest",
   "/icons/icon-192.png",

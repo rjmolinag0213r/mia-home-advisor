@@ -356,6 +356,7 @@
     row.appendChild(bubble);
     stream.appendChild(row);
     stream.scrollTop = stream.scrollHeight;
+    return row;
   }
 
   function setChatBusy(busy) {
@@ -406,7 +407,10 @@
       });
       hideTypingIndicator();
       if (window.updateLiveGraph && resp.subgraph) window.updateLiveGraph(resp.subgraph, "cite:1");
-      appendChatMessage("assistant", resp.answer, resp);
+      const answerRow = appendChatMessage("assistant", resp.answer, resp);
+      if (resp.offer_inputs) {  // property lookup answer: offer-calculator.js adds its card under it
+        document.dispatchEvent(new CustomEvent("mia:property-answer", { detail: { row: answerRow, offer: resp.offer_inputs } }));
+      }
       playStepChoreography(resp.steps);
     } catch (err) {
       hideTypingIndicator();

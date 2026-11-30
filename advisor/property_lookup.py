@@ -10,11 +10,12 @@ Flow (ui/server.py calls these):
 from __future__ import annotations
 
 import datetime as _dt
+import math
 import secrets
 import threading
 from collections import OrderedDict
 
-from advisor import parcels, photo
+from advisor import parcels, photo, valuation
 
 MAX_SESSIONS = 200
 _LOOKUPS: "OrderedDict[str, dict]" = OrderedDict()
@@ -74,6 +75,7 @@ def lookup(session_id: str, lat: float, lon: float, heading: float | None = None
         "photo": observed,
         "photo_analysis": photo_status,
         "sample": any(c["sample"] for c in candidates) or parcels_provider_is_sample(),
+        **_map_extras(candidates, (lat, lon)),
     }
 
 
@@ -82,8 +84,16 @@ def search(session_id: str, text: str, image: str | None = None) -> dict:
     candidates = parcels.search_address(text)
     observed, photo_status = _check_photo(candidates, image)
     lookup_id = _remember(session_id, candidates, observed, "address")
+    origin = (candidates[0]["lat"], candidates[0]["lon"]) if candidates else None  # search maps centre on lot 1
     return {"lookup_id": lookup_id, "candidates": candidates, "photo": observed, "photo_analysis": photo_status,
-            "sample": any(c["sample"] for c in candidates) or parcels_provider_is_sample()}
+            "sample": any(c["sample"] for c in candidates) or parcels_provider_is_sample(),
+            **_map_extras(candidates, origin)}
+
+
+def _map_extras(candidates: list[dict], origin: tuple[float, float] | None) -> dict:
+    """Where the map's (0, 0) is in lat/lon (lot outlines are metres from it) and whether to show the satellite view."""
+    return {"origin": {"lat": round(origin[0], 6), "lon": round(origin[1], 6)} if origin else None,
+            "satellite": bool(origin) and parcels.satellite_for(candidates)}
 
 
 def parcels_provider_is_sample() -> bool:
@@ -107,12 +117,37 @@ def forget(session_id: str) -> None:
         _LOOKUPS.pop(str(session_id)[:80], None)
 
 
+def valuation_for(candidate: dict) -> dict:
+    """Comparable-sales value estimate for the lot (status says why when there is none)."""
+    return valuation.estimate(candidate)
+
+
+def offer_inputs(candidate: dict, est: dict | None, speed: dict | None) -> dict:
+    """What the phone's offer calculator starts from: the value estimate and a suggested holding time
+    (3 months of work + the ZIP's median days on market from Market Speed, in months + 1 month to close)."""
+    dom = ((speed or {}).get("current") or {}).get("median_days_on_market")
+    sell_months = math.ceil(dom / 30) if dom else None
+    ok = bool(est and est.get("status") == "ok")
+    return {
+        "address": (candidate.get("record") or {}).get("address", ""),
+        "value_mid": est["value_mid"] if ok else None,
+        "value_low": est["value_low"] if ok else None,
+        "value_high": est["value_high"] if ok else None,
+        "zip": (speed or {}).get("zip") or ((candidate.get("record") or {}).get("zip") or ""),
+        "zip_days_on_market": int(dom) if dom else None,
+        "suggested_holding_months": 3 + (sell_months or 3) + 1,
+    }
+
+
 def sources_for(candidate: dict, observed: dict | None, lookup_id: str) -> list[dict]:
-    """Record first (cited [1]), photo notes second ([2])."""
+    """Record first (cited [1]), photo notes second ([2]), then the comparable-sales estimate (houses/townhouses)."""
     today = _today()
     out = [parcels.record_source(candidate, today)]
     if observed:
         out.append(photo.photo_source(observed, candidate.get("photo_match"), lookup_id, today))
+    est = valuation_for(candidate)
+    if est["status"] == "ok":
+        out.append(valuation.valuation_source(est))
     return out
 
 
@@ -120,7 +155,8 @@ def _fmt(n) -> str:
     return f"{int(n):,}"
 
 
-def offline_answer(candidate: dict, observed: dict | None, disclaimer: str, sample_note: str) -> str:
+def offline_answer(candidate: dict, observed: dict | None, disclaimer: str, sample_note: str,
+                   estimate: dict | None = None) -> str:
     """Grounded-rules reply (no LLM): only facts from the two sources, each cited."""
     r = candidate["record"]
     lines = []
@@ -164,6 +200,15 @@ def offline_answer(candidate: dict, observed: dict | None, disclaimer: str, samp
         lines.append("\n".join(notes))
         if match["status"] == "no":
             lines.append("If this isn't the home you photographed, go back and pick another lot.")
+
+    ref = 3 if observed else 2
+    if estimate and estimate.get("status") == "ok":
+        lines.append(f"Estimated value from nearby sales [{ref}] (not an appraisal):")
+        lines.append("\n".join(f"- {line}." for line in valuation.lines(estimate)))
+        lines.append("Use the Offer calculator below this answer to turn this into a maximum offer with your "
+                     "repair estimate.")
+    elif estimate:
+        lines.append(valuation.lines(estimate)[0] + ".")
 
     if r.get("sample"):
         lines.append(sample_note)

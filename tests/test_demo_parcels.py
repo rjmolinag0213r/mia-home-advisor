@@ -172,23 +172,27 @@ class TestAddressWords(unittest.TestCase):
 class TestDownloader(unittest.TestCase):
     """The download script against a fake county service."""
 
-    def fake_service(self, total=4500, dupes=True):
+    def fake_service(self, total=4500, dupes=True, zip_total=2500, zip_start=3500):
+        """Box query: lots 0..total-1. Whole-ZIP query: lots zip_start..zip_start+zip_total-1 (overlaps the box)."""
         calls = []
         owner = {"TRUE_OWNER1": "JANE DOE", "TRUE_MAILING_ADDR1": "1 PRIVATE RD"}
 
         def fake(url, timeout=15):
             calls.append(url)
             q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+            by_zip = "LIKE" in q.get("where", "")
+            count, first = (zip_total, zip_start) if by_zip else (total, 0)
             if q.get("returnCountOnly") == "true":
-                return {"count": total}
+                return {"count": count}
             off, n = int(q["resultOffset"]), int(q["resultRecordCount"])
             feats = []
-            for i in range(off, min(off + n, total)):
-                folio = f"01{i:011d}" if not (dupes and i == off and i) else f"01{i - 1:011d}"  # one dupe per page
+            for j in range(off, min(off + n, count)):
+                i = first + j
+                folio = f"01{i:011d}" if not (dupes and j == off and j) else f"01{i - 1:011d}"  # one dupe per page
                 feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-80.2, 25.8], [-80.199, 25.8], [-80.199, 25.801], [-80.2, 25.8]]]},
                               "properties": {"FOLIO": folio, "TRUE_SITE_ADDR_NO_UNIT": f"{i} NW 1 ST", **owner}})
             return {"type": "FeatureCollection", "features": feats,
-                    "properties": {"exceededTransferLimit": off + n < total}}
+                    "properties": {"exceededTransferLimit": off + n < count}}
         return fake, calls
 
     def test_downloads_all_pages_without_owner_data(self):
@@ -199,8 +203,17 @@ class TestDownloader(unittest.TestCase):
             with gzip.open(out, "rt", encoding="utf-8") as fh:
                 doc = json.load(fh)
         self.assertEqual(summary["county_count"], 4500)
-        self.assertEqual(summary["count"], 4500 - 2)  # the exact duplicate row on pages 2 and 3 kept once
-        self.assertEqual(len([c for c in calls if "resultOffset" in c]), 3)  # 2000 + 2000 + 500
+        self.assertEqual(summary["zip_count"], 2500)
+        # box: lots 0..4499 except 2000 and 4000 (each page start repeats the lot before it). The ZIP pass adds
+        # 4500..5999 except 5500 (its own repeated page start) and fills in 4000, which the box pass missed.
+        self.assertEqual(summary["count"], 4498 + 1499 + 1)
+        self.assertEqual(len([c for c in calls if "resultOffset" in c]), 3 + 2)  # box 2000+2000+500, ZIPs 2000+500
+        zip_calls = [c for c in calls if "LIKE" in urllib.parse.unquote_plus(c)]
+        self.assertTrue(zip_calls)
+        where = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(zip_calls[0]).query))["where"]
+        self.assertEqual(where, "TRUE_SITE_ZIP_CODE LIKE '33142%' OR TRUE_SITE_ZIP_CODE LIKE '33147%' OR "
+                                "TRUE_SITE_ZIP_CODE LIKE '33169%'")
+        self.assertNotIn("geometry=", zip_calls[0])  # whole ZIP codes, not clipped to the box
         for c in calls:
             self.assertNotIn("OWNER", c)
             self.assertNotIn("MAILING", c)
@@ -215,6 +228,20 @@ class TestDownloader(unittest.TestCase):
         def flaky(url, timeout=15):
             d = fake(url, timeout)
             if "resultOffset=2000" in url:
+                return {"type": "FeatureCollection", "features": [], "properties": {}}
+            return d
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(parcels, "_http_json", side_effect=flaky):
+            out = Path(tmp) / "demo_parcels.geojson.gz"
+            with self.assertRaises(parcels.ParcelLookupError):
+                demo_parcels.download(out, layer="https://example.test/FeatureServer/0", log=lambda *_: None)
+            self.assertFalse(out.exists())
+
+    def test_incomplete_zip_pass_saves_nothing(self):
+        fake, _ = self.fake_service()
+
+        def flaky(url, timeout=15):
+            d = fake(url, timeout)
+            if "LIKE" in urllib.parse.unquote_plus(url) and "resultOffset=2000" in url:
                 return {"type": "FeatureCollection", "features": [], "properties": {}}
             return d
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(parcels, "_http_json", side_effect=flaky):

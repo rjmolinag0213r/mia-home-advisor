@@ -89,6 +89,9 @@ PARCEL_PROVIDER = (os.environ.get("PARCEL_PROVIDER") or "auto").lower()
 # Optional: the layer's query URL (.../FeatureServer/0). Empty = looked up from the county's Open Data item.
 PARCEL_LAYER_URL = os.environ.get("PARCEL_LAYER_URL") or ""
 PARCEL_HUB_ITEM = os.environ.get("PARCEL_HUB_ITEM") or "ed0468f5e579464b84727a4ab614fd40"
+# Satellite view behind the lot picker (Miami-Dade County aerial), only for lots in these ZIP codes.
+# Comma-separated; empty = off. The phone loads the picture straight from the county's map server.
+SATELLITE_ZIPS = os.environ.get("SATELLITE_ZIPS", "33142,33147,33169")
 # Photo analysis by the vision model (Gemini). Off = location + county record only.
 PHOTO_ANALYSIS_ENABLED = (os.environ.get("PHOTO_ANALYSIS_ENABLED") or "true").lower() in ("1", "true", "yes")
 
@@ -107,7 +110,7 @@ def reload_env() -> None:
     global ALERT_EMAIL_TO, SMTP_HOST, SMTP_PORT
     global UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID, ADMIN_TOKEN
     global ALLOWED_HOSTS, PARCEL_PROVIDER, PARCEL_LAYER_URL, PARCEL_HUB_ITEM, PHOTO_ANALYSIS_ENABLED
-    global RATE_LIMIT_PER_MIN
+    global RATE_LIMIT_PER_MIN, SATELLITE_ZIPS
     _load_dotenv(ROOT / ".env", override=True)
     ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
     RATE_LIMIT_PER_MIN = _int_env("RATE_LIMIT_PER_MIN", 20)
@@ -131,6 +134,7 @@ def reload_env() -> None:
     PARCEL_LAYER_URL = os.environ.get("PARCEL_LAYER_URL") or ""
     PARCEL_HUB_ITEM = os.environ.get("PARCEL_HUB_ITEM") or "ed0468f5e579464b84727a4ab614fd40"
     PHOTO_ANALYSIS_ENABLED = (os.environ.get("PHOTO_ANALYSIS_ENABLED") or "true").lower() in ("1", "true", "yes")
+    SATELLITE_ZIPS = os.environ.get("SATELLITE_ZIPS", "33142,33147,33169")
 
 
 URL_KEYS = {"LLM_BASE_URL", "UMAMI_SCRIPT_URL"}

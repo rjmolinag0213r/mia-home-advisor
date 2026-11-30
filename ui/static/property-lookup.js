@@ -24,6 +24,8 @@
     locating: false,
     result: null,         // /api/property/lookup or /search reply
     selected: 0,
+    satellite: true,      // satellite view behind the lot map (only where the reply says "satellite": true)
+    satFailed: false,     // the county picture didn't load for this lookup: plain map, no toggle, no retries
   };
 
   const $ = (id) => document.getElementById(id);
@@ -344,12 +346,35 @@
   }
 
   /* --------------------------------------------------------------- lot picker */
+  /** Satellite picture for the map's whole box: the county server's "export" returns one JPEG for a lat/lon box.
+   *  The pixel size asked for keeps pixels square in degrees (so the server doesn't widen the box); the SVG then
+   *  stretches it over the box in metres (preserveAspectRatio="none"), which undoes the longitude squeeze. */
+  function satelliteImage(W, H, x0, x1, y0, y1) {
+    const sat = state.config.satellite, o = state.result && state.result.origin;
+    if (!sat || !sat.url || !o) return "";
+    const mLat = sat.m_per_deg_lat || 110540, mLon = (sat.m_per_deg_lon_eq || 111320) * Math.cos((o.lat * Math.PI) / 180);
+    const west = o.lon + x0 / mLon, east = o.lon + x1 / mLon, south = o.lat + y0 / mLat, north = o.lat + y1 / mLat;
+    const pw = 720, ph = Math.max(1, Math.round((pw * (north - south)) / (east - west)));
+    const f = (n) => n.toFixed(7);
+    const url = `${sat.url}?bbox=${f(west)},${f(south)},${f(east)},${f(north)}&bboxSR=4326&imageSR=4326`
+      + `&size=${pw},${ph}&format=jpg&transparent=false&f=image`;
+    return `<g class="sat-layer"><image href="${esc(url)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/><rect x="0" y="0" width="${W}" height="${H}" fill="rgba(7,6,12,0.18)"/>
+      <text x="${W - 6}" y="${H - 6}" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="9"
+        fill="#FFFFFF" fill-opacity="0.85" stroke="#000000" stroke-opacity="0.55" stroke-width="2.4" paint-order="stroke">${esc(sat.attribution || "")}</text></g>`;
+  }
+
   function mapSvg(cands, selected, heading, showYou) {
     const W = 360, H = 230, PAD = 18;
+    const sat = state.satellite && !state.satFailed && !!(state.result && state.result.satellite);
     const pts = cands.flatMap((c) => c.polygon);
     if (showYou) pts.push([0, 0]);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    let minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    if (sat) {  // at least ~70 m across, so the aerial isn't zoomed past its detail and shows the street around
+      const MIN = 70, cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      minX = Math.min(minX, cx - MIN / 2); maxX = Math.max(maxX, cx + MIN / 2);
+      minY = Math.min(minY, cy - MIN / 2); maxY = Math.max(maxY, cy + MIN / 2);
+    }
     const s = Math.min((W - 2 * PAD) / ((maxX - minX) || 1), (H - 2 * PAD) / ((maxY - minY) || 1));
     const ox = (W - (maxX - minX) * s) / 2, oy = (H - (maxY - minY) * s) / 2;
     const X = (x) => (ox + (x - minX) * s).toFixed(1);
@@ -359,8 +384,12 @@
       const d = c.polygon.map((p, j) => `${j ? "L" : "M"}${X(p[0])} ${Y(p[1])}`).join(" ") + " Z";
       const cx = c.polygon.reduce((a, p) => a + p[0], 0) / c.polygon.length;
       const cy = c.polygon.reduce((a, p) => a + p[1], 0) / c.polygon.length;
+      const shape = sat  // over the aerial: see-through fill, outline with a dark edge so it shows on roofs and grass
+        ? `<path d="${d}" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="${on ? 5 : 4}"/>
+        <path d="${d}" fill="${on ? "rgba(45,212,191,0.22)" : "rgba(255,255,255,0.06)"}" stroke="${on ? "#2DD4BF" : "#E9D5FF"}" stroke-width="${on ? 2.5 : 1.8}"/>`
+        : `<path d="${d}" fill="${on ? "rgba(45,212,191,0.18)" : "#1B1630"}" stroke="${on ? "#2DD4BF" : "#6D5BA8"}" stroke-width="2"/>`;
       return `<g class="lot" data-pick="${i}">
-        <path d="${d}" fill="${on ? "rgba(45,212,191,0.18)" : "#1B1630"}" stroke="${on ? "#2DD4BF" : "#6D5BA8"}" stroke-width="2"/>
+        ${shape}
         <circle cx="${X(cx)}" cy="${Y(cy)}" r="11" fill="#07060C" stroke="${on ? "#2DD4BF" : "#6D5BA8"}" stroke-width="1.5"/>
         <text x="${X(cx)}" y="${(+Y(cy) + 4.5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#F5F3FF">${i + 1}</text></g>`;
     }).join("");
@@ -374,8 +403,10 @@
       }
       you = `${cone}<circle cx="${X(0)}" cy="${Y(0)}" r="9" fill="rgba(96,165,250,0.25)"/><circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="#60A5FA" stroke="#FFFFFF" stroke-width="1.5"/>`;
     }
-    const label = `Map of ${cands.length} nearby lot${cands.length === 1 ? "" : "s"}${showYou ? " around your position" : ""}. Lot ${selected + 1} is selected.`;
-    return `<svg class="lot-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${lots}${you}</svg>`;
+    const label = `${sat ? "Satellite map" : "Map"} of ${cands.length} nearby lot${cands.length === 1 ? "" : "s"}${showYou ? " around your position" : ""}. Lot ${selected + 1} is selected.`;
+    // The SVG's box in metres (x east, y north of the origin), for the satellite picture behind the lots.
+    const bg = sat ? satelliteImage(W, H, minX - ox / s, minX + (W - ox) / s, minY - oy / s, minY + (H - oy) / s) : "";
+    return `<svg class="lot-map${bg ? " has-sat" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${bg}${lots}${you}</svg>`;
   }
 
   function renderLots(body) {
@@ -402,10 +433,17 @@
     }).join("");
     const photoNote = r.photo_analysis === "failed"
       ? `<p class="sheet-note">MIA couldn't read the photo this time, so lots are ranked by distance only.</p>` : "";
+    const satToggle = r.satellite && state.config.satellite && !state.satFailed
+      ? `<button type="button" class="link-btn sat-toggle" data-act="satellite" aria-pressed="${state.satellite}">${state.satellite ? "Hide" : "Show"} satellite view</button>` : "";
     body.innerHTML = `${mapSvg(cands, state.selected, heading, showYou)}
-      ${showYou ? '<div class="lot-map-legend"><span class="you-dot" aria-hidden="true"></span>You, facing the way the camera pointed</div>' : ""}
+      ${showYou || satToggle ? `<div class="lot-map-legend">${showYou ? '<span class="you-dot" aria-hidden="true"></span><span>You, facing the way the camera pointed</span>' : ""}${satToggle}</div>` : ""}
       ${photoNote}
       <div class="lot-list" role="radiogroup" aria-label="Nearby lots">${cards}</div>`;
+    const satImg = body.querySelector(".sat-layer image");
+    if (satImg) satImg.addEventListener("error", () => {  // county server down / offline: plain map from now on
+      state.satFailed = true;
+      if (currentStep() === "lots") render();
+    }, { once: true });
     setChrome(`Step 2 of 2 · ${state.photoUrl ? "Tap the property you photographed" : "Tap the right property"}`, `
       <button type="button" class="pixel-btn primary" data-act="use">Use lot ${state.selected + 1} and ask MIA</button>
       <button type="button" class="link-btn" data-act="address">None of these? Type the address</button>`);
@@ -424,6 +462,7 @@
         location_source: loc.source, image: state.photoUrl || undefined,
       });
       state.selected = 0;
+      state.satFailed = false;
       openSheet("lots");
     } catch (err) {
       renderError(err.message);
@@ -442,6 +481,7 @@
         session_id: chat().sessionId, query: q, image: state.photoUrl || undefined,
       });
       state.selected = 0;
+      state.satFailed = false;
       state.lastHeading = null;
       openSheet("lots");
     } catch (err) {
@@ -489,6 +529,7 @@
     }
     if (act === "search") search();
     if (act === "use") useSelected();
+    if (act === "satellite") { state.satellite = !state.satellite; render(); }
   }
 
   /* -------------------------------------------------------------------- init */
