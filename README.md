@@ -169,6 +169,12 @@ Project 3 rows are our GPU re-runs of the same models on the same time splits (t
 ## Video Demo
 [▶ Watch the demo (2:25)](presentation/MIA_demo.mp4) — recorded on the live Railway site: Property Lookup by address, the photo check, Market Speed for ZIP 33127, a cited condo-law answer, and the Fair Housing and off-topic guardrails. Waits for the AI answers are sped up; everything else is real time.
 
+## Presentation
+Our 11-slide class presentation (problem, solution, walkthrough, tech stack, how MIA answers, the Market Speed model, the data audit, test results, next steps and the live-demo plan):
+- [📄 MIA_Presentation.pdf](presentation/MIA_Presentation.pdf): opens right on GitHub.
+- [📊 MIA_Presentation.pptx](presentation/MIA_Presentation.pptx): PowerPoint with the speaker notes for each slide.
+- [🗒️ SPEAKER_NOTES.md](presentation/SPEAKER_NOTES.md): what each presenter says, slide by slide.
+
 # Folder Organization 
 ---
 
@@ -196,7 +202,7 @@ Project 3 rows are our GPU re-runs of the same models on the same time splits (t
     * `static/admin.html`: Developer and grader tools.
 * **`data/`**: `advisor.db` (audited chunks and market stats), `demo_parcels.geojson.gz` (demo-area county parcels), `market_speed.json` (ZIP forecasts) and the eval baseline.
 * **`sources_local/`**: Hand-made sample source files and sample lots (labeled as sample).
-* **`presentation/`**: Presentation outline, Archify diagrams and sample AI-mode answers for the demo.
+* **`presentation/`**: The slide deck (PDF, PowerPoint and speaker notes), the demo video, presentation outline, Archify diagrams and sample AI-mode answers for the demo.
 * **`docs/`**: Logo, `PHONE_APP.md` (phone setup and property lookup) and documentation assets.
 * **`tests/`**: Unit tests (run offline).
 * `AGENTS.md`: Full design notes and change log.
