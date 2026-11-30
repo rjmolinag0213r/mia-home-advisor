@@ -75,6 +75,7 @@ def lookup(session_id: str, lat: float, lon: float, heading: float | None = None
         "photo": observed,
         "photo_analysis": photo_status,
         "sample": any(c["sample"] for c in candidates) or parcels_provider_is_sample(),
+        **_map_extras(candidates, (lat, lon)),
     }
 
 
@@ -83,8 +84,16 @@ def search(session_id: str, text: str, image: str | None = None) -> dict:
     candidates = parcels.search_address(text)
     observed, photo_status = _check_photo(candidates, image)
     lookup_id = _remember(session_id, candidates, observed, "address")
+    origin = (candidates[0]["lat"], candidates[0]["lon"]) if candidates else None  # search maps centre on lot 1
     return {"lookup_id": lookup_id, "candidates": candidates, "photo": observed, "photo_analysis": photo_status,
-            "sample": any(c["sample"] for c in candidates) or parcels_provider_is_sample()}
+            "sample": any(c["sample"] for c in candidates) or parcels_provider_is_sample(),
+            **_map_extras(candidates, origin)}
+
+
+def _map_extras(candidates: list[dict], origin: tuple[float, float] | None) -> dict:
+    """Where the map's (0, 0) is in lat/lon (lot outlines are metres from it) and whether to show the satellite view."""
+    return {"origin": {"lat": round(origin[0], 6), "lon": round(origin[1], 6)} if origin else None,
+            "satellite": bool(origin) and parcels.satellite_for(candidates)}
 
 
 def parcels_provider_is_sample() -> bool:

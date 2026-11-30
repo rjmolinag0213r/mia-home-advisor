@@ -293,6 +293,10 @@ def handle_api_get(path: str, query: dict[str, list[str]], root: Path | None = N
             "photo_analysis": photo.available(),
             "demo_locations": parcels.demo_locations(),
             "max_image_bytes": photo.MAX_IMAGE_BYTES,
+            # Satellite view behind the lot picker (lookup replies say "satellite": true for these ZIP codes)
+            "satellite": {"zips": parcels.satellite_zips(), "url": parcels.SATELLITE_EXPORT_URL,
+                          "attribution": parcels.SATELLITE_ATTRIBUTION,
+                          "m_per_deg_lat": parcels.M_PER_DEG_LAT, "m_per_deg_lon_eq": parcels.M_PER_DEG_LON_EQ},
         }
 
     if path == "/api/public":

@@ -44,6 +44,24 @@ with the county record as source [1] and what it saw in the photo as source [2].
 
 Where the location comes from, best first: GPS saved in the photo → the phone's location → **type the address**.
 
+### Satellite view in the lot picker (ZIP codes 33142, 33147, 33169)
+
+When the lots on the picker map are in **33142, 33147 or 33169** (Brownsville / Liberty City / West Little River /
+Miami Gardens–North Miami Beach), the map shows **Miami-Dade County's 2023 aerial photo** behind the lot outlines,
+so the buyer can see the actual roofs, yards and street. Try the **Brownsville** demo spot, or type an address
+in 33147 (e.g. `2450 NW 84 ST`) or 33169. North Campus (33167) and Wolfson (33132) keep the plain map.
+
+- The phone loads one picture from the county's map server (`gisweb.miamidade.gov`, `MDCImagery_WebMercator`
+  `export`) for exactly the map's box, about 100 KB, under a second; credited on the map. The county server sees
+  that box (an area around the lots), never the photo.
+- **Hide/Show satellite view** link under the map. If the picture can't load (offline, county server down), the
+  map quietly switches back to the plain style for that lookup.
+- Outlines over the aerial are see-through with a dark edge so they show on roofs and grass.
+- Change the ZIP codes with `SATELLITE_ZIPS` in `.env` (comma-separated; empty = off). Hand-made SAMPLE lots
+  never get the aerial.
+- The demo file includes **every lot in those three ZIP codes** (`DEMO_AREA["full_zips"]`), not just the part
+  inside the demo box: most of 33169 is north-east of it.
+
 ### Where the property data comes from
 
 **For the demo, download the demo area once** (about 20 seconds, needs internet only for this step):
@@ -154,6 +172,7 @@ to prove its scoring equals scikit-learn's on all 358 test rows.
 | `advisor/parcels.py` | Local (demo file, grid-indexed) / sample / live parcel lookup, ranking by distance and camera direction, address search |
 | `advisor/photo.py` | Gemini vision call, cleanup, photo-vs-record match |
 | `advisor/property_lookup.py` | Keeps each session's last lookup (not the photo), builds sources [1]/[2], offline answer |
+| `parcels.satellite_for`, `property-lookup.js` `satelliteImage` | Satellite view: which ZIP codes get it; map box → county aerial picture |
 | `advisor/valuation.py`, `ui/static/offer-calculator.js` | Comparable-sales estimate; offer calculator card (math in `tools.max_offer`) |
 | `ui/server.py` | `GET /api/property/config`, `POST /api/property/lookup`, `POST /api/property/search`, `property` field on `/api/chat`; `ALLOWED_HOSTS` + tunnel-safe admin check |
 | `tests/test_property_lookup.py`, `tests/test_demo_parcels.py` | 37 offline tests (incl. a 60,000-lot synthetic file and a mocked county download) |

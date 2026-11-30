@@ -1325,6 +1325,9 @@ body {
 }
 .lot-map .lot { cursor: pointer; }
 .lot-map-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.lot-map.has-sat { background: #0B0A12; }
+.lot-map.has-sat .lot text { paint-order: stroke; }
+.sat-toggle { margin-left: auto; font-size: 12px; }
 .you-dot { width: 10px; height: 10px; border-radius: 50%; background: #60A5FA; border: 1.5px solid #FFFFFF; }
 .lot-list { display: flex; flex-direction: column; gap: 8px; }
 .lot-card {

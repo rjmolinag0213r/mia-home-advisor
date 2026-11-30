@@ -51,6 +51,27 @@ SOURCE_NAMES = {
     PHOTO_SOURCE: "Your photo (visual only)",
 }
 
+# Satellite view behind the lot picker: Miami-Dade County's 2023 aerial photos (county GIS map server).
+# The phone asks the "export" endpoint for one picture covering the map's lat/lon box (bboxSR/imageSR 4326),
+# so no tile maths is needed; the county's own tile cache uses a non-standard grid.
+SATELLITE_EXPORT_URL = ("https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/"
+                        "MDCImagery_WebMercator/MapServer/export")
+SATELLITE_ATTRIBUTION = "Imagery: Miami-Dade County 2023 aerial"
+
+
+def satellite_zips() -> list[str]:
+    """ZIP codes that get the satellite view (config.SATELLITE_ZIPS; empty = off)."""
+    return sorted({z.strip()[:5] for z in str(config.SATELLITE_ZIPS or "").split(",")
+                   if re.fullmatch(r"\d{5}", z.strip()[:5])})
+
+
+def satellite_for(candidates: list[dict]) -> bool:
+    """Show the satellite view when a real (non-sample) lot on the map is in one of the satellite ZIP codes."""
+    zips = set(satellite_zips())
+    return bool(zips) and any(not c.get("sample") and (c.get("record") or {}).get("zip") in zips
+                              for c in candidates)
+
+
 PROPERTY_TYPES = ("single_family", "townhouse", "condo", "multifamily", "commercial", "vacant", "other")
 TYPE_LABEL = {
     "single_family": "single-family home", "townhouse": "townhouse", "condo": "condo building",
